@@ -89,6 +89,10 @@ Performance: raw samples are in `catalog-performance.json`. The final production
 
 Initial verification exposed missing worker initialization, HTTP-transparent gzip decoding, transient loading-test timing and an overflowing/collapsed nutrition table. Production verification also found a transient incorrect install state before installed packs were read; catalog controls now wait for the database read. Screenshot review also caught a transient button contrast failure during theme changes; removing the background crossfade keeps text/background colors synchronized. These were fixed and affected tests rerun before the full passing suite. Search now uses strict prefix matches first and fuzzy matching only when no strict match exists, avoiding unrelated chicken results for chickpeas.
 
+## Planning amendment — December 17, 2026
+
+The user explicitly replaced Phase 8 Ollama/local inference with optional Grok API explanations because the current PC cannot support local models. The API key will be supplied when that phase is reached. This authorizes the narrow future external/possibly paid inference exception, with deterministic default/fallback, explicit outgoing-context preview, server-side key handling, loopback/origin restrictions and documented cost/privacy controls. Primary/execution plans, contributor rules, architecture and privacy notes are updated together. No code, dependency, credential, API request or later phase is introduced by this documentation change. Historical Phase 0/1 specification checksum records refer to the original supplied Revision 2 file; the repository copy now includes this explicit user amendment. Validation: `npm run format:check` and `git diff --check` passed. Application tests/build were not rerun for this documentation-only amendment.
+
 ## Phase 3 — Not authorized / not started
 
 Diary writes, day completion, daily totals, goals by effective date and logging flows remain deferred. Quantity controls calculate previews only. Recommendations, recipe editing, charts and complete backup/restore remain later phases.

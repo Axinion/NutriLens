@@ -61,3 +61,7 @@ For browser setup, `npx playwright install chromium` downloads the free browser 
 Screenshots: [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png), [food details](docs/screenshots/food-detail-desktop.png), [Today](docs/screenshots/today-desktop.png).
 
 Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Phase 3 requires a new instruction.
+
+## Future coach decision
+
+The user-amended Phase 8 plan uses an optional **Grok API** with a key supplied when that phase is reached, replacing Ollama because the current PC cannot support local inference. Deterministic templates remain the default, and the core stays offline-capable without an API key. Grok will require internet, explicit opt-in and disclosure of potential charges/off-device processing; credentials will stay in a localhost-only server adapter. This is a future plan, not an implemented feature or authorization to start Phase 8.

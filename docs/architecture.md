@@ -6,7 +6,7 @@ Use React, strict TypeScript, Vite, React Router, Tailwind CSS, small shadcn/ui-
 
 The [repository review](repository-review.md) precedes this decision. Both MIT candidates carry substantial runtime scope that would have to be removed, while the other four are GPL/AGPL. No tracker source, assets, or compiled food catalog is reused. Copying a mixed-source catalog would also obscure provenance and redistribution obligations. Build the narrower specification directly.
 
-## ADR 002: Loopback origin and no backend
+## ADR 002: Loopback origin and no required backend
 
 Serve only at `http://localhost:5173`; both Vite dev and preview bind `localhost` with `strictPort: true`. No backend, auth, secrets, proxy, service worker, PWA, external fonts, analytics, or cloud integration. CSP restricts runtime resources and connections to this origin (and its local development WebSocket). Offline means internet disconnected while the local server is running, not server-independent installation.
 
@@ -14,7 +14,7 @@ Serve only at `http://localhost:5173`; both Vite dev and preview bind `localhost
 
 Phase 0 establishes a tested bootstrap. Phase 1 delivers real shell interactions, navigation, preference storage and honest empty states. Feature availability pages communicate prerequisites; they do not expose pretend searches, recipe editors, charts, or logging buttons. User-entered targets are optional settings, never prescribed or compared with imaginary intake.
 
-Dexie, MiniSearch, USDA ETL, catalog import, and custom foods begin in Phase 2 only. Chart and nutrition engine dependencies arrive when used. The deterministic engine precedes optional local AI. Phase 2 is now authorized and implemented; stop before Phase 3.
+Dexie, MiniSearch, USDA ETL, catalog import, and custom foods begin in Phase 2 only. Chart and nutrition engine dependencies arrive when used. The deterministic engine precedes optional Grok explanations. Phase 2 is now authorized and implemented; stop before Phase 3.
 
 ## ADR 004: Phase 1 preference adapter (superseded by ADR 007)
 
@@ -49,3 +49,9 @@ Use MIT MiniSearch 7.2.0 in a bundled same-origin module worker for indexing and
 Food details calculate a preview from source values and selected gram-equivalent portions. This phase cannot create diary entries. Custom foods require the stated label basis and known mass; per-100mL labels require an explicit documented gram equivalent. Preserve the original label basis and values, canonical per-100g vector and manual provenance. Missing fields remain null. Edits keep UUID identity and create a new current food revision marker without touching historical nutrient snapshots.
 
 Vendor chunks separate database and validation packages from the shell, while search and food editing are lazy-loaded. Performance evidence is recorded from the actual browser and catalog in `catalog-performance.json`; measurements do not imply physical mobile or all-browser support.
+
+## ADR 010: User-amended Phase 8 Grok integration (planned only)
+
+On December 17, 2026 the user replaced Ollama with an optional Grok API because the current PC cannot support local inference. This is an explicit exception to the original ban on external/paid inference. The core remains local, offline-capable and independent of credentials or service fees; the default coach uses deterministic templates. No local model dependency or inference hardware requirement will be introduced.
+
+When Phase 8 is authorized, review current official xAI models, terms, pricing, limits and data policies. Use the user's then-supplied key through a separately documented loopback-only adapter restricted to the exact NutriLens origin. Keys stay server-side, outside frontend bundles/browser storage/Git/logs/backups. Explicit requests send only a previewed minimal context; disclose off-device processing and potential charges. Set request/token/cost bounds and test provider failures using mocks. Output explains verified deterministic facts and never changes canonical nutrition or ranking. Missing key, offline mode, invalid output and provider/quota errors return deterministic templates. No other remote provider fallback. This future adapter is the narrow exception to ADR 002; it is not implemented or needed in Phase 2.

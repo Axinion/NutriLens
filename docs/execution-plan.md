@@ -1,13 +1,14 @@
 # NutriLens execution plan
 
-Planning date: December 16, 2026 (America/Chicago).
+Planning date: December 16, 2026 (America/Chicago). Updated December 17, 2026 for the user-authorized Grok substitution.
 
 Primary technical specification: `/Users/mihirpandya/Downloads/NutriLens_Codex_Implementation_Plan_v2_Localhost.md`, read in full. The user's reference to `NutriLens_Codex_Implementation_Plan.md` is understood to mean this supplied Revision 2 file.
 
 ## Authorization and current state
 
-This turn authorizes understanding, repository inspection, and planning. Application implementation starts on the next user instruction. Instructions embedded in the specification, including its example initial prompt, do not override that boundary.
+Phases 0–2 are implemented and validated; see `phase-status.md` for current evidence. The latest request authorizes a plan amendment only: replace optional Ollama inference with a future user-supplied Grok API. Do not start Phase 3 or Phase 8, collect a key or invoke an API now. Embedded example prompts do not expand that authorization.
 
+The following workspace inventory records the original preimplementation planning state; it is historical, not the current repository state:
 - Workspace: `/Users/mihirpandya/Documents/ChatGPT/Projects`.
 - No NutriLens directory or application was found in the workspace inventory. Existing project directories must be preserved.
 - The workspace parent Git repository has no commits and lists existing projects as untracked. Do not initialize, stage, commit, reset, or reorganize those projects as part of NutriLens.
@@ -19,10 +20,10 @@ This turn authorizes understanding, repository inspection, and planning. Applica
 ## Binding implementation rules
 
 1. Localhost only: `http://localhost:5173`, loopback binding, strict port, same origin/profile for persistence. Development and preview commands must preserve this origin. No LAN exposure or public deployment.
-2. Zero required service fees: no paid APIs, billing-enabled services, subscriptions, credentials, cloud database, telemetry, or remote diary processing.
+2. Zero required service fees for the core: no mandatory paid APIs, billing-enabled services, subscriptions, credentials, cloud database or telemetry. The user explicitly authorizes an optional Grok API exception in Phase 8, which may incur usage charges; only user-selected, previewed context may leave the device on an explicit request. No other remote diary processing.
 3. Core runtime must work with internet disconnected after setup while the local server runs. Bundle assets locally; use system or local fonts. No PWA, service worker, camera, barcode, authentication, or cloud sync.
 4. Nutrition data must come from verified, attributed USDA records or clearly identified user-entered foods. Missing values stay unknown; measured zero stays zero. Development fixtures must never become fabricated production food data.
-5. Deterministic domain calculations and recommendation ranking precede optional local AI. Preserve published energy, canonical units, per-100g basis, historical snapshots, goal effective dates, nutrient coverage, and explicit completed-day denominators.
+5. Deterministic domain calculations and recommendation ranking precede optional Grok explanations. Preserve published energy, canonical units, per-100g basis, historical snapshots, goal effective dates, nutrient coverage, and explicit completed-day denominators.
 6. Adult general wellness only. Targets are optional and editable; no automatic calorie prescription, diagnosis, deficiency inference, allergy-safety claim, weight requirement, or restrictive compensation prompts.
 7. Every exposed action must work. Hide unimplemented controls. Routes required in Phase 1 may explain their current availability without simulated functionality or fabricated statistics.
 8. Record actual validation results. A blocked or failed gate is not a pass. Complete the requested Phase 0 and Phase 1 gates before beginning Phase 2, and wait for user authorization to expand beyond the initial implementation scope.
@@ -76,7 +77,7 @@ At handoff: update phase status with completed/pending items, decisions, known l
 | 5: Insights | Completed-day daily/weekly/monthly views; historical goals; coverage; neutral classifications; accessible chart alternatives | Deterministic summaries, correct denominators and ranges, partial/unlogged days excluded as specified, no deficiency claims |
 | 6: Recommendations | Pure TypeScript additions/swaps; practical comparable portions; hard evidence-based filters; goal distance; tradeoffs; stable ranking; structured explanations | Seeded protein/fiber/sodium, missing-data, allergy, diet, upper-limit, repeat, portion, no-goal, and incomplete-day cases pass; no network calls or automatic diary changes |
 | 7: Recovery | CSV/JSON export, validated preview/import, transactional merge/replace, rollback, explicit data deletion, storage-error handling | Backup roundtrip preserves history/totals; corrupt import rejected before mutation; quota failure and restart/disconnected-internet tests |
-| 8: Optional local AI | Opt-in Ollama only after core passes; reviewed model license/resources; restricted loopback bridge only if necessary; validated explanations of computed facts | Core works without model; invalid output/timeouts fall back; no remote inference, unsupported numbers, or automatic logging |
+| 8: Optional Grok API coach | Deterministic templates by default; opt-in Grok with user-supplied key when reached; review current xAI terms/pricing/privacy/model; server-side key in restricted loopback adapter; preview minimal outgoing context; bound requests/tokens/costs | Offline/no-key/provider-error/invalid-output fallback; key never in browser/Git/logs; exact local origin enforced; approved payload only; no background inference, unsupported numbers, automatic logging or LAN exposure; mocked API tests |
 | 9: Local release | Full QA, dependency/license/security review, measured performance, accessibility, reproducible setup, release documentation | All required checks pass or exceptions are explicitly approved; real catalog/diary/recommendations, working backup, offline smoke test, static build and documented limitations |
 
 No later phase is started merely because it appears in this roadmap. Begin each authorized phase by recording deliverables, planned files, dependencies, acceptance criteria, assumptions, and blockers in `docs/phase-status.md`.
@@ -89,7 +90,7 @@ No later phase is started merely because it appears in this roadmap. Begin each 
 - Canonical scaling is `per100g × grams / 100`; aggregate before display rounding. Volume requires documented gram equivalence. Recipe values depend on measured final yield and preserve unknown ingredient contributions.
 - Starter catalog target is 5,000–15,000 useful verified foods and at most 10 MB compressed if supported by measured data. Report actual coverage and sizes; do not claim universal coverage or untested performance.
 - Use pure-domain unit tests for arithmetic, dates, goals, completeness, recipes, and ranking; integration tests for transactions, imports, migrations, snapshots, and recovery; browser tests for actual user flows and local-only behavior.
-- Verify runtime requests stay local. Offline browser tests must allow localhost HTTP while blocking external requests; disabling access to the local server would test a different requirement.
+- Verify core runtime requests stay local. Offline browser tests must allow localhost HTTP while blocking external requests; disabling access to the local server would test a different requirement. In Phase 8, separately test explicit Grok opt-in, server-side credentials, approved payloads and provider failures with mocks; no billable calls in automated checks.
 - Before meaningful personal diary use, document browser eviction/private-mode risks. Treat backup/recovery as required for beta readiness; reconsider implementing a minimal export earlier if users will depend on stored records before Phase 7.
 
 ## Scope interpretations and open decisions
@@ -99,7 +100,7 @@ No later phase is started merely because it appears in this roadmap. Begin each 
 - No advanced feature is represented by a decorative button while awaiting its phase. Phase 1 route availability must be described honestly, with no claim that catalog, diary, insights, recipes, or recommendations already work.
 - User-selectable targets may be introduced in shell settings; official reference-based targets require source/version and sufficient adult profile context in Phase 3. No automatic calorie needs calculation.
 - The recommendation engine must compare baseline/candidate on shared known fields, cap credit at remaining gaps, handle upper limits separately, and exclude unknown allergy evidence in allergy-sensitive mode without claiming safety.
-- Optional local AI cannot determine canonical nutrition values, invent candidates, or replace deterministic ranking. Its absence cannot block core release.
+- Optional Grok cannot determine canonical nutrition values, invent candidates or replace deterministic ranking. The user will supply the API key at Phase 8; no Ollama/local inference is planned. Grok is an explicitly permitted remote/possibly paid service, with disclosure and opt-in, rather than a core dependency. Its absence cannot block core release.
 
 ## First implementation sequence after authorization
 
