@@ -1,0 +1,109 @@
+import { lazy, Suspense, useState } from 'react';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { localDate } from '@/domain/dates';
+import { AvailabilityPage } from '@/features/availability';
+import { DiaryPage, TodayPage } from '@/features/dashboard';
+import { PreferencesProvider, usePreferences } from './preferences-context';
+import { ErrorBoundary } from './error-boundary';
+import { Shell } from './shell';
+
+const SettingsPage = lazy(() =>
+  import('@/features/settings').then((module) => ({
+    default: module.SettingsPage,
+  })),
+);
+const OnboardingPage = lazy(() =>
+  import('@/features/onboarding').then((module) => ({
+    default: module.OnboardingPage,
+  })),
+);
+
+function AppRoutes() {
+  const { preferences } = usePreferences();
+  const [date, setDate] = useState(localDate);
+  return (
+    <Routes>
+      <Route element={<Shell />}>
+        <Route
+          index
+          element={
+            preferences.onboarded ? (
+              <TodayPage date={date} setDate={setDate} />
+            ) : (
+              <Navigate to="/welcome" replace />
+            )
+          }
+        />
+        <Route
+          path="welcome"
+          element={
+            <Suspense
+              key="welcome"
+              fallback={
+                <div className="route-loading" role="status">
+                  Opening your space…
+                </div>
+              }
+            >
+              <OnboardingPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="diary"
+          element={<DiaryPage date={date} setDate={setDate} />}
+        />
+        <Route path="search" element={<AvailabilityPage feature="search" />} />
+        <Route
+          path="insights"
+          element={<AvailabilityPage feature="insights" />}
+        />
+        <Route path="coach" element={<AvailabilityPage feature="coach" />} />
+        <Route
+          path="recipes"
+          element={<AvailabilityPage feature="recipes" />}
+        />
+        <Route
+          path="settings"
+          element={
+            <Suspense
+              key="settings"
+              fallback={
+                <div className="route-loading" role="status">
+                  Opening your space…
+                </div>
+              }
+            >
+              <SettingsPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <section className="card not-found">
+              <h1>A little off the path.</h1>
+              <p>This page doesn’t exist. Your space is still here.</p>
+              <Button asChild>
+                <Link to="/">Back to Today</Link>
+              </Button>
+            </section>
+          }
+        />
+      </Route>
+    </Routes>
+  );
+}
+
+export function App() {
+  return (
+    <ErrorBoundary>
+      <PreferencesProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </PreferencesProvider>
+    </ErrorBoundary>
+  );
+}

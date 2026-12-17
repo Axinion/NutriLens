@@ -1,0 +1,128 @@
+import { useState } from 'react';
+import { HardDrive, RotateCcw, ShieldCheck } from 'lucide-react';
+import { usePreferences } from '@/app/preferences-context';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { PreferencesForm } from './preferences-form';
+
+export function SettingsPage() {
+  const { preferences, issue, canWrite, reset, retry } = usePreferences();
+  const [resetOpen, setResetOpen] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const [status, setStatus] = useState('');
+  return (
+    <>
+      <div className="page-heading">
+        <div>
+          <span className="eyebrow">YOUR SPACE, YOUR CHOICES</span>
+          <h1>Settings</h1>
+          <p>A little personalization. Everything stays here.</p>
+        </div>
+      </div>
+      <div className="settings-layout">
+        <div className="card">
+          <PreferencesForm key={revision} />
+        </div>
+        <aside className="stack">
+          <section className="card info-card">
+            <span className="feature-icon">
+              <ShieldCheck aria-hidden="true" size={22} />
+            </span>
+            <h2>Private by design</h2>
+            <p>
+              Your preferences stay in this browser on this computer. No
+              account, cloud sync, or analytics.
+            </p>
+            <p className="field-hint">
+              Browser clearing, eviction, or private mode can erase settings.
+              Keep the same browser profile and localhost origin.
+            </p>
+          </section>
+          <section className="card info-card">
+            <span className="feature-icon">
+              <HardDrive aria-hidden="true" size={22} />
+            </span>
+            <h2>Local catalog</h2>
+            <span className="status-tag">Not installed</span>
+            <p>
+              Verified USDA food packs and local import are the next build
+              phase. No food data is bundled yet.
+            </p>
+            <p className="field-hint">
+              Backup and full data recovery will follow the diary. No personal
+              diary records are collected in this shell.
+            </p>
+          </section>
+          <section className="card info-card">
+            <h2>Preference storage</h2>
+            <p>
+              {issue
+                ? 'Settings need your attention.'
+                : 'Preferences are stored locally.'}
+            </p>
+            {issue && canWrite && (
+              <Button
+                variant="outline"
+                onClick={() =>
+                  setStatus(
+                    retry()
+                      ? 'Settings saved successfully.'
+                      : 'Saving is still unavailable. Changes remain in this tab.',
+                  )
+                }
+              >
+                Retry saving
+              </Button>
+            )}
+            <Dialog open={resetOpen} onOpenChange={setResetOpen}>
+              <DialogTrigger asChild>
+                <Button variant="ghost">
+                  <RotateCcw size={16} aria-hidden="true" />
+                  Reset preferences
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogTitle>Reset your preferences?</DialogTitle>
+                <DialogDescription>
+                  This removes only NutriLens appearance, units, food notes,
+                  targets, and setup preferences from this browser. It cannot
+                  delete diary data because diary storage is not implemented
+                  yet.
+                </DialogDescription>
+                <div className="dialog-actions">
+                  <DialogClose asChild>
+                    <Button variant="outline">Keep preferences</Button>
+                  </DialogClose>
+                  <Button
+                    onClick={() => {
+                      if (reset()) {
+                        setRevision((v) => v + 1);
+                        setResetOpen(false);
+                        setStatus('Preferences reset.');
+                      }
+                    }}
+                  >
+                    Reset preferences
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+            <p role="status" className="save-status">
+              {status}
+            </p>
+            <p className="field-hint">
+              Theme: {preferences.theme}. Units: {preferences.units}.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </>
+  );
+}

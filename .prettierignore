@@ -1,0 +1,13 @@
+node_modules
+.npm-cache
+dist
+coverage
+test-results
+playwright-report
+package-lock.json
+IMPLEMENTATION_PLAN.md
+docs/execution-plan.md
+docs/screenshots
+docs/dependency-licenses.md
+docs/dependency-licenses.json
+docs/dependency-audit.json
