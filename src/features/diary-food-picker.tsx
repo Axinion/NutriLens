@@ -11,9 +11,13 @@ import { Button } from '@/components/ui/button';
 export function DiaryFoodPicker({
   onPick,
   onLeave,
+  purpose = 'diary',
+  catalogLink = true,
 }: {
   onPick: (food: Food, grams: number) => void;
   onLeave: () => void;
+  purpose?: 'diary' | 'ingredient';
+  catalogLink?: boolean;
 }) {
   const records = useLiveQuery(() => db.foods.toArray(), []),
     uses = useLiveQuery(() => db.foodUsage.toArray(), []);
@@ -55,10 +59,21 @@ export function DiaryFoodPicker({
   return (
     <div className="diary-food-picker">
       <label className="field">
-        <span>Find food to log</span>
+        <span>
+          {purpose === 'ingredient'
+            ? 'Find recipe ingredient'
+            : 'Find food to log'}
+        </span>
         <input
           type="search"
-          aria-label="Find food to log"
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') event.preventDefault();
+          }}
+          aria-label={
+            purpose === 'ingredient'
+              ? 'Find recipe ingredient'
+              : 'Find food to log'
+          }
           value={query}
           maxLength={200}
           placeholder="Search your local foods…"
@@ -89,6 +104,7 @@ export function DiaryFoodPicker({
           return food ? (
             <li key={id}>
               <Button
+                type="button"
                 variant="ghost"
                 onClick={() =>
                   onPick(stripStorage(food), usage[id]?.usualGrams ?? 100)
@@ -115,11 +131,13 @@ export function DiaryFoodPicker({
           your real label in Food Search.
         </p>
       )}
-      <Button asChild variant="outline">
-        <Link to="/search" onClick={onLeave}>
-          Open food catalog
-        </Link>
-      </Button>
+      {catalogLink && (
+        <Button asChild variant="outline">
+          <Link to="/search" onClick={onLeave}>
+            Open food catalog
+          </Link>
+        </Button>
+      )}
     </div>
   );
 }

@@ -1,25 +1,11 @@
 import { z } from 'zod';
-import { isLocalDate } from '@/domain/dates';
 import { foodSchema, nutrientIds } from './models';
-import type { NutrientId } from './models';
+import { amountSchema, dateSchema, mealSchema } from './entry-values';
+import { recipeDiaryEntrySchema } from './recipe-diary-model';
+export { amountSchema, dateSchema, mealSchema, meals } from './entry-values';
+export type { Meal } from './entry-values';
 
-export const dateSchema = z
-  .string()
-  .refine(isLocalDate, 'Choose a valid local date.');
-export const meals = ['breakfast', 'lunch', 'dinner', 'snacks'] as const;
-export const mealSchema = z.enum(meals);
-export type Meal = z.infer<typeof mealSchema>;
-export const amountSchema = z
-  .object(
-    Object.fromEntries(
-      nutrientIds.map((id) => [
-        id,
-        z.number().finite().nonnegative().max(1_000_000_000).nullable(),
-      ]),
-    ) as Record<NutrientId, z.ZodNullable<z.ZodNumber>>,
-  )
-  .strict();
-export const diaryEntrySchema = z
+export const foodDiaryEntrySchema = z
   .object({
     id: z.uuid(),
     revision: z.uuid(),
@@ -94,6 +80,10 @@ export const diaryEntrySchema = z
       ctx.addIssue({ code: 'custom', message: 'Invalid original timezone.' });
     }
   });
+export const diaryEntrySchema = z.union([
+  foodDiaryEntrySchema,
+  recipeDiaryEntrySchema,
+]);
 export type DiaryEntry = z.infer<typeof diaryEntrySchema>;
 export type DayStatus = {
   localDate: string;

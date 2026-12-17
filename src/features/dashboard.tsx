@@ -50,6 +50,8 @@ import {
 } from '@/domain/diary';
 import { displayNutrient } from '@/domain/nutrients';
 import { DiaryEntryForm } from './diary-entry-form';
+import { RecipeLogButton, RecipeLogForm } from './recipe-log';
+import { SaveTemplateButton } from './save-template-button';
 
 const mealInfo = [
   {
@@ -335,17 +337,31 @@ function MealSections({ entries }: { entries: DiaryEntry[] }) {
                               Protein{' '}
                               {displayNutrient(
                                 '1003',
-                                entry.nutrientSnapshot['1003'],
+                                (entry.schemaVersion === 2
+                                  ? entry.knownSubtotalSnapshot
+                                  : entry.nutrientSnapshot)['1003'],
                               )}{' '}
                               · Fiber{' '}
                               {displayNutrient(
                                 '1079',
-                                entry.nutrientSnapshot['1079'],
+                                (entry.schemaVersion === 2
+                                  ? entry.knownSubtotalSnapshot
+                                  : entry.nutrientSnapshot)['1079'],
                               )}
                               {preferences.showCalories
-                                ? ` · ${displayNutrient('1008', entry.nutrientSnapshot['1008'])}`
+                                ? ` · ${displayNutrient('1008', (entry.schemaVersion === 2 ? entry.knownSubtotalSnapshot : entry.nutrientSnapshot)['1008'])}`
                                 : ''}
                             </p>
+                            {entry.schemaVersion === 2 && (
+                              <p className="field-hint">
+                                Recipe revision {entry.recipeSnapshot.number}.{' '}
+                                {Object.values(entry.coverageSnapshot).some(
+                                  (value) => value < 0.999999,
+                                )
+                                  ? 'Some amounts are known subtotals; ingredients have missing nutrient data.'
+                                  : 'Calculated from saved ingredients and measured yield.'}
+                              </p>
+                            )}
                             <div className="entry-actions">
                               <Button
                                 variant="ghost"
@@ -367,43 +383,56 @@ function MealSections({ entries }: { entries: DiaryEntry[] }) {
                               >
                                 Delete entry
                               </Button>
-                              <AddFoodButton
-                                food={entry.foodSnapshot}
-                                initialGrams={entry.grams}
-                                meal={entry.meal}
-                                label="Log again"
-                              />
-                              <Button
-                                variant="ghost"
-                                size="small"
-                                aria-pressed={
-                                  usage.find(
-                                    (item) => item.foodId === entry.foodId,
-                                  )?.favorite ?? false
-                                }
-                                onClick={async () => {
-                                  try {
-                                    await toggleFavorite(entry.foodId);
-                                  } catch {
-                                    report(
-                                      'Favorite could not be saved.',
-                                      true,
-                                    );
+                              {entry.schemaVersion === 1 ? (
+                                <AddFoodButton
+                                  food={entry.foodSnapshot}
+                                  initialGrams={entry.grams}
+                                  meal={entry.meal}
+                                  label="Log again"
+                                />
+                              ) : (
+                                <RecipeLogButton
+                                  recipe={entry.recipeSnapshot}
+                                  initialGrams={entry.grams}
+                                  meal={entry.meal}
+                                  label="Log again"
+                                />
+                              )}
+                              {entry.schemaVersion === 1 && (
+                                <Button
+                                  variant="ghost"
+                                  size="small"
+                                  aria-pressed={
+                                    usage.find(
+                                      (item) => item.foodId === entry.foodId,
+                                    )?.favorite ?? false
                                   }
-                                }}
-                              >
-                                {usage.find(
-                                  (item) => item.foodId === entry.foodId,
-                                )?.favorite
-                                  ? 'Unfavorite'
-                                  : 'Favorite'}
-                              </Button>
+                                  onClick={async () => {
+                                    try {
+                                      await toggleFavorite(entry.foodId);
+                                    } catch {
+                                      report(
+                                        'Favorite could not be saved.',
+                                        true,
+                                      );
+                                    }
+                                  }}
+                                >
+                                  {usage.find(
+                                    (item) => item.foodId === entry.foodId,
+                                  )?.favorite
+                                    ? 'Unfavorite'
+                                    : 'Favorite'}
+                                </Button>
+                              )}
                             </div>
                             <details className="entry-source">
                               <summary>Saved entry source</summary>
                               <p className="field-hint">
                                 {entry.foodId} · release {entry.sourceVersion} ·{' '}
-                                {entry.foodSnapshot.provenance.publisher}
+                                {entry.schemaVersion === 1
+                                  ? entry.foodSnapshot.provenance.publisher
+                                  : `Recipe revision ${entry.recipeSnapshot.number} · ${entry.recipeSnapshot.ingredients.length} saved ingredients`}
                               </p>
                               <p className="field-hint">
                                 Recorded {entry.createdAt} · original timezone{' '}
@@ -420,6 +449,10 @@ function MealSections({ entries }: { entries: DiaryEntry[] }) {
                         entries={list}
                         meal={key}
                         label={`Copy ${name.toLowerCase()}`}
+                      />
+                      <SaveTemplateButton
+                        entries={list}
+                        label={`Save ${name.toLowerCase()} as template`}
                       />
                     </div>
                   )}
@@ -445,14 +478,22 @@ function MealSections({ entries }: { entries: DiaryEntry[] }) {
             {editing?.displayNameSnapshot}. Quantities use the original saved
             food data.
           </DialogDescription>
-          {editing && (
-            <DiaryEntryForm
-              key={editing.revision}
-              entry={editing}
-              food={editing.foodSnapshot}
-              onSaved={() => setEditing(null)}
-            />
-          )}
+          {editing &&
+            (editing.schemaVersion === 1 ? (
+              <DiaryEntryForm
+                key={editing.revision}
+                entry={editing}
+                food={editing.foodSnapshot}
+                onSaved={() => setEditing(null)}
+              />
+            ) : (
+              <RecipeLogForm
+                key={editing.revision}
+                entry={editing}
+                recipe={editing.recipeSnapshot}
+                onSaved={() => setEditing(null)}
+              />
+            ))}
         </DialogContent>
       </Dialog>
       <Dialog
@@ -602,7 +643,7 @@ function DailyNutrition({ view }: { view: DayView }) {
       </div>
       <p className="overview-note">
         {summary.count
-          ? `${summary.count} recorded ${summary.count === 1 ? 'entry' : 'entries'} · ${complete ? 'Marked complete by you' : 'Partial day; more food may be unlogged'}. Nutrient coverage measures known logged mass, not clinical confidence.`
+          ? `${summary.count} recorded ${summary.count === 1 ? 'entry' : 'entries'} · ${complete ? 'Marked complete by you' : 'Partial day; more food may be unlogged'}. Coverage uses known logged mass; recipe portions use their saved input-ingredient coverage. This is a data heuristic, not clinical confidence.`
           : 'A blank page, not zero intake. Add your first food when you are ready.'}
       </p>
       {enabled && (
@@ -708,7 +749,7 @@ function RecentFoods() {
       <div className="card-heading">
         <div>
           <h2>Recently logged</h2>
-          <p>Quick re-log using your saved food snapshot.</p>
+          <p>Quick re-log using your saved food or recipe snapshot.</p>
         </div>
         <Coffee size={18} aria-hidden="true" />
       </div>
@@ -732,11 +773,19 @@ function RecentFoods() {
                   Last portion {entry.grams} g · {formatDate(entry.localDate)}
                 </p>
               </div>
-              <AddFoodButton
-                food={entry.foodSnapshot}
-                initialGrams={entry.grams}
-                label="Log again"
-              />
+              {entry.schemaVersion === 1 ? (
+                <AddFoodButton
+                  food={entry.foodSnapshot}
+                  initialGrams={entry.grams}
+                  label="Log again"
+                />
+              ) : (
+                <RecipeLogButton
+                  recipe={entry.recipeSnapshot}
+                  initialGrams={entry.grams}
+                  label="Log again"
+                />
+              )}
             </li>
           ))}
         </ul>
@@ -859,6 +908,10 @@ function DayContent({
               {view.status === 'complete' ? 'Reopen day' : 'Mark day complete'}
             </Button>
             <CopyEntriesButton entries={view.entries} label="Copy day" />
+            <SaveTemplateButton
+              entries={view.entries}
+              label="Save day as template"
+            />
             <Button asChild variant="ghost">
               <Link to="/settings">Targets & display</Link>
             </Button>

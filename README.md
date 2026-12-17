@@ -1,6 +1,6 @@
 # NutriLens
 
-A personal, noncommercial, localhost-only nutrition website. **Phase 3 adds real diary logging and the nutrition dashboard** to the versioned local database and verified USDA catalog. Log measured portions, edit/delete/undo, copy meals or days to an explicit destination, and re-log saved foods. Daily and meal totals preserve missing nutrients and historical sources. Targets are optional and effective-dated. No sample meals, fabricated production nutrition, required paid API, account, cloud sync, analytics, camera or service worker. Recipes are Phase 4 and have not been started.
+A personal, noncommercial, localhost-only nutrition website. **Phase 4 adds recipes and meal templates** to the diary, nutrition dashboard and verified USDA catalog. Build recipes from actual ingredients and measured cooked yield, preview nutrition, save versions and log grams or servings. Capture and reuse meals with an explicit destination. Diary snapshots preserve historical nutrition through source, recipe and template changes. Targets are optional and effective-dated. No preset homemade meals, fabricated production nutrition, required paid API, account, cloud sync, analytics, camera or service worker.
 
 ## Run locally
 
@@ -23,6 +23,8 @@ Open **http://localhost:5173**. Dev and production preview bind only localhost, 
 7. Edit or delete an entry, use Undo for the last diary change, or copy a meal/day after choosing the destination date and reviewing the appended entries. Undo is available in the current tab until a later diary change or reload; it reopens affected days for review.
 8. Mark a recorded day complete when you choose. Adding, editing, deleting, copying or undoing reopens affected days as partial. Empty days stay unlogged; missing data never becomes zero.
 9. Set optional targets in Settings. Simple macro targets apply from today; the target-history editor supports explicit effective dates, intake aims, upper limits and ranges. Optional reviewed calcium/vitamin D references require general-adult 19–50 context. Hide calories or disable comparisons at any time.
+10. Open Recipes, add local ingredients with measured gram weights, enter the final cooked yield and optionally a serving count. Unmatched ingredients can be recorded explicitly with unknown nutrition. Review whole-recipe, per-100g and per-serving values before saving. Each edit creates a new version; earlier logged portions keep their original values.
+11. Log a recipe by grams or a defined serving. Create meal templates from foods and recipes, or save a recorded meal/day as a template from Diary. Preview a multiplier, date and meal before confirming a template or recent meal log. Saving a recipe/template alone never logs intake. Deleting a library item preserves existing diary and template snapshots.
 
 Packs and runtime assets are already committed locally; installation in the app reads localhost files, not USDA's website. Food favorites and recently viewed records are local. Dietary notes do not establish allergy safety; diet/allergy filters arrive with later evidence-based recommendations. Only confirmed diary actions save food; portion previews are independent. Entries keep their saved source nutrition through catalog/custom-food changes or removal.
 
@@ -40,7 +42,7 @@ npm run licenses
 npm run preview
 ```
 
-`npm run check` runs formatting, lint, strict typecheck, 83 unit/component/integration tests and build. Build also verifies every bundled catalog hash, byte count, nutrient basis and provenance, and retains dependency licenses. Python 3.11+ is needed only for ETL tests and raw-source rebuild checks; the normal app/build uses bundled packs without downloading data.
+`npm run check` runs formatting, lint, strict typecheck, unit/component/integration tests and build. See the phase report for actual counts and results. Build also verifies every bundled catalog hash, byte count, nutrient basis and provenance, and retains dependency licenses. Python 3.11+ is needed only for ETL tests and raw-source rebuild checks; the normal app/build uses bundled packs without downloading data.
 
 For browser setup, `npx playwright install chromium` downloads the free browser once. On this Mac the installed Chrome was used with `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`. The runner starts a localhost dev server if needed and can also exercise an already running production preview. Stop the dev server before `npm run preview`; both use the same fixed origin. `dist` is static output and needs a local HTTP server, not `file://`.
 
@@ -63,9 +65,9 @@ For browser setup, `npx playwright install chromium` downloads the free browser 
 - [Release notes](docs/release-notes.md)
 - [Primary specification](IMPLEMENTATION_PLAN.md)
 
-Screenshots: [logged diary](docs/screenshots/diary-desktop.png), [logged dark dashboard](docs/screenshots/dashboard-logged-dark-desktop.png), [entry editor](docs/screenshots/entry-editor-desktop.png), [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png), [food details](docs/screenshots/food-detail-desktop.png), [Today](docs/screenshots/today-desktop.png).
+Screenshots: [recipe library](docs/screenshots/recipes-desktop.png), [recipe editor](docs/screenshots/recipe-editor-desktop.png), [mobile recipes](docs/screenshots/recipes-mobile.png), [logged diary](docs/screenshots/diary-desktop.png), [logged dark dashboard](docs/screenshots/dashboard-logged-dark-desktop.png), [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png).
 
-Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Stop before Phase 4; recipe implementation requires a new instruction.
+Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Stop before Phase 5; insights require a new instruction.
 
 ## Future coach decision
 

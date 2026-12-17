@@ -1,6 +1,6 @@
-# Data dictionary — Phase 3 diary and targets
+# Data dictionary — Phase 4 recipes, templates, diary and targets
 
-The following fields document the Phase 1 legacy preference format. Only preferences persisted in that release. At that time no food/diary/goal-history database existed. The current version 3 entities are documented below; recipe and recommendation entities remain future contracts.
+The following fields document the Phase 1 legacy preference format. Only preferences persisted in that release. At that time no food/diary/goal-history database existed. Version 3 and 4 entities are documented below; recommendations remain future contracts.
 
 Storage key: `nutrilens.preferences.v1`, at the fixed `http://localhost:5173` origin. Zod validates the complete supported record. Reads are bounded to 16,384 characters; unknown versions or malformed data are preserved and block overwrites until explicit preference reset.
 
@@ -42,7 +42,7 @@ Canonical nutrient keys are verified USDA FDC IDs from `src/data/nutrient-regist
 
 Indexes: food primary ID, packId/provider, unique compound provider+sourceId, dataset/category/brand; foodUsage primary foodId and lastViewedAt; snapshots localDate and compound localDate+meal. Nutrition values are not blindly indexed. Atomic source-pack writes/removal and custom edits preserve historical snapshots.
 
-## Phase 3 current schema
+## Phase 3 schema additions (retained)
 
 IndexedDB version 3 preserves all prior tables and adds:
 
@@ -60,3 +60,23 @@ Diary indexes: id, localDate, compound localDate+meal, foodId, createdAt. Goal i
 Selected display day is shared in React context and remembered in sessionStorage for that tab. Entry localDate and original timezone are stored independently of UTC timestamps and remain stable across travel. Copying intentionally selects a new day and records the new entry's current timezone. UI edits use optimistic UUID revisions; immutable original createdAt/timezone and source snapshots persist. A successful edit gets a new revision and UTC updatedAt.
 
 A known subtotal is the sum of recorded known contributions; coverage is logged mass with a known value divided by all logged mass. No entries means null/unknown, never inferred zero intake. Goal comparisons require known nutrient coverage and reflect partial versus completed day state; they are not clinical assessments. Targets are not prescribed. Preference targets are a convenient current-day input, while `goalProfiles` is canonical for historical comparisons.
+
+## Phase 4 current schema (version 4)
+
+All prior records/tables are preserved. Dexie version 4 corresponds to native IndexedDB version 40; the migration changes indexes/tables without rewriting existing food diary entries.
+
+| Entity             | Fields and behavior                                                                                                                                                                                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| recipes            | UUID id/revision token, name, currentRevisionId, UTC createdAt/updatedAt; current library header                                                                                                                                                                  |
+| recipeRevisions    | UUID id/recipeId, positive per-recipe number, calculationVersion 1, UTC createdAt, name, notes (≤4,000 characters), ingredients, finalYieldGrams, nullable servingCount; append-only until explicit library deletion                                              |
+| Recipe ingredient  | UUID id, source-matching name, positive grams, full saved Food or null for explicitly unmatched ingredient                                                                                                                                                        |
+| Recipe math        | total and per100g complete vectors; knownTotals/knownPer100g; optional complete/known perServing; inputMass, servingGrams and per-nutrient input-mass coverage                                                                                                    |
+| Recipe diary entry | schemaVersion 2, all common entry identity/date/meal/timezone/timestamp fields, foodId `recipe:UUID`, foodSnapshot null, recipeId, full recipeSnapshot, sourceVersion equal to revision ID, complete nutrientSnapshot, knownSubtotalSnapshot and coverageSnapshot |
+| Recipe portion     | Null for gram entry, or id `recipe-serving:REVISION_UUID`, label `1 recipe serving`, grams = saved yield / serving count, positive quantity; validation checks gram equivalence                                                                                   |
+| mealTemplates      | UUID id/revision token, name, 1–100 full validated DiaryEntry snapshots with unique item IDs, UTC createdAt/updatedAt. These are template items, not intake writes                                                                                                |
+
+Indexes: recipes updatedAt; recipeRevisions recipeId and unique compound recipeId+number; mealTemplates updatedAt; diary adds recipeId. Recipe headers and versions commit atomically; template edits use optimistic tokens. Food schemaVersion 1 remains unchanged and is validated alongside recipe schemaVersion 2.
+
+Bounds: 1–100 ingredients, individual/input mass and final yield up to 100,000 g; optional positive serving count up to 1,000, derived serving mass up to 100,000 g; portion mass up to 100,000 g. These are validation limits, not intake suggestions. All calculations use full precision; display rounds. Unknown whole totals remain null; known partial contributions and measured zero are separate. A recipe's input-mass coverage is projected onto its logged cooked mass for daily coverage; it does not measure retention or clinical confidence.
+
+Copying or logging templates appends new diary IDs, revisions, timestamps and current timezone after explicit confirmation. Existing source and recipe snapshots remain unchanged. Library deletion cannot erase template or diary copies. Template edits change future template logs only. Saving a recipe/template never changes day status, food usage or diary records; confirming intake does so through the existing transactional repository and session Undo.

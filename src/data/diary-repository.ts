@@ -4,6 +4,9 @@ import { dateSchema, diaryEntrySchema, mealSchema } from './diary-models';
 import type { DiaryEntry, Meal } from './diary-models';
 import { foodSchema } from './models';
 import type { Food } from './models';
+import { recipeRevisionSchema } from './recipe-models';
+import type { RecipeRevision } from './recipe-models';
+import { calculateRecipe, scaleRecipeAmounts } from '@/domain/recipes';
 import { scaleNutrients } from '@/domain/nutrients';
 
 export type DiaryChange = {
@@ -37,6 +40,57 @@ export function createEntry(
     sourceVersion: source.release,
     createdAt: now,
     updatedAt: now,
+  });
+}
+export function createRecipeEntry(
+  recipe: RecipeRevision,
+  destination: EntryDestination,
+): DiaryEntry {
+  const source = recipeRevisionSchema.parse(recipe),
+    math = calculateRecipe(source),
+    now = new Date().toISOString();
+  return diaryEntrySchema.parse({
+    id: crypto.randomUUID(),
+    revision: crypto.randomUUID(),
+    schemaVersion: 2,
+    ...destination,
+    portionSnapshot: destination.portionSnapshot ?? null,
+    originalTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+    foodId: `recipe:${source.recipeId}`,
+    foodSnapshot: null,
+    recipeId: source.recipeId,
+    recipeSnapshot: source,
+    displayNameSnapshot: source.name,
+    nutrientSnapshot: scaleRecipeAmounts(
+      math.total,
+      destination.grams,
+      source.finalYieldGrams,
+    ),
+    knownSubtotalSnapshot: scaleRecipeAmounts(
+      math.knownTotals,
+      destination.grams,
+      source.finalYieldGrams,
+    ),
+    coverageSnapshot: math.coverage,
+    sourceVersion: source.id,
+    createdAt: now,
+    updatedAt: now,
+  });
+}
+export function rescaleEntry(
+  entry: DiaryEntry,
+  destination: EntryDestination,
+): DiaryEntry {
+  const valid = diaryEntrySchema.parse(entry);
+  const next =
+    valid.schemaVersion === 1
+      ? createEntry(valid.foodSnapshot, destination)
+      : createRecipeEntry(valid.recipeSnapshot, destination);
+  return diaryEntrySchema.parse({
+    ...next,
+    id: valid.id,
+    createdAt: valid.createdAt,
+    originalTimezone: valid.originalTimezone,
   });
 }
 async function reopenDays(dates: string[], database: NutriLensDB) {
@@ -105,6 +159,20 @@ async function mutate(
   return { ...change, before, after };
 }
 export const diaryRepository = {
+  async addRecipe(
+    recipe: RecipeRevision,
+    destination: EntryDestination,
+    database: NutriLensDB = db,
+  ) {
+    return mutate(
+      {
+        before: [],
+        after: [createRecipeEntry(recipe, destination)],
+        label: 'Recipe portion added',
+      },
+      database,
+    );
+  },
   async add(
     food: Food,
     destination: EntryDestination,
@@ -124,18 +192,7 @@ export const diaryRepository = {
     destination: EntryDestination,
     database: NutriLensDB = db,
   ) {
-    // Scale the saved source vector, never today's catalog record.
-    const next = {
-      ...entry,
-      ...destination,
-      portionSnapshot: destination.portionSnapshot ?? null,
-      nutrientSnapshot: scaleNutrients(
-        entry.foodSnapshot.nutrients,
-        destination.grams,
-      ),
-      revision: crypto.randomUUID(),
-      updatedAt: new Date().toISOString(),
-    };
+    const next = rescaleEntry(entry, destination);
     return mutate(
       { before: [entry], after: [next], label: 'Entry updated' },
       database,

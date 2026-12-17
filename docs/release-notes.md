@@ -1,3 +1,14 @@
+# 0.4.0 — Phase 4 recipes and meal templates
+
+- Local recipe library with actual ingredient search, measured weights/cooked yield, optional servings, notes and transparent whole/per100g/per-serving nutrition. Explicit unmatched ingredients remain unknown; known subtotals and coverage retain measured zero.
+- Save, view older versions, edit, duplicate and confirm deletion. Edits append immutable revisions; historical diary/template snapshots survive recipe/source changes and library deletion.
+- Log measured recipe grams or defined servings, edit portions using saved values, copy/re-log and undo through the existing transactional diary. No library save silently creates intake.
+- Reusable mixed food/recipe meal templates with creation, editing, duplication, deletion and confirmed scaled logging. Capture recorded meals or days; reuse actual recent meals with explicit destination previews.
+- Version 4 migration preserves existing preferences, food catalog, diary and goals. Atomic writes, quota rollback and optimistic stale-edit checks protect saved records.
+- Responsive light/dark library, editors and source/nutrition details; keyboard focus restoration, automated accessibility, native database migration and external-internet-blocked browser coverage.
+
+No new dependency, remote service, API key or fabricated production food. Phase 5 has not started. Insights, recommendations, full recovery and optional Grok remain later phases. Browser storage can be cleared; session Undo is not backup. See `phase-status.md` for actual results and limitations.
+
 # 0.3.0 — Phase 3 diary and nutrition dashboard
 
 - Confirmed local diary logging from search, food details, favorites and recent foods; four meals, measured grams/documented portions, entry edits/deletes and last-change undo with concurrent revision protection.

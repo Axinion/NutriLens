@@ -1,6 +1,6 @@
 # Phase status
 
-Authorization: implement Phase 3, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 4.
+Authorization: implement Phase 4 recipes/meal templates, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 5.
 
 ## Phase 0 — Passed
 
@@ -128,25 +128,68 @@ Final static assets: main JS **355.82 kB / 114.27 kB gzip**, CSS **43.73 / 9.56 
 
 Full-catalog Phase 3 production benchmark (`catalog-performance-phase3.json`): 13,658 foods, p95 worker query **8.9ms**, input-to-results **202.6ms** including debounce, indexing **572.5ms**; starter import **2.13s**, FNDDS **1.41s**. This is local concurrent Chrome evidence on this Mac, not a physical phone claim. Phase 2 measurements remain in the separate historical file.
 
-No known failing Phase 3 gates. Release 0.3.0 publication target: authorized GitHub `Axinion/NutriLens` `main`; Git history records the resulting commit. Phase 4 is not started.
+No known failing Phase 3 gates. Release 0.3.0 was published to authorized GitHub `Axinion/NutriLens` `main` as `37fb35c`. Phase 4 had not started at this historical boundary.
 
-## Phase 4 — Not authorized / not started
+## Phase 4 — Passed
 
-Recipe editor and meal templates remain deferred. Later insights/recommendations, backup and optional Grok also remain out of scope.
+Deliverables: local recipe library/editor with measured ingredient snapshots, explicit unknown ingredients, positive measured final cooked yield, optional serving count and deterministic total/per100g/per-serving previews; save/duplicate/edit/delete and immutable recipe revisions; confirmed recipe portion logging with historical source preservation; reusable meal template creation/edit/duplicate/delete/logging; capture templates from a recorded meal/day; recent meals and explicit destination re-log. Preserve Phase 3 foods, diary, goals, completion/undo behavior and provenance. No preset homemade/Indian dish values, cooking-retention guesses or density estimates.
+
+Planned files: recipe/template models and typed repositories; pure recipe math/coverage; version 4 database migration; backward-compatible food/recipe diary schemas and source-specific edit/re-log controls; lazy recipe/template UI; diary template capture and recent meals; unit/integration/browser/a11y/screenshot tests; architecture/data/privacy/phase/release documentation.
+
+Dependencies: existing local free stack only. No new API, cloud service, AI, paid dependency or data download required.
+
+Gate: correct yield/serving/partial-unknown math; zero distinct from unknown; rejected missing/invalid yields and weights; source edits/deletions and recipe revisions cannot change logged snapshots; recipe and template mutations/logging atomic with stale-edit/quota protection; template quantities scale original snapshots; offline creation, editing and logging; responsive light/dark/keyboard dialogs; clean install, format/lint/typecheck/unit/ETL/browser/build/catalog/license/audit checks pass. Stop before Phase 5.
+
+### Phase 4 actual validation (December 17, 2026)
+
+Release 0.4.0; macOS 27.2.1 arm64, Node 26.11.1, npm 11.20.0, Chrome 159.0.8154.59 / Playwright 1.66.0. Desktop 1440×1000, tablet 768×1024 and mobile 360×800 are emulated. No new dependency or data pack; the six pinned reference repository/license reviews remain the clean-implementation basis.
+
+| Check                            | Result                                                                                                                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clean cached install             | `npm ci --offline --no-audit`: passed, 276 installed packages                                                                                                                               |
+| `npm run check`                  | Passed: formatting, zero-warning lint, strict TypeScript, 104 tests across 8 files, production build                                                                                        |
+| `npm run test:etl`               | 14 passed                                                                                                                                                                                   |
+| `npm run catalog:rebuild:verify` | All 32 generated files byte-identical; compiled trust index verified                                                                                                                        |
+| Catalog verification             | 13,658 real USDA records; source hashes, counts, units/basis and provenance verified; source packs unchanged                                                                                |
+| License review                   | 318 lockfile records, zero undeclared/unreviewed; runtime notices retained in static output                                                                                                 |
+| `npm audit --json`               | Zero vulnerabilities; report refreshed in `dependency-audit.json`                                                                                                                           |
+| Full development browser suite   | 133 passed in 2.6 minutes; two intentional duplicate benchmark skips                                                                                                                        |
+| Full production browser suite    | 133 passed in 1.9 minutes; two intentional duplicate benchmark skips                                                                                                                        |
+| Rendered inspection              | Desktop library/editor, mobile editor/detail and dark library, tablet dark template editor inspected; light/dark responsive screenshots retained; all-route and new modal axe checks passed |
+| Native migration / concurrency   | Real v3→v4 food diary preserved byte-for-byte at three sizes; quota rollback/retry and stale recipe edits passed; unit tests also cover template conflicts and atomic batch rollback        |
+| Local binding                    | Final production preview on `[::1]:5173` only; no LAN listener                                                                                                                              |
+
+Implemented files: `entry-values`, recipe/recipe-diary/template schemas and repositories, pure recipe math, version 4 database, backward-compatible diary aggregation/mutations, lazy Recipes route and recipe/template editors/detail/log forms, diary capture and source-specific controls, 21 new unit/integration cases and nine new browser scenarios at three sizes. README, architecture ADRs 013–014, data dictionary, privacy, execution/testing/release/status documents describe the final behavior. Original supplied specification and earlier Grok amendment remain intact.
+
+Verified arithmetic includes 40g protein in 400g cooked yield → 10g per100g/100g serving; real USDA banana/chickpea calculations retain published energy. Unknown ingredients make complete totals unknown while separately labeling known contributions and input-mass coverage, including measured zero. Recipe/library/source edits and deletions preserve historical diary/template snapshots. Template save never logs food; confirmed multiplied copies append new identities atomically and support session Undo. No preset homemade dish nutrition or cooking-retention estimate is shipped.
+
+Validation findings fixed: strict schema duplication now selects input fields rather than copying revision metadata; embedded recipe/portion validation returns schema errors for malformed values; pending unmatched ingredient drafts participate in discard confirmation; non-submit picker actions cannot submit a surrounding editor; modal focus restores to connected triggers. Browser assertions were corrected to use native validity and client navigation for session Undo. Strict TypeScript also caught an unused helper argument and an untyped tuple; corrected before the final passing build/suite. No known failing Phase 4 gates.
+
+Production assets: main JS **367.69 kB / 116.80 kB gzip**, CSS **48.46 / 10.32 kB**, recipes lazy chunk **24.70 / 7.27 kB**, template editor **8.89 / 3.26 kB**, shared models **40.48 / 13.43 kB**, database **106.52 / 34.08 kB**, validation **90.08 / 25.20 kB**, worker **19.83 kB**. Catalog installation remains explicit.
+
+Final full-catalog production benchmark (`catalog-performance-phase4.json`): **13,658 foods**, p95 worker **9.1ms**, input-to-results **195.8ms** including the 180ms debounce, indexing **395.4ms**, starter import **2.22s**, FNDDS import **1.51s**. Twelve warm queries under concurrent local Chrome load meet the warm-search target on this Mac; no physical-device performance claim. Earlier phase measurements remain separate historical files.
+
+Publication target is the authorized GitHub `main`; the resulting commit is recorded by Git history. No hosted deployment. Phase 5 is not started.
+
+## Phase 5 — Not authorized / not started
+
+Daily/weekly/monthly insights and charts remain deferred. Recommendations, full backup/recovery and optional Grok also remain later phases.
 
 ## Decisions and known limitations
 
-- Project-scoped Git repository on `codex/phase-3`; sibling projects and parent Git preserved. Phase 0/1 history and the tested Phase 2 boundary are published to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
+- Project-scoped Git repository on `codex/phase-4`; sibling projects and parent Git preserved. Publish the tested Phase 4 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
 - Six reference trackers were reviewed before bootstrap at pinned commits/licenses. Clean implementation; no tracker source, assets or compiled catalog copied. See `repository-review.md`.
 - Browser IndexedDB is canonical; valid legacy preferences migrate only after transactional read-back. Unsupported/corrupt records are preserved until explicit reset. An open form retains its draft across external preference changes.
 - System fonts, local SVG artwork, local same-origin worker. Internet-disconnected tests block external HTTP while keeping localhost running; server-independent offline launch is not implemented.
-- Browser clearing, private mode or eviction can erase preferences/custom foods and diary records. Persistent-storage permission cannot prevent explicit clearing. Full backup/recovery is Phase 7; retain original labels. Undo is only the latest diary change in the current tab, lost on reload, and is not a backup.
+- Browser clearing, private mode or eviction can erase preferences/custom foods, recipes/templates and diary records. Persistent-storage permission cannot prevent explicit clearing. Full backup/recovery is Phase 7; retain original labels. Undo is only the latest diary change in the current tab, lost on reload, and is not a backup.
+- Recipe values depend on measured ingredients/yield; actual cooking retention is approximate and not estimated. Coverage projects known input-mass fractions onto logged cooked recipe mass; it is a data heuristic. Deleting library items preserves embedded diary/template history, not an erase-all action.
 - Search covers these reviewed USDA releases, not a comprehensive worldwide/branded catalog. No automatic allergy/diet evidence is inferred. Optional pack updates currently require explicit removal/reinstallation of the bundled release.
 - Chrome tested; Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
 - Grocery list deferred per Revision 2. No PWA, service worker, camera, barcode or optional AI dependencies introduced.
-- Phases 0–3 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
+- Phases 0–4 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
 
 ## Next actions
 
 1. Review at `http://localhost:5173` with production preview running; install catalog packs from Food Search/Settings.
-2. Stop before Phase 4 and wait for the user's next instruction.
+2. Review Recipes and Meal templates using your actual ingredient weights and measured yield. Existing history is preserved; retain original labels because full recovery is still Phase 7.
+3. Stop before Phase 5 and wait for the user's next instruction.

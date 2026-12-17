@@ -7,7 +7,10 @@ import type {
 } from '@/data/diary-models';
 
 export function summarizeEntries(
-  entries: Pick<DiaryEntry, 'grams' | 'nutrientSnapshot'>[],
+  entries: (Pick<DiaryEntry, 'grams' | 'nutrientSnapshot'> & {
+    knownSubtotalSnapshot?: Nutrients;
+    coverageSnapshot?: Record<NutrientId, number>;
+  })[],
 ) {
   const known = unknownNutrients(),
     coverage = {} as Record<NutrientId, number>;
@@ -15,11 +18,15 @@ export function summarizeEntries(
   for (const id of nutrientIds) {
     let total = 0,
       knownMass = 0;
-    for (const entry of entries)
-      if (entry.nutrientSnapshot[id] !== null) {
-        total += entry.nutrientSnapshot[id];
-        knownMass += entry.grams;
+    for (const entry of entries) {
+      const value = entry.knownSubtotalSnapshot
+        ? entry.knownSubtotalSnapshot[id]
+        : entry.nutrientSnapshot[id];
+      if (value !== null) {
+        total += value;
+        knownMass += entry.grams * (entry.coverageSnapshot?.[id] ?? 1);
       }
+    }
     known[id] = knownMass > 0 ? total : null;
     coverage[id] = mass > 0 ? knownMass / mass : 0;
   }

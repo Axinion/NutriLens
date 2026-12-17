@@ -1,6 +1,6 @@
 # Privacy and local storage
 
-NutriLens runs on this computer at `http://localhost:5173`. The current Phase 3 application has no accounts, telemetry, cloud sync, paid API, external fonts, remote images or AI calls. Preferences and custom/source foods now persist in IndexedDB; the old localStorage format is retained only for migration. Diary entries, day status and target revisions now persist locally. Dietary notes and exclusions are optional and may be sensitive. They are not allergy checks or medical advice.
+NutriLens runs on this computer at `http://localhost:5173`. The current Phase 4 application has no accounts, telemetry, cloud sync, paid API, external fonts, remote images or AI calls. Preferences and custom/source foods now persist in IndexedDB; the old localStorage format is retained only for migration. Diary entries, recipes, templates, day status and target revisions persist locally. Dietary notes and exclusions are optional and may be sensitive. They are not allergy checks or medical advice.
 
 Use the same origin and browser profile. Browser clearing, storage eviction, private browsing, or a different profile can erase or separate saved settings. A storage error is shown visibly; the current tab can continue with session-only settings. Changing theme or saving preferences does not send data anywhere.
 
@@ -27,3 +27,9 @@ Confirmed entries store measured quantities, full source food/portion/nutrient s
 Entry writes, copies and undo are transactional. Stale revisions are rejected to avoid overwriting another tab. Failed writes preserve the previous diary; they are not represented as saved session-only diary entries. Undo retains the last change in tab memory, is replaced by a later diary mutation, and is lost on reload. Day completion is explicit and changes reopen affected days. Preferences can hide calories or all target comparisons without deleting intake/history.
 
 Target profiles retain effective dates and immutable revisions. Optional bundled DRI context records only the chosen general-adult age band and life stage; no weight, sex or birth date is required for the two supported references. Selecting a reference is optional and does not establish clinical suitability. No diary/profile/context is sent to a provider in Phase 3. Backup/recovery remains a later phase; retain source labels and avoid clearing this browser's data.
+
+## Phase 4 recipe and template history
+
+Recipe names, preparation notes, ingredient weights/source snapshots, cooked yields, serving counts and saved revisions stay in the same browser database. Templates retain full snapshots of their selected foods and recipes. These may reveal personal habits. No recipe, template, search or log action sends them off-device. Creating or editing a library item does not record intake.
+
+Deleting a recipe or template removes that library item after confirmation. Diary entries and other templates deliberately retain independent source snapshots, including deleted recipe ingredients/notes, to preserve historical math. This is not an erase-all-data action. A recipe's saved library revisions disappear with the library item; their embedded diary/template copies remain. Full user-data deletion/export/recovery is Phase 7. Preference reset preserves recipes/templates just as it preserves diary entries. Source publishing and retained test screenshots use isolated test contexts, actual USDA foods or clearly labeled synthetic test inputs, never the user's browser records.

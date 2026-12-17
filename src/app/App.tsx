@@ -8,6 +8,11 @@ import { PreferencesProvider, usePreferences } from './preferences-context';
 import { ErrorBoundary } from './error-boundary';
 import { Shell } from './shell';
 
+const RecipesPage = lazy(() =>
+  import('@/features/recipes').then((module) => ({
+    default: module.RecipesPage,
+  })),
+);
 const FoodSearchPage = lazy(() =>
   import('@/features/food-search').then((module) => ({
     default: module.FoodSearchPage,
@@ -81,7 +86,17 @@ function AppRoutes() {
         <Route path="coach" element={<AvailabilityPage feature="coach" />} />
         <Route
           path="recipes"
-          element={<AvailabilityPage feature="recipes" />}
+          element={
+            <Suspense
+              fallback={
+                <div className="route-loading" role="status">
+                  Opening your recipe collection…
+                </div>
+              }
+            >
+              <RecipesPage />
+            </Suspense>
+          }
         />
         <Route
           path="settings"

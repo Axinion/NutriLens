@@ -231,7 +231,11 @@ test('custom food edits and deletion do not change diary history or quick re-log
   const records = await storedRecords<DiaryEntry>(page, 'diaryEntries');
   expect(records).toHaveLength(3);
   expect(
-    records.every((entry) => entry.foodSnapshot.nutrients['1003'] === 20),
+    records.every(
+      (entry) =>
+        entry.schemaVersion === 1 &&
+        entry.foodSnapshot.nutrients['1003'] === 20,
+    ),
   ).toBe(true);
   expect((await databaseCounts(page)).foods).toBe(0);
   await dismissNotice(page);
