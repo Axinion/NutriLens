@@ -1,6 +1,6 @@
 # Phase status
 
-Authorization: Phase 0/1 completed; implement Phase 2, commit and push to `Axinion/NutriLens`, stop before Phase 3.
+Authorization: implement Phase 3, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 4.
 
 ## Phase 0 — Passed
 
@@ -93,23 +93,60 @@ Initial verification exposed missing worker initialization, HTTP-transparent gzi
 
 The user explicitly replaced Phase 8 Ollama/local inference with optional Grok API explanations because the current PC cannot support local models. The API key will be supplied when that phase is reached. This authorizes the narrow future external/possibly paid inference exception, with deterministic default/fallback, explicit outgoing-context preview, server-side key handling, loopback/origin restrictions and documented cost/privacy controls. Primary/execution plans, contributor rules, architecture and privacy notes are updated together. No code, dependency, credential, API request or later phase is introduced by this documentation change. Historical Phase 0/1 specification checksum records refer to the original supplied Revision 2 file; the repository copy now includes this explicit user amendment. Validation: `npm run format:check` and `git diff --check` passed. Application tests/build were not rerun for this documentation-only amendment.
 
-## Phase 3 — Not authorized / not started
+## Phase 3 — Passed
 
-Diary writes, day completion, daily totals, goals by effective date and logging flows remain deferred. Quantity controls calculate previews only. Recommendations, recipe editing, charts and complete backup/restore remain later phases.
+Deliverables: version 3 database migration with independent diary snapshots, day status and immutable effective-dated goals; add/edit/delete/undo, four meals, explicit copy destinations, favorites/recent quick re-log; reactive daily/per-meal totals and mass-based nutrient coverage; quantity/portion/date controls; complete/partial/unlogged day semantics; optional targets/analysis/calorie visibility; reviewed opt-in adult reference targets with required context. Preserve all existing source/custom foods, preferences and legacy snapshot contracts. No recipes, charts, recommendation engine or Grok integration.
+
+Planned files: diary/goal repositories and schemas, domain aggregation/goal math and tests, diary context/editor/dashboard, food detail logging and quick-log controls, settings/reference data, database/provider migrations, browser tests, phase/architecture/data/privacy/release documentation.
+
+Dependencies: existing free local stack only; review official NIH/NASEM DRI sources before bundling any reference values. No runtime network services, new paid dependencies or API keys.
+
+Acceptance: real USDA/custom food logging reloads offline; correct 100g + 50g arithmetic; known zero distinct from unknown and partial known subtotals; source edits/removal preserve old logs; edits use saved per100g values; undo and copy are transactional and cannot overwrite concurrent changes; completed days reopen on edits; local dates and original timezone preserved across DST/travel; historical target values use effective dates, display can be disabled; reference contexts cannot be guessed; format/lint/typecheck/unit/ETL/browser/build/catalog/license/audit checks pass and rendered light/dark responsive UI is inspected.
+
+### Phase 3 actual validation (December 17, 2026)
+
+macOS 27.2.1 arm64, Node 26.11.1, npm 11.20.0; Chrome 159.0.8154.59 driven by Playwright 1.66.0. Mobile/tablet sizes are emulated. No new runtime dependency was added; release version 0.3.0.
+
+| Check                               | Result                                                                                                                                                                                                                                          |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clean cached install                | `npm ci --offline --no-audit`: passed, 276 installed packages                                                                                                                                                                                   |
+| `npm run check`                     | Passed: formatting, lint with zero warnings, strict typecheck, 83 tests in 7 files, production build                                                                                                                                            |
+| `npm run test:etl`                  | 14 passed                                                                                                                                                                                                                                       |
+| `npm run catalog:rebuild:verify`    | All 32 files byte-identical; compiled trust index also verified                                                                                                                                                                                 |
+| `npm run catalog:verify` / licenses | 13,658 real records verified; 318 locked package license records, none unreviewed                                                                                                                                                               |
+| `npm audit --json`                  | Zero vulnerabilities; retained snapshot                                                                                                                                                                                                         |
+| Initial development browser tests   | New 8-case diary suite passed on desktop. Full development run: 99 passed, 2 benchmark skips, 4 old-label/save-timing failures; the corrected onboarding/history/context/serving scenarios then passed all 12 targeted cases across three sizes |
+| Final full production browser suite | 106 passed in 1.5 minutes; 2 intentional duplicate tablet/mobile benchmark skips                                                                                                                                                                |
+| Rendered inspection                 | Populated desktop/mobile diary, dark dashboard and entry editor inspected; required-width light/dark screenshots retained. Edit cancellation restores keyboard focus; copy dialogs and all routes pass axe checks                               |
+| Local binding                       | Dev and production preview verified on `[::1]:5173` only; no LAN listener                                                                                                                                                                       |
+
+Implemented behavior: immutable saved food/source math for real diary records; separate historical goal profiles; optional calorie/analysis controls; exact documented portions; favorites and actual recent logs; explicit copy previews/destinations; reactive known subtotals/coverage; transactional writes and last-change undo. Two bundled DRI nutrients have verified units/source tables and a required, supported general-adult context. No recipe/template/chart/recommendation or AI functionality was introduced.
+
+Findings fixed during validation: await reactive database reads before empty-state assertions/screenshots; replace old prerequisite/target-label checks with actual logging/goal behavior; prevent target-save reload races using explicit saving states and new committed-success messages; correct header primary-button contrast and restore meal disclosure indicators; reject invalid copy dates without a render error; remove pending references when their context changes; keep a hidden calorie target from changing the selected manual nutrient; restore editor/deletion focus to a connected trigger or the main region; wait for confirmed custom-food deletion and log saves before hard navigation. All source food data remains unchanged.
+
+Final static assets: main JS **355.82 kB / 114.27 kB gzip**, CSS **43.73 / 9.56 kB**, shared models **40.23 / 13.36 kB**, database **106.52 / 34.08 kB**, validation **89.55 / 25.07 kB**, worker **19.83 kB**. The food picker/search/settings remain separate chunks; no new paid or remote runtime dependency.
+
+Full-catalog Phase 3 production benchmark (`catalog-performance-phase3.json`): 13,658 foods, p95 worker query **8.9ms**, input-to-results **202.6ms** including debounce, indexing **572.5ms**; starter import **2.13s**, FNDDS **1.41s**. This is local concurrent Chrome evidence on this Mac, not a physical phone claim. Phase 2 measurements remain in the separate historical file.
+
+No known failing Phase 3 gates. Release 0.3.0 publication target: authorized GitHub `Axinion/NutriLens` `main`; Git history records the resulting commit. Phase 4 is not started.
+
+## Phase 4 — Not authorized / not started
+
+Recipe editor and meal templates remain deferred. Later insights/recommendations, backup and optional Grok also remain out of scope.
 
 ## Decisions and known limitations
 
-- Project-scoped Git repository on `codex/phase-2`; sibling projects and parent Git preserved. Phase 0/1 history and the tested Phase 2 boundary are published to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
+- Project-scoped Git repository on `codex/phase-3`; sibling projects and parent Git preserved. Phase 0/1 history and the tested Phase 2 boundary are published to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
 - Six reference trackers were reviewed before bootstrap at pinned commits/licenses. Clean implementation; no tracker source, assets or compiled catalog copied. See `repository-review.md`.
 - Browser IndexedDB is canonical; valid legacy preferences migrate only after transactional read-back. Unsupported/corrupt records are preserved until explicit reset. An open form retains its draft across external preference changes.
 - System fonts, local SVG artwork, local same-origin worker. Internet-disconnected tests block external HTTP while keeping localhost running; server-independent offline launch is not implemented.
-- Browser clearing, private mode or eviction can erase preferences/custom foods. Persistent-storage permission cannot prevent explicit clearing. Full backup/recovery is Phase 7; retain original labels.
+- Browser clearing, private mode or eviction can erase preferences/custom foods and diary records. Persistent-storage permission cannot prevent explicit clearing. Full backup/recovery is Phase 7; retain original labels. Undo is only the latest diary change in the current tab, lost on reload, and is not a backup.
 - Search covers these reviewed USDA releases, not a comprehensive worldwide/branded catalog. No automatic allergy/diet evidence is inferred. Optional pack updates currently require explicit removal/reinstallation of the bundled release.
 - Chrome tested; Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
 - Grocery list deferred per Revision 2. No PWA, service worker, camera, barcode or optional AI dependencies introduced.
-- No known failing Phase 2 gates. The development and final production suites both passed; raw archives and browser user records are excluded from Git.
+- Phases 0–3 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
 
 ## Next actions
 
 1. Review at `http://localhost:5173` with production preview running; install catalog packs from Food Search/Settings.
-2. Stop before Phase 3 and wait for the user's next instruction.
+2. Stop before Phase 4 and wait for the user's next instruction.

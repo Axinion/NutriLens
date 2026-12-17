@@ -1,3 +1,13 @@
+# 0.3.0 — Phase 3 diary and nutrition dashboard
+
+- Confirmed local diary logging from search, food details, favorites and recent foods; four meals, measured grams/documented portions, entry edits/deletes and last-change undo with concurrent revision protection.
+- Explicit meal/day copy previews append to a chosen date/meal; preserved source snapshots support historical re-log even after source food edits or catalog removal.
+- Reactive daily/per-meal totals, all-nutrient details, known subtotals and mass coverage. Empty days remain unlogged; completion is explicit and edits reopen days.
+- Effective-dated target revisions, optional analysis/calorie visibility, manual aim/upper/range targets, and opt-in reviewed calcium/vitamin D references for supported adult context. No automatic calorie prescription or deficiency diagnosis.
+- Version 3 database preserves source/custom foods, preferences and Phase 2 contracts. Diary dates/timezones survive reload/travel; write failures preserve previous records.
+
+Phase 4 has not started. Recipes, weekly insights, deterministic recommendations, full backup/restore and optional Grok remain later phases. Undo is tab-memory only; browser clearing can erase local diary data. See `phase-status.md` for actual validation results and limitations.
+
 # 0.2.0 — Phase 2 local persistence and food catalog
 
 - Versioned Dexie/IndexedDB storage and transactional migration of existing preferences; explicit storage failure and recovery states.

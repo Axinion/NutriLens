@@ -9,6 +9,7 @@ import { afterEach, vi } from 'vitest';
 afterEach(async () => {
   cleanup();
   localStorage.clear();
+  sessionStorage.clear();
   await Promise.all(db.tables.map((table) => table.clear()));
 });
 Object.defineProperty(window, 'matchMedia', {

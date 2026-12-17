@@ -25,7 +25,9 @@ describe('working application shell', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Today.' }),
     ).toBeInTheDocument();
-    expect(screen.getAllByLabelText('No recorded intake')).toHaveLength(4);
+    expect(await screen.findAllByLabelText('No recorded intake')).toHaveLength(
+      4,
+    );
     expect(
       screen.queryByRole('heading', { name: 'Calories' }),
     ).not.toBeInTheDocument();
@@ -69,17 +71,17 @@ describe('working application shell', () => {
     );
     expect(localStorage.getItem(PREFERENCES_KEY)).toBe('{broken');
   });
-  it('gives add-food actions a real prerequisite dialog', async () => {
+  it('opens a real local food picker without writing an entry', async () => {
     savePreferences({ ...defaultPreferences, onboarded: true });
     render(<App />);
     await userEvent.click(
       (await screen.findAllByRole('button', { name: 'Add food' }))[0]!,
     );
     expect(await screen.findByRole('dialog')).toHaveTextContent(
-      'Explore foods before logging.',
+      'Add food to your day',
     );
     await userEvent.click(
-      screen.getByRole('link', { name: /Explore food catalog/ }),
+      await screen.findByRole('link', { name: /Open food catalog/ }),
     );
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Food Search' }),

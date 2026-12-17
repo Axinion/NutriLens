@@ -108,6 +108,7 @@ export type FoodUsage = {
   favorite: boolean;
   lastViewedAt: number | null;
   usualGrams: number | null;
+  lastLoggedAt?: number;
 };
 export type EntrySnapshot = {
   id: string;

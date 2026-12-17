@@ -130,7 +130,7 @@ test('meal disclosure and add-food dialog work, contain focus, restore focus, an
   });
   await add.click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('Explore foods before logging.');
+  await expect(dialog).toContainText('Add food to your day');
   for (let index = 0; index < 8; index++) {
     await page.keyboard.press('Tab');
     expect(
@@ -143,7 +143,7 @@ test('meal disclosure and add-food dialog work, contain focus, restore focus, an
   await expect(dialog).toBeHidden();
   await expect(add).toBeFocused();
   await add.click();
-  await dialog.getByRole('link', { name: 'Explore food catalog' }).click();
+  await dialog.getByRole('link', { name: 'Open food catalog' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Food Search',
   );
@@ -164,7 +164,9 @@ test('onboarding saves selected preferences and targets without an account', asy
   await page.getByRole('button', { name: 'Make yourself at home' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Today.');
   await expect(
-    page.getByText('Selected target · 70 g', { exact: true }),
+    page
+      .getByTestId('daily-protein')
+      .getByText('Selected aim 70 g', { exact: true }),
   ).toBeVisible();
   await page.reload();
   await openNavigation(page, 'Settings');
@@ -413,6 +415,8 @@ test('all routes are accessible, fit the viewport, and produce no runtime errors
   ]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    if (path === '/' || path === '/diary')
+      await expect(page.getByTestId('daily-protein')).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -427,6 +431,8 @@ test('all routes are accessible, fit the viewport, and produce no runtime errors
     ).toEqual([]);
   }
   await page.goto('/');
+  await expect(page.getByTestId('daily-protein')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     animations: 'disabled',
     path: `docs/screenshots/today-${testInfo.project.name}.png`,
@@ -438,6 +444,8 @@ test('all routes are accessible, fit the viewport, and produce no runtime errors
     .getByRole('button', { name: 'Save preferences', exact: true })
     .click();
   await page.goto('/');
+  await expect(page.getByTestId('daily-protein')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     animations: 'disabled',
     path: `docs/screenshots/today-dark-${testInfo.project.name}.png`,

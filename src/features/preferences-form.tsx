@@ -16,6 +16,7 @@ export function PreferencesForm({
   const [draft, setDraft] = useState<Preferences>(structuredClone(preferences));
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
   const id = useId();
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -37,13 +38,16 @@ export function PreferencesForm({
       setMessage('');
       return;
     }
+    setMessage('');
+    setSaving(true);
     const saved = await update(result.data);
+    setSaving(false);
     setDraft(result.data);
     setError('');
     setMessage(
       saved
         ? 'Your preferences are saved on this device.'
-        : 'Preferences updated for this tab only. See the storage notice.',
+        : 'Display preferences updated for this tab only; target history was not saved. See the storage notice.',
     );
     onComplete?.();
   }
@@ -160,8 +164,9 @@ export function PreferencesForm({
           <span>
             <strong>Save my own daily targets</strong>
             <small>
-              Optional reference preferences. Intake comparisons arrive with
-              diary logging.
+              Show comparisons with your selected effective-dated targets.
+              Simple target edits below apply from today; advanced targets and
+              reference choices are in “Targets with a history.”
             </small>
           </span>
         </label>
@@ -202,8 +207,12 @@ export function PreferencesForm({
         </p>
       )}
       <div className="form-footer">
-        <Button type="submit">
-          {onboarding ? 'Make yourself at home' : 'Save preferences'}
+        <Button type="submit" disabled={saving}>
+          {saving
+            ? 'Saving…'
+            : onboarding
+              ? 'Make yourself at home'
+              : 'Save preferences'}
         </Button>
         <p role="status" aria-live="polite" className="save-status">
           {message || 'Only saved in this browser. Always editable.'}

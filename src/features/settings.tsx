@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { PreferencesForm } from './preferences-form';
+import { GoalSettings } from './goal-settings';
 import { CatalogManager } from './catalog-manager';
 
 export function SettingsPage() {
@@ -28,8 +29,11 @@ export function SettingsPage() {
         </div>
       </div>
       <div className="settings-layout">
-        <div className="card">
-          <PreferencesForm key={revision} />
+        <div className="stack">
+          <div className="card">
+            <PreferencesForm key={revision} />
+          </div>
+          <GoalSettings />
         </div>
         <aside className="stack">
           <section className="card info-card">
@@ -79,9 +83,9 @@ export function SettingsPage() {
                 <DialogTitle>Reset your preferences?</DialogTitle>
                 <DialogDescription>
                   This removes only NutriLens appearance, units, food notes,
-                  targets, and setup preferences from this browser. Your custom
-                  foods, installed catalogs and historical snapshots are
-                  preserved.
+                  current target display settings, and setup preferences. Your
+                  diary, custom foods, installed catalogs and historical target
+                  revisions are preserved.
                 </DialogDescription>
                 <div className="dialog-actions">
                   <DialogClose asChild>

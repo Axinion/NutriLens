@@ -1,6 +1,6 @@
-# Data dictionary — Phase 2 local catalog
+# Data dictionary — Phase 3 diary and targets
 
-The following fields document the Phase 1 legacy preference format. Only preferences persisted in that release. There is no food, diary, recipe, goal-history, recommendation, or catalog database yet. Future entities in the primary specification remain design contracts until their authorized phase.
+The following fields document the Phase 1 legacy preference format. Only preferences persisted in that release. At that time no food/diary/goal-history database existed. The current version 3 entities are documented below; recipe and recommendation entities remain future contracts.
 
 Storage key: `nutrilens.preferences.v1`, at the fixed `http://localhost:5173` origin. Zod validates the complete supported record. Reads are bounded to 16,384 characters; unknown versions or malformed data are preserved and block overwrites until explicit preference reset.
 
@@ -41,3 +41,22 @@ The preceding section describes the retained Phase 1 import format. Ongoing pref
 Canonical nutrient keys are verified USDA FDC IDs from `src/data/nutrient-registry.json`; display units are registry-controlled. All 16 fields are number or null, including unavailable energy. Source nutrient identifiers are separately preserved to distinguish the FNDDS legacy-number namespace. Preparation and alias labels never imply dietary/allergen evidence.
 
 Indexes: food primary ID, packId/provider, unique compound provider+sourceId, dataset/category/brand; foodUsage primary foodId and lastViewedAt; snapshots localDate and compound localDate+meal. Nutrition values are not blindly indexed. Atomic source-pack writes/removal and custom edits preserve historical snapshots.
+
+## Phase 3 current schema
+
+IndexedDB version 3 preserves all prior tables and adds:
+
+| Entity                    | Fields and behavior                                                                                                                                                                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| diaryEntries              | UUID `id`, UUID `revision`, schemaVersion 1, explicit localDate (1900–2100), breakfast/lunch/dinner/snacks, originalTimezone, foodId/name, full immutable Food snapshot, grams, nullable documented portion snapshot (id/label/grams/quantity), scaled nutrient snapshot, sourceVersion, UTC createdAt/updatedAt |
+| dayStatuses               | localDate primary key, unlogged/partial/complete, UTC updatedAt; a day with no entries is unlogged, changes reopen completion                                                                                                                                                                                    |
+| goalProfiles              | UUID, unique monotonic sequence, effectiveFrom local day, UTC createdAt, per-nutrient goals, nullable supported reference context; append-only revisions                                                                                                                                                         |
+| NutrientGoal              | minimum/maximum/range, nullable positive min/max, optional separate UL, manual/legacy-preferences/nih-dri source, nullable reference version/URL                                                                                                                                                                 |
+| foodUsage additions       | optional actual lastLoggedAt and usualGrams; recently viewed remains distinct from logged                                                                                                                                                                                                                        |
+| Undo change (memory only) | before/after validated entry arrays and action label; expected revision checks; last change only, lost on reload                                                                                                                                                                                                 |
+
+Diary indexes: id, localDate, compound localDate+meal, foodId, createdAt. Goal indexes: effectiveFrom and unique sequence. Day status indexes: localDate and status. Nutrition amounts are not indexed. Per-portion amounts have a separate finite bound from per100g values and are validated against the saved source vector and documented gram equivalence. Source values and unknowns are never silently recomputed from a changed catalog.
+
+Selected display day is shared in React context and remembered in sessionStorage for that tab. Entry localDate and original timezone are stored independently of UTC timestamps and remain stable across travel. Copying intentionally selects a new day and records the new entry's current timezone. UI edits use optimistic UUID revisions; immutable original createdAt/timezone and source snapshots persist. A successful edit gets a new revision and UTC updatedAt.
+
+A known subtotal is the sum of recorded known contributions; coverage is logged mass with a known value divided by all logged mass. No entries means null/unknown, never inferred zero intake. Goal comparisons require known nutrient coverage and reflect partial versus completed day state; they are not clinical assessments. Targets are not prescribed. Preference targets are a convenient current-day input, while `goalProfiles` is canonical for historical comparisons.

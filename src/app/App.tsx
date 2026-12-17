@@ -1,7 +1,7 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { localDate } from '@/domain/dates';
+import { DiaryProvider, useDiary } from './diary-context';
 import { AvailabilityPage } from '@/features/availability';
 import { DiaryPage, TodayPage } from '@/features/dashboard';
 import { PreferencesProvider, usePreferences } from './preferences-context';
@@ -26,7 +26,7 @@ const OnboardingPage = lazy(() =>
 
 function AppRoutes() {
   const { preferences } = usePreferences();
-  const [date, setDate] = useState(localDate);
+  const { date, setDate } = useDiary();
   return (
     <Routes>
       <Route element={<Shell />}>
@@ -120,7 +120,9 @@ export function App() {
     <ErrorBoundary>
       <PreferencesProvider>
         <BrowserRouter>
-          <AppRoutes />
+          <DiaryProvider>
+            <AppRoutes />
+          </DiaryProvider>
         </BrowserRouter>
       </PreferencesProvider>
     </ErrorBoundary>

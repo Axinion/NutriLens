@@ -1,3 +1,4 @@
+import { initializeGoalHistory, syncPreferenceGoals } from './goals-repository';
 import {
   defaultPreferences,
   PREFERENCES_KEY,
@@ -22,6 +23,7 @@ export async function initializePreferences(
           issue:
             'Saved database settings are from an unsupported version. They have been preserved. Reset preferences in Settings to use this version.',
         };
+      await initializeGoalHistory(parsed.data, database);
       return { preferences: parsed.data, canWrite: true, issue: null };
     }
     const legacy = readPreferences();
@@ -54,6 +56,7 @@ export async function initializePreferences(
         /* Keep the legacy copy if its removal is blocked. */
       }
     }
+    await initializeGoalHistory(legacy.preferences, database);
     return legacy;
   } catch {
     const legacy = readPreferences();
@@ -69,13 +72,24 @@ export async function initializePreferences(
 export async function writePreferences(
   value: Preferences,
   database: NutriLensDB = db,
+  syncTargets = true,
 ) {
   const valid = preferencesSchema.parse(value);
-  await database.preferences.put({
-    id: 'user',
-    value: valid,
-    updatedAt: new Date().toISOString(),
-  });
+  await database.transaction(
+    'rw',
+    database.preferences,
+    database.goalProfiles,
+    async () => {
+      const previous = await database.preferences.get('user');
+      if (syncTargets)
+        await syncPreferenceGoals(valid, previous?.value, database);
+      await database.preferences.put({
+        id: 'user',
+        value: valid,
+        updatedAt: new Date().toISOString(),
+      });
+    },
+  );
 }
 
 export async function resetPreferences(database: NutriLensDB = db) {
@@ -89,7 +103,11 @@ export async function resetPreferences(database: NutriLensDB = db) {
     );
   }
   try {
-    await writePreferences(structuredClone(defaultPreferences), database);
+    await writePreferences(
+      structuredClone(defaultPreferences),
+      database,
+      false,
+    );
   } catch (error) {
     if (original !== null) {
       try {

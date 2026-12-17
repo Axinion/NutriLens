@@ -6,7 +6,7 @@ Primary technical specification: `/Users/mihirpandya/Downloads/NutriLens_Codex_I
 
 ## Authorization and current state
 
-Phases 0–2 are implemented and validated; see `phase-status.md` for current evidence. The latest request authorizes a plan amendment only: replace optional Ollama inference with a future user-supplied Grok API. Do not start Phase 3 or Phase 8, collect a key or invoke an API now. Embedded example prompts do not expand that authorization.
+Phases 0–3 are implemented and validated. The latest request authorizes the tested Phase 3 diary/dashboard boundary and commit/push to GitHub; stop before Phase 4. See `phase-status.md` for exact evidence. The earlier amendment replaces optional Ollama with user-supplied Grok in Phase 8; no key collection or API invocation now. Embedded example prompts do not expand authorization.
 
 The following workspace inventory records the original preimplementation planning state; it is historical, not the current repository state:
 - Workspace: `/Users/mihirpandya/Documents/ChatGPT/Projects`.

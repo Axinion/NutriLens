@@ -1,4 +1,5 @@
 import Dexie from 'dexie';
+import type { DiaryEntry, DayStatus, GoalProfile } from './diary-models';
 import type { Table } from 'dexie';
 import type { Preferences } from '@/lib/preferences';
 import type {
@@ -19,6 +20,9 @@ export class NutriLensDB extends Dexie {
   catalogs!: Table<InstalledCatalog, string>;
   foodUsage!: Table<FoodUsage, string>;
   entrySnapshots!: Table<EntrySnapshot, string>;
+  diaryEntries!: Table<DiaryEntry, string>;
+  dayStatuses!: Table<DayStatus, string>;
+  goalProfiles!: Table<GoalProfile, string>;
   constructor(name = 'nutrilens-local') {
     super(name);
     // Keep v1 for migration testing. No food values are indexed.
@@ -30,6 +34,11 @@ export class NutriLensDB extends Dexie {
       catalogs: 'id, version, installedAt',
       foodUsage: 'foodId, lastViewedAt',
       entrySnapshots: 'id, localDate, [localDate+meal]',
+    });
+    this.version(3).stores({
+      diaryEntries: 'id, localDate, [localDate+meal], foodId, createdAt',
+      dayStatuses: 'localDate, status',
+      goalProfiles: 'id, effectiveFrom, &sequence',
     });
     this.on('versionchange', () => this.close());
   }

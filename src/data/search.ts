@@ -94,7 +94,8 @@ export class FoodSearchIndex {
       (normalized && fold(food.name) === normalized ? 100 : 0) +
       (normalized && fold(food.name).startsWith(normalized) ? 10 : 0) +
       (usage[food.id]?.favorite ? 3 : 0) +
-      (usage[food.id]?.lastViewedAt ? 0.25 : 0);
+      (usage[food.id]?.lastViewedAt ? 0.25 : 0) +
+      (usage[food.id]?.lastLoggedAt ? 0.5 : 0);
     filtered.sort(
       (a, b) =>
         score(b) - score(a) ||

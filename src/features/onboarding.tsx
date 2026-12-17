@@ -55,9 +55,9 @@ export function OnboardingPage() {
           <section className="note-card">
             <h2>A foundation, thoughtfully built</h2>
             <p>
-              This release includes local preferences, verified USDA food search
-              and custom label foods. Diary logging comes next. There are no
-              sample meals or invented nutrition numbers.
+              This release includes local preferences, verified USDA food
+              search, custom label foods, and diary logging. There are no sample
+              meals or invented nutrition numbers.
             </p>
             <p>
               For adult general wellness. NutriLens does not diagnose conditions

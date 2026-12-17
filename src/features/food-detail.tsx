@@ -11,6 +11,7 @@ import {
 import type { Food } from '@/data/models';
 import { displayNutrient, scaleNutrients } from '@/domain/nutrients';
 import { usePreferences } from '@/app/preferences-context';
+import { AddFoodButton } from '@/components/add-food';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -175,8 +176,13 @@ export function FoodDetail({
       )}
       <p className="field-hint">
         Unavailable is different from a measured zero. No macro-based energy
-        estimate is substituted. Diary logging arrives in Phase 3.
+        estimate is substituted.
       </p>
+      <AddFoodButton
+        food={stripStorage(food)}
+        initialGrams={preview ? grams : 100}
+        label="Log this food"
+      />
       <details className="source-details">
         <summary>Source, basis & provenance</summary>
         <dl>

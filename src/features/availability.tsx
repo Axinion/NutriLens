@@ -66,7 +66,7 @@ const features = {
     label: 'THOUGHTFUL, TRANSPARENT GUIDANCE',
     heading: 'Recommendations begin with evidence.',
     description:
-      'The coach arrives after verified food data, diary logging, and insight checks. It will use deterministic calculations before any optional local AI.',
+      'The coach arrives after verified food data, diary logging, and insight checks. It will use deterministic calculations before optional Grok explanations.',
     items: [
       [
         'Explain every suggestion',

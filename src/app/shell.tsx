@@ -63,8 +63,9 @@ function PrivacyDialog() {
         </DialogDescription>
         <p className="field-hint">
           Keep the localhost server running when internet is disconnected.
-          Browser clearing, private mode, and storage eviction can erase
-          settings. This build does not collect diary records.
+          Browser clearing, private mode, and storage eviction can erase your
+          diary and custom foods. Keep original labels; full backup and recovery
+          arrive in a later phase.
         </p>
         <DialogClose asChild>
           <Button>Got it</Button>

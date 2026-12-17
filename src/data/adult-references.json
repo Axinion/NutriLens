@@ -1,0 +1,26 @@
+{
+  "version": "NASEM-2011-NIH-ODS-reviewed-2026-12-17",
+  "reviewedOn": "2026-12-17",
+  "ageBand": "19-50",
+  "lifeStage": "general-adult",
+  "values": [
+    {
+      "nutrientId": "1087",
+      "unit": "mg",
+      "rda": 1000,
+      "upperLimit": 2500,
+      "sourceUrl": "https://ods.od.nih.gov/factsheets/Calcium-Healthprofessional/",
+      "rdaTable": "Table 1, 19–50 years",
+      "upperTable": "Table 3, 19–50 years"
+    },
+    {
+      "nutrientId": "1114",
+      "unit": "mcg",
+      "rda": 15,
+      "upperLimit": 100,
+      "sourceUrl": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "rdaTable": "Table 2, 19–50 years",
+      "upperTable": "Table 4, 19–50 years"
+    }
+  ]
+}
