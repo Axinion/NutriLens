@@ -45,7 +45,7 @@ Validated December 16, 2026 (America/Chicago), on macOS 27.2.1 arm64, Node 26.11
 | Dev and preview startup                                                                               | Both worked on localhost:5173; `lsof` confirmed `[::1]:5173` only                                                                                                           |
 | Specification preservation                                                                            | SHA-256 `dd6e4fc7b55d42aa51409a309add1d63202aa7dde3934653375a628af9979308`, identical to supplied Revision 2 file                                                           |
 
-Final measured production assets: main JS 456.81 kB / 142.84 kB gzip; CSS 29.75 kB / 7.12 kB gzip; onboarding/settings/preferences form are separate small lazy chunks. No catalog is included, and no search/import/diary performance is claimed.
+Final measured production assets: main JS 456.81 kB / 142.84 kB gzip; CSS 30.97 kB / 7.34 kB gzip; onboarding/settings/preferences form are separate small lazy chunks. No catalog is included, and no search/import/diary performance is claimed.
 
 Rendered screenshots were inspected in light/dark at the required widths and retained in `docs/screenshots/`. Full-page mobile screenshots capture fixed bottom navigation at the original viewport position. Initial contrast, initial-focus, compact-button naming and suspended-route loading findings were fixed and the affected checks rerun successfully. There are no known failing Phase 0/1 gates.
 
