@@ -1,10 +1,15 @@
+import { Blob as NodeBlob } from 'node:buffer';
+import { webcrypto } from 'node:crypto';
+import 'fake-indexeddb/auto';
+import { db } from '../src/data/database';
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
   localStorage.clear();
+  await Promise.all(db.tables.map((table) => table.clear()));
 });
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -18,4 +23,13 @@ Object.defineProperty(window, 'matchMedia', {
     removeEventListener: vi.fn(),
     dispatchEvent: vi.fn(),
   })),
+});
+
+Object.defineProperty(globalThis, 'Blob', {
+  value: NodeBlob,
+  configurable: true,
+});
+Object.defineProperty(globalThis, 'crypto', {
+  value: webcrypto,
+  configurable: true,
 });

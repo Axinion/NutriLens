@@ -7,6 +7,7 @@ import {
   savePreferences,
 } from '@/lib/preferences';
 import { App } from './App';
+import { db } from '@/data/database';
 import { ErrorBoundary } from './error-boundary';
 
 beforeEach(() => {
@@ -28,9 +29,7 @@ describe('working application shell', () => {
     expect(
       screen.queryByRole('heading', { name: 'Calories' }),
     ).not.toBeInTheDocument();
-    expect(
-      JSON.parse(localStorage.getItem(PREFERENCES_KEY) ?? '{}').onboarded,
-    ).toBe(true);
+    expect((await db.preferences.get('user'))?.value.onboarded).toBe(true);
   });
   it('saves optional targets, theme, and exclusions', async () => {
     window.history.replaceState({}, '', '/settings');
@@ -55,7 +54,7 @@ describe('working application shell', () => {
     await waitFor(() =>
       expect(document.documentElement.dataset.theme).toBe('dark'),
     );
-    const saved = JSON.parse(localStorage.getItem(PREFERENCES_KEY) ?? '{}');
+    const saved = (await db.preferences.get('user'))!.value;
     expect(saved.targets.protein).toBe(70);
     expect(saved.exclusions).toBe('Peanuts');
   });
@@ -74,18 +73,18 @@ describe('working application shell', () => {
     savePreferences({ ...defaultPreferences, onboarded: true });
     render(<App />);
     await userEvent.click(
-      screen.getAllByRole('button', { name: 'Add food' })[0]!,
+      (await screen.findAllByRole('button', { name: 'Add food' }))[0]!,
     );
     expect(await screen.findByRole('dialog')).toHaveTextContent(
-      'A real food catalog comes first.',
+      'Explore foods before logging.',
     );
     await userEvent.click(
-      screen.getByRole('link', { name: /View catalog status/ }),
+      screen.getByRole('link', { name: /Explore food catalog/ }),
     );
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Food Search' }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(await screen.findByRole('searchbox')).toBeInTheDocument();
   });
   it('shows a recoverable error without clearing settings', () => {
     function Broken() {

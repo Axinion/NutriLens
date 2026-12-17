@@ -44,8 +44,8 @@ export function OnboardingPage() {
             </p>
             <Button
               variant="outline"
-              onClick={() => {
-                update({ ...preferences, onboarded: true });
+              onClick={async () => {
+                await update({ ...preferences, onboarded: true });
                 void navigate('/');
               }}
             >
@@ -55,8 +55,8 @@ export function OnboardingPage() {
           <section className="note-card">
             <h2>A foundation, thoughtfully built</h2>
             <p>
-              This first release includes your app layout and preferences.
-              Verified food data and diary logging come next. There are no
+              This release includes local preferences, verified USDA food search
+              and custom label foods. Diary logging comes next. There are no
               sample meals or invented nutrition numbers.
             </p>
             <p>

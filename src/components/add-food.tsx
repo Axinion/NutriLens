@@ -36,16 +36,16 @@ export function AddFoodButton({
         <span className="feature-icon">
           <Database size={25} aria-hidden="true" />
         </span>
-        <DialogTitle>A real food catalog comes first.</DialogTitle>
+        <DialogTitle>Explore foods before logging.</DialogTitle>
         <DialogDescription>
           {meal ? `Adding to ${meal.toLowerCase()} ` : 'Adding food '}will be
-          available after local USDA catalog import and diary logging are
-          implemented. This build includes the app shell and preferences, with
-          no sample foods or nutrition estimates.
+          available with diary logging in Phase 3. You can already install
+          verified USDA packs, search local foods, preview portions, and save
+          custom foods. No diary entries will be created in this phase.
         </DialogDescription>
         <p className="field-hint">
-          No internet food lookup, API key, or account will be needed after
-          catalog setup.
+          Food data stays local. No internet food lookup, API key, or account is
+          needed after setup.
         </p>
         <div className="dialog-actions">
           <DialogClose asChild>
@@ -54,7 +54,7 @@ export function AddFoodButton({
           <DialogClose asChild>
             <Button asChild>
               <Link to="/search">
-                View catalog status <ArrowRight size={16} aria-hidden="true" />
+                Explore food catalog <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </Button>
           </DialogClose>

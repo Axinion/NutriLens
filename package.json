@@ -1,6 +1,6 @@
 {
   "name": "nutrilens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,7 @@
   },
   "packageManager": "npm@11.20.0",
   "scripts": {
-    "prebuild": "npm run licenses",
+    "prebuild": "npm run licenses && npm run catalog:verify",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
@@ -23,14 +23,20 @@
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report",
     "licenses": "node scripts/licenses.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "test:etl": "python3 -m unittest discover -s scripts/tests -v",
+    "catalog:verify": "node scripts/verify-catalog.mjs",
+    "catalog:rebuild:verify": "python3 scripts/verify_rebuild.py"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.3.5",
     "@radix-ui/react-slot": "1.5.3",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "dexie": "4.4.7",
+    "dexie-react-hooks": "4.4.0",
     "lucide-react": "1.93.0",
+    "minisearch": "7.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.8",
@@ -51,6 +57,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "fake-indexeddb": "6.2.9",
     "globals": "17.15.0",
     "jsdom": "31.3.0",
     "prettier": "3.10.3",

@@ -1,6 +1,6 @@
 # Phase status
 
-Authorization: implement Phase 0 and Phase 1, validate each, stop before Phase 2.
+Authorization: Phase 0/1 completed; implement Phase 2, commit and push to `Axinion/NutriLens`, stop before Phase 3.
 
 ## Phase 0 — Passed
 
@@ -49,26 +49,63 @@ Final measured production assets: main JS 456.81 kB / 142.84 kB gzip; CSS 30.97 
 
 Rendered screenshots were inspected in light/dark at the required widths and retained in `docs/screenshots/`. Full-page mobile screenshots capture fixed bottom navigation at the original viewport position. Initial contrast, initial-focus, compact-button naming and suspended-route loading findings were fixed and the affected checks rerun successfully. There are no known failing Phase 0/1 gates.
 
-## Phase 2 — Not authorized / not started
+## Phase 2 — Passed
 
-Dexie persistence, USDA ETL/catalog import, search, food details, custom foods are deferred. No production food data is bundled in Phases 0–1. This is a shell release, not a functioning nutrition tracker yet.
+Deliverables completed: versioned Dexie database and typed repositories; transactional Phase 1 preference migration; immutable future diary snapshot storage contract; standard-library Python acquisition/ETL/validation; pinned local starter and optional USDA packs; atomic pack import/removal with rollback; worker-based local search with prefix/fuzzy/alias/source/category/brand filtering and stable ranking; favorites/recent views; food details and gram/documented-portion scaling; unknown/zero and provenance display; validated custom label food CRUD; optional persistent-storage request and recoverable error states. No diary logging or Phase 3 daily totals.
+
+Files: `src/data`, `src/domain/nutrients*`, `src/workers`, catalog/search/detail/custom-food features, preference provider/settings, shared nutrient registry, `public/catalog`, Python acquisition/ETL/tests, real source fixtures, browser/integration tests, screenshots and documentation. The compiled trusted index is mirrored under `src/data`; the build verifier requires it to match the public pack index.
+
+Dependencies: Dexie 4.4.7 and dexie-react-hooks 4.4.0 (Apache-2.0), MiniSearch 7.2.0 (MIT), test-only fake-indexeddb 6.2.9 (Apache-2.0); Python standard library. No keys, external runtime assets, subscriptions, paid API, cloud or billing dependency.
+
+### Data acceptance
+
+- Starter: **8,227** foods (434 Foundation + 7,793 SR Legacy), **683,095 compressed bytes**. Optional FNDDS: **5,431** foods, **445,177 compressed bytes**. Total **13,658 unique source records**.
+- Official archive URLs, actual hashes/bytes, releases, source CSV inventories, omissions and missing fields retained. All source packs use a checked 16-nutrient registry and per-100g edible-portion basis; missing values remain null, measured zero remains known.
+- October 2026 Foundation archive was incomplete; use the complete April 2026 release. Exclude 34 dry-matter analytical records. Resolve FNDDS legacy nutrient numbers using verified nutrient metadata. No third-party compiled catalog, guessed density or macro-derived energy.
+- Food detail previews do not write diary entries. Custom foods are explicitly user-entered. Pack removal and custom changes preserve existing snapshot records; historical snapshot tests verify this contract without implementing diary flows.
+
+### Actual validation results
+
+Validated December 17, 2026 (America/Chicago), macOS 27.2.1 arm64, Node 26.11.1, npm 11.20.0, Chrome 159.0.8154.59 / Playwright 1.66.0. Desktop 1440×1000, tablet 768×1024 and mobile 360×800 are emulated viewports.
+
+| Check                            | Result                                                                                                                                                                                                           |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clean install                    | `npm ci --offline --no-audit`: passed, 276 installed packages                                                                                                                                                    |
+| `npm run check`                  | Passed: formatting, ESLint with zero warnings, strict TypeScript, 66 tests across six files, production build                                                                                                    |
+| `npm run test:etl`               | 14 passed: real USDA cross-checks, invalid CSV/archive bounds, units/energy, duplicates/conflicts, null/zero, portions, dry-matter basis and deterministic reruns                                                |
+| `npm run catalog:verify`         | Both packs, all chunk/manifest hashes and sizes, counts, source identity, nutrient basis and compiled index passed; no external calls                                                                            |
+| `npm run catalog:rebuild:verify` | All 32 generated catalog files byte-identical to reviewed artifacts                                                                                                                                              |
+| Development browser suite        | 79 passed; two intentional skips of duplicate tablet/mobile performance runs                                                                                                                                     |
+| Production browser suite         | 79 passed on production preview; two intentional duplicate benchmark skips                                                                                                                                       |
+| Accessibility/keyboard           | Axe checks on all routes plus catalog, food details and custom editor at all three sizes; modal/skip-link/focus/reduced-motion checks passed; catalog/custom/detail also checked in light and dark on production |
+| Offline/persistence/recovery     | Blocked external network, native IndexedDB migration/reload, real gzip HTTP and file imports, corrupt chunk rollback/retry, optional pack removal, custom CRUD and immutable snapshots passed                    |
+| `npm run licenses`               | 318 locked package records; zero undeclared or unreviewed licenses; runtime license texts bundled                                                                                                                |
+| `npm audit --json`               | Zero vulnerabilities at review time; retained in `dependency-audit.json`                                                                                                                                         |
+| Visual inspection                | Desktop/mobile search and nutrition table inspected; responsive screenshots retained in `docs/screenshots`                                                                                                       |
+
+Production assets: main JS 366.04 kB / 117.37 kB gzip; database 106.52 / 34.08 kB; validation 89.45 / 25.06 kB; lazy food search 40.76 / 13.45 kB; search worker 19.80 kB; CSS 38.01 / 8.48 kB. Catalogs load only on explicit installation.
+
+Performance: raw samples are in `catalog-performance.json`. The final production run over **13,658 foods** recorded **p95 worker search 6.6ms**, **input-to-results 192.7ms** including the 180ms debounce, **443.3ms indexing**, and **2.35s starter / 1.68s FNDDS import** (validation plus transaction). The starter install plus navigation/index startup took 4.83s. This meets the <300ms warm-search target on this Mac with a larger catalog than the starter-only requirement. Twelve warm queries were measured under concurrent browser-test load; no physical phone speed is claimed.
+
+Initial verification exposed missing worker initialization, HTTP-transparent gzip decoding, transient loading-test timing and an overflowing/collapsed nutrition table. Production verification also found a transient incorrect install state before installed packs were read; catalog controls now wait for the database read. Screenshot review also caught a transient button contrast failure during theme changes; removing the background crossfade keeps text/background colors synchronized. These were fixed and affected tests rerun before the full passing suite. Search now uses strict prefix matches first and fuzzy matching only when no strict match exists, avoiding unrelated chicken results for chickpeas.
+
+## Phase 3 — Not authorized / not started
+
+Diary writes, day completion, daily totals, goals by effective date and logging flows remain deferred. Quantity controls calculate previews only. Recommendations, recipe editing, charts and complete backup/restore remain later phases.
 
 ## Decisions and known limitations
 
-- New `NutriLens` directory; sibling projects and parent Git repository preserved.
-- Project-scoped Git repository and local branch `codex/phase-0-and-1`; no remote, push or public deployment.
-- Clean implementation; no reference tracker code or datasets copied.
-- System fonts, local SVG artwork, no remote images.
-- Limited versioned localStorage preferences; Phase 2 will explicitly migrate relevant preferences to Dexie. No diary records can be collected yet.
-- Grocery list deferred per the final scope section of Revision 2.
-- Backup/storage recovery and comprehensive device coverage are later gates; no claim of complete application readiness.
-- Chrome only has been tested. Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
-- No real catalog, food search, logging, recommendations, recipe editor, charts, full backup or historical goals yet. These are pending phases, not simulated product features.
-- Browser clearing/private mode/eviction can erase Phase 1 preferences. Cross-tab preference changes update the provider; an already open form retains its draft until saved or reopened.
-- Internet-disconnected behavior was verified by request blocking while allowing localhost, rather than physically disconnecting this computer. No claim of server-independent offline launch.
+- Project-scoped Git repository on `codex/phase-2`; sibling projects and parent Git preserved. Phase 0/1 history and the tested Phase 2 boundary are published to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
+- Six reference trackers were reviewed before bootstrap at pinned commits/licenses. Clean implementation; no tracker source, assets or compiled catalog copied. See `repository-review.md`.
+- Browser IndexedDB is canonical; valid legacy preferences migrate only after transactional read-back. Unsupported/corrupt records are preserved until explicit reset. An open form retains its draft across external preference changes.
+- System fonts, local SVG artwork, local same-origin worker. Internet-disconnected tests block external HTTP while keeping localhost running; server-independent offline launch is not implemented.
+- Browser clearing, private mode or eviction can erase preferences/custom foods. Persistent-storage permission cannot prevent explicit clearing. Full backup/recovery is Phase 7; retain original labels.
+- Search covers these reviewed USDA releases, not a comprehensive worldwide/branded catalog. No automatic allergy/diet evidence is inferred. Optional pack updates currently require explicit removal/reinstallation of the bundled release.
+- Chrome tested; Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
+- Grocery list deferred per Revision 2. No PWA, service worker, camera, barcode or optional AI dependencies introduced.
+- No known failing Phase 2 gates. The development and final production suites both passed; raw archives and browser user records are excluded from Git.
 
 ## Next actions
 
-1. Review the app at `http://localhost:5173` (production preview is left running).
-2. Wait for explicit authorization to start Phase 2. No Phase 2 code, dependencies or dataset downloads have been started.
-3. At Phase 2 start, record its deliverables/files/gate, implement transactional preferences migration and Dexie repositories, then acquire and validate official USDA CSV packs explicitly.
+1. Review at `http://localhost:5173` with production preview running; install catalog packs from Food Search/Settings.
+2. Stop before Phase 3 and wait for the user's next instruction.

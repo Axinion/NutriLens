@@ -1,0 +1,37 @@
+import Dexie from 'dexie';
+import type { Table } from 'dexie';
+import type { Preferences } from '@/lib/preferences';
+import type {
+  EntrySnapshot,
+  FoodUsage,
+  InstalledCatalog,
+  StoredFood,
+} from './models';
+
+export type PreferenceRecord = {
+  id: 'user';
+  value: Preferences;
+  updatedAt: string;
+};
+export class NutriLensDB extends Dexie {
+  preferences!: Table<PreferenceRecord, string>;
+  foods!: Table<StoredFood, string>;
+  catalogs!: Table<InstalledCatalog, string>;
+  foodUsage!: Table<FoodUsage, string>;
+  entrySnapshots!: Table<EntrySnapshot, string>;
+  constructor(name = 'nutrilens-local') {
+    super(name);
+    // Keep v1 for migration testing. No food values are indexed.
+    this.version(1).stores({ preferences: 'id' });
+    this.version(2).stores({
+      preferences: 'id',
+      foods:
+        'id, packId, provider, &[provider+sourceId], dataset, category, brand',
+      catalogs: 'id, version, installedAt',
+      foodUsage: 'foodId, lastViewedAt',
+      entrySnapshots: 'id, localDate, [localDate+meal]',
+    });
+    this.on('versionchange', () => this.close());
+  }
+}
+export const db = new NutriLensDB();

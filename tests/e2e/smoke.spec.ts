@@ -1,3 +1,4 @@
+import { storedPreferences } from './database-helpers';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
@@ -20,6 +21,7 @@ async function openApp(page: Page, path = '/') {
     },
   );
   await page.goto(path);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 }
 
 async function openNavigation(page: Page, label: string) {
@@ -128,7 +130,7 @@ test('meal disclosure and add-food dialog work, contain focus, restore focus, an
   });
   await add.click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('A real food catalog comes first.');
+  await expect(dialog).toContainText('Explore foods before logging.');
   for (let index = 0; index < 8; index++) {
     await page.keyboard.press('Tab');
     expect(
@@ -141,11 +143,11 @@ test('meal disclosure and add-food dialog work, contain focus, restore focus, an
   await expect(dialog).toBeHidden();
   await expect(add).toBeFocused();
   await add.click();
-  await dialog.getByRole('link', { name: 'View catalog status' }).click();
+  await dialog.getByRole('link', { name: 'Explore food catalog' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Food Search',
   );
-  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  await expect(page.getByRole('searchbox')).toHaveCount(1);
 });
 
 test('onboarding saves selected preferences and targets without an account', async ({
@@ -225,12 +227,7 @@ test('invalid targets cannot be saved', async ({ page }) => {
       .getByLabel('Protein (g)')
       .evaluate((element: HTMLInputElement) => element.validity.valid),
   ).toBe(false);
-  expect(
-    await page.evaluate(
-      (key) => JSON.parse(localStorage.getItem(key) ?? '{}').targets.protein,
-      PREFERENCES_KEY,
-    ),
-  ).toBeNull();
+  expect((await storedPreferences(page))?.targets.protein).toBeNull();
 });
 
 test('reset requires confirmation and only clears app preferences', async ({
@@ -244,9 +241,7 @@ test('reset requires confirmation and only clears app preferences', async ({
   await page
     .getByRole('button', { name: 'Keep preferences', exact: true })
     .click();
-  expect(
-    await page.evaluate((key) => localStorage.getItem(key), PREFERENCES_KEY),
-  ).not.toBeNull();
+  expect(await storedPreferences(page)).not.toBeNull();
   await page
     .getByRole('button', { name: 'Reset preferences', exact: true })
     .click();
@@ -270,14 +265,18 @@ test('blocked storage reports a session-only save and retry can recover', async 
 }) => {
   await openApp(page, '/settings');
   await page.evaluate(() => {
-    const original = Storage.prototype.setItem;
+    const original = IDBObjectStore.prototype.put;
     Object.assign(window, {
       restoreStorage: () => {
-        Storage.prototype.setItem = original;
+        IDBObjectStore.prototype.put = original;
       },
     });
-    Storage.prototype.setItem = () => {
-      throw new DOMException('Quota exceeded', 'QuotaExceededError');
+    IDBObjectStore.prototype.put = function (
+      ...args: Parameters<typeof original>
+    ) {
+      if (this.name === 'preferences')
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      return original.apply(this, args);
     };
   });
   await page.getByLabel('Appearance').selectOption('dark');
@@ -501,10 +500,7 @@ test('failed route download has a working reload recovery', async ({
   page,
 }) => {
   await openApp(page);
-  const previous = await page.evaluate(
-    (key) => localStorage.getItem(key),
-    PREFERENCES_KEY,
-  );
+  const previous = await storedPreferences(page);
   await page.route(settingsModule, (route) => route.abort('failed'));
   await page.getByRole('link', { name: 'Open settings', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -515,7 +511,5 @@ test('failed route download has a working reload recovery', async ({
     .getByRole('button', { name: 'Reload NutriLens', exact: true })
     .click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
-  expect(
-    await page.evaluate((key) => localStorage.getItem(key), PREFERENCES_KEY),
-  ).toBe(previous);
+  expect(await storedPreferences(page)).toEqual(previous);
 });

@@ -1,22 +1,41 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { liveQuery } from 'dexie';
+import { db } from '@/data/database';
 import {
-  clearPreferences,
+  initializePreferences,
+  resetPreferences,
+  writePreferences,
+} from '@/data/preferences-repository';
+import {
   defaultPreferences,
+  preferencesSchema,
   readPreferences,
-  savePreferences,
 } from '@/lib/preferences';
 import type { Preferences, StorageState } from '@/lib/preferences';
 
 type PreferencesContextValue = StorageState & {
-  update: (next: Preferences) => boolean;
-  reset: () => boolean;
-  retry: () => boolean;
+  update: (next: Preferences) => Promise<boolean>;
+  reset: () => Promise<boolean>;
+  retry: () => Promise<boolean>;
 };
 const Context = createContext<PreferencesContextValue | null>(null);
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(readPreferences);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    void initializePreferences().then((result) => {
+      if (active) {
+        setState(result);
+        setLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   useEffect(() => {
     const query = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () => {
@@ -30,18 +49,33 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     query.addEventListener('change', apply);
     return () => query.removeEventListener('change', apply);
   }, [state.preferences.theme]);
-
   useEffect(() => {
-    const receive = (event: StorageEvent) => {
-      if (event.key === 'nutrilens.preferences.v1' || event.key === null)
-        setState(readPreferences());
-    };
-    window.addEventListener('storage', receive);
-    return () => window.removeEventListener('storage', receive);
-  }, []);
+    if (loading) return;
+    const subscription = liveQuery(() => db.preferences.get('user')).subscribe({
+      next(record) {
+        if (record) {
+          const valid = preferencesSchema.safeParse(record.value);
+          if (valid.success)
+            setState({ preferences: valid.data, issue: null, canWrite: true });
+        }
+      },
+      error() {
+        /* Initializer and explicit saves report storage failures visibly. */
+      },
+    });
+    return () => subscription.unsubscribe();
+  }, [loading]);
 
-  function update(next: Preferences) {
-    const saved = state.canWrite && savePreferences(next);
+  async function update(next: Preferences) {
+    let saved = false;
+    if (state.canWrite) {
+      try {
+        await writePreferences(next);
+        saved = true;
+      } catch {
+        /* Session fallback below. */
+      }
+    }
     setState({
       preferences: next,
       canWrite: state.canWrite,
@@ -52,25 +86,33 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     });
     return saved;
   }
-  function reset() {
-    if (!clearPreferences()) {
+  async function reset() {
+    try {
+      await resetPreferences();
+      setState({
+        preferences: structuredClone(defaultPreferences),
+        issue: null,
+        canWrite: true,
+      });
+      return true;
+    } catch {
       setState((old) => ({
         ...old,
-        issue: 'Your browser could not reset preferences. Nothing was removed.',
+        issue:
+          'Your browser could not reset preferences. The database was not cleared.',
       }));
       return false;
     }
-    setState({
-      preferences: structuredClone(defaultPreferences),
-      issue: null,
-      canWrite: true,
-    });
-    return true;
   }
-  function retry() {
-    if (!state.canWrite) return false;
-    return update(state.preferences);
+  async function retry() {
+    return state.canWrite ? update(state.preferences) : false;
   }
+  if (loading)
+    return (
+      <div className="route-loading" role="status">
+        Opening your local database…
+      </div>
+    );
   return (
     <Context.Provider value={{ ...state, update, reset, retry }}>
       {children}

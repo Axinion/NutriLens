@@ -159,6 +159,8 @@ Generated from the exact npm lockfile with `npm run licenses`. Includes optional
 | dequal | 2.0.3 | MIT | development |
 | detect-libc | 2.1.2 | Apache-2.0 | development |
 | detect-node-es | 1.1.0 | MIT | runtime |
+| dexie | 4.4.7 | Apache-2.0 | runtime |
+| dexie-react-hooks | 4.4.0 | Apache-2.0 | runtime |
 | dom-accessibility-api | 0.5.16 | MIT | development |
 | dom-accessibility-api | 0.6.3 | MIT | development |
 | electron-to-chromium | 1.5.511 | ISC | development |
@@ -178,6 +180,7 @@ Generated from the exact npm lockfile with `npm run licenses`. Includes optional
 | estree-walker | 3.0.3 | MIT | development |
 | esutils | 2.0.3 | BSD-2-Clause | development |
 | expect-type | 1.4.0 | Apache-2.0 | development |
+| fake-indexeddb | 6.2.9 | Apache-2.0 | development |
 | fast-deep-equal | 3.1.3 | MIT | development |
 | fast-json-stable-stringify | 2.1.0 | MIT | development |
 | fast-levenshtein | 2.0.6 | MIT | development |
@@ -238,6 +241,7 @@ Generated from the exact npm lockfile with `npm run licenses`. Includes optional
 | magic-string | 1.5.1 | MIT | development |
 | min-indent | 1.0.1 | MIT | development |
 | minimatch | 11.0.13 | BlueOak-1.0.0 | development |
+| minisearch | 7.2.0 | MIT | runtime |
 | ms | 2.1.3 | MIT | development |
 | nanoid | 3.3.20 | MIT | development |
 | napi-windows-process-start-time | 0.1.0 | MIT | development |

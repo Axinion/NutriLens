@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { HardDrive, RotateCcw, ShieldCheck } from 'lucide-react';
+import { RotateCcw, ShieldCheck } from 'lucide-react';
 import { usePreferences } from '@/app/preferences-context';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { PreferencesForm } from './preferences-form';
+import { CatalogManager } from './catalog-manager';
 
 export function SettingsPage() {
   const { preferences, issue, canWrite, reset, retry } = usePreferences();
@@ -45,21 +46,7 @@ export function SettingsPage() {
               Keep the same browser profile and localhost origin.
             </p>
           </section>
-          <section className="card info-card">
-            <span className="feature-icon">
-              <HardDrive aria-hidden="true" size={22} />
-            </span>
-            <h2>Local catalog</h2>
-            <span className="status-tag">Not installed</span>
-            <p>
-              Verified USDA food packs and local import are the next build
-              phase. No food data is bundled yet.
-            </p>
-            <p className="field-hint">
-              Backup and full data recovery will follow the diary. No personal
-              diary records are collected in this shell.
-            </p>
-          </section>
+          <CatalogManager />
           <section className="card info-card">
             <h2>Preference storage</h2>
             <p>
@@ -70,9 +57,9 @@ export function SettingsPage() {
             {issue && canWrite && (
               <Button
                 variant="outline"
-                onClick={() =>
+                onClick={async () =>
                   setStatus(
-                    retry()
+                    (await retry())
                       ? 'Settings saved successfully.'
                       : 'Saving is still unavailable. Changes remain in this tab.',
                   )
@@ -92,17 +79,17 @@ export function SettingsPage() {
                 <DialogTitle>Reset your preferences?</DialogTitle>
                 <DialogDescription>
                   This removes only NutriLens appearance, units, food notes,
-                  targets, and setup preferences from this browser. It cannot
-                  delete diary data because diary storage is not implemented
-                  yet.
+                  targets, and setup preferences from this browser. Your custom
+                  foods, installed catalogs and historical snapshots are
+                  preserved.
                 </DialogDescription>
                 <div className="dialog-actions">
                   <DialogClose asChild>
                     <Button variant="outline">Keep preferences</Button>
                   </DialogClose>
                   <Button
-                    onClick={() => {
-                      if (reset()) {
+                    onClick={async () => {
+                      if (await reset()) {
                         setRevision((v) => v + 1);
                         setResetOpen(false);
                         setStatus('Preferences reset.');

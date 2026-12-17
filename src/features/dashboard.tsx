@@ -279,10 +279,10 @@ export function TodayPage({
               <li>
                 <span className="step-marker">3</span>
                 <div>
-                  <strong>Next, the real food data</strong>
-                  <p>The verified local catalog is the next build phase.</p>
+                  <strong>Explore real food data</strong>
+                  <p>Install the verified USDA catalog and search locally.</p>
                   <Link className="text-link" to="/search">
-                    About the catalog{' '}
+                    Explore the catalog{' '}
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
@@ -350,7 +350,7 @@ export function DiaryPage({
         <Sprout size={20} aria-hidden="true" />
         <p>
           <strong>A little room for your day.</strong> Diary logging is not
-          available in this build. A verified local food catalog comes next; no
+          available in this build. Explore verified foods in Food Search; no
           sample entries or totals are shown.
         </p>
       </div>

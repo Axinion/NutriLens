@@ -2174,6 +2174,40 @@
     ]
   },
   {
+    "package": "dexie",
+    "version": "4.4.7",
+    "license": "Apache-2.0",
+    "development": false,
+    "optional": false,
+    "installed": true,
+    "location": "node_modules/dexie",
+    "licenseFiles": [
+      {
+        "path": "node_modules/dexie/LICENSE",
+        "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+      },
+      {
+        "path": "node_modules/dexie/NOTICE",
+        "sha256": "6176d2e8a3fd8a881828a1a27bbcc5a9e03a75f437ce3c4ddbedd94fdac475c1"
+      }
+    ]
+  },
+  {
+    "package": "dexie-react-hooks",
+    "version": "4.4.0",
+    "license": "Apache-2.0",
+    "development": false,
+    "optional": false,
+    "installed": true,
+    "location": "node_modules/dexie-react-hooks",
+    "licenseFiles": [
+      {
+        "path": "node_modules/dexie-react-hooks/LICENSE",
+        "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+      }
+    ]
+  },
+  {
     "package": "dom-accessibility-api",
     "version": "0.5.16",
     "license": "MIT",
@@ -2455,6 +2489,21 @@
       {
         "path": "node_modules/expect-type/LICENSE",
         "sha256": "7c6cc83c84eaa249a85bf12fe3eedd831bb50c696e8890b5248223ae68c7b408"
+      }
+    ]
+  },
+  {
+    "package": "fake-indexeddb",
+    "version": "6.2.9",
+    "license": "Apache-2.0",
+    "development": true,
+    "optional": false,
+    "installed": true,
+    "location": "node_modules/fake-indexeddb",
+    "licenseFiles": [
+      {
+        "path": "node_modules/fake-indexeddb/LICENSE",
+        "sha256": "0c2e77addd3045b932ae0de86b7cf66aa1eeed4248d4dab37e851f9e5499d85e"
       }
     ]
   },
@@ -3280,6 +3329,21 @@
       {
         "path": "node_modules/minimatch/LICENSE.md",
         "sha256": "2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901"
+      }
+    ]
+  },
+  {
+    "package": "minisearch",
+    "version": "7.2.0",
+    "license": "MIT",
+    "development": false,
+    "optional": false,
+    "installed": true,
+    "location": "node_modules/minisearch",
+    "licenseFiles": [
+      {
+        "path": "node_modules/minisearch/LICENSE.txt",
+        "sha256": "70d37354d6395629fb99edb28cb37a5d356ffa24a48cd02a5def5b83a300a899"
       }
     ]
   },

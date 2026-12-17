@@ -1,3 +1,15 @@
+# 0.2.0 — Phase 2 local persistence and food catalog
+
+- Versioned Dexie/IndexedDB storage and transactional migration of existing preferences; explicit storage failure and recovery states.
+- Independently acquired, hash-verified USDA catalog: 8,227 starter foods and 5,431 optional FNDDS foods. Complete Foundation April 2026 replaces the incomplete October export; dry-matter analytical records are excluded. Exact releases and source decisions are documented.
+- Deterministic standard-library Python ETL with checked nutrient identities/units, unknown values, documented gram portions, reproducible packs and independently extracted USDA test records.
+- Atomic catalog installation, verified local-file import, removal and rollback preserving custom foods and historical snapshot storage.
+- Local worker search with exact/prefix matching, fuzzy fallback, aliases, filters, favorites, recent views and pagination; responsive food details with gram/portion scaling and source provenance.
+- Custom label food creation, editing and deletion with explicit nutrition basis, units, known zero, unknown fields and required gram equivalents for volume labels.
+- Browser, integration, ETL, accessibility and performance coverage. All runtime assets and foods remain local; no paid services or remote lookup.
+
+Phase 3 has not started: there are no diary writes, daily totals or recommendations. Food quantities are previews. Full backup/restore remains a later phase. See `phase-status.md` for measured results and browser/storage limitations.
+
 # 0.1.0 — Phase 0 and Phase 1 foundation
 
 - Independent local project, pinned open-source dependency tree, strict TypeScript/Vite toolchain, testing and documentation.

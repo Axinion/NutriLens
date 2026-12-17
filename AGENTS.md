@@ -1,6 +1,6 @@
 # NutriLens contributor rules
 
-- Follow `IMPLEMENTATION_PLAN.md` Revision 2 and the user's current phase authorization. Stop after Phase 1 until asked to start Phase 2.
+- Follow `IMPLEMENTATION_PLAN.md` Revision 2 and the user's current phase authorization. Phase 2 is authorized; stop before Phase 3. Commit and push the tested work to `Axinion/NutriLens` as explicitly requested.
 - Localhost only, port 5173, strict port. Never bind LAN interfaces, deploy, or add accounts, telemetry, external runtime assets, cloud sync, paid APIs, or billing-enabled services.
 - No PWA, service worker, barcode, camera, or optional AI dependencies in this release foundation.
 - Preserve all existing work. This directory is the complete project boundary; do not stage or change sibling projects or the parent Git repository.

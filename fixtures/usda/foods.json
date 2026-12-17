@@ -1,0 +1,520 @@
+[
+  {
+    "aliases": [],
+    "basis": "per100g",
+    "brand": null,
+    "category": "Fruits and Fruit Juices",
+    "dataset": "sr-legacy",
+    "evidence": {
+      "allergens": "unknown",
+      "diet": "unknown"
+    },
+    "id": "usda:173944",
+    "name": "Bananas, raw",
+    "nutrients": {
+      "1003": 1.09,
+      "1004": 0.33,
+      "1005": 22.84,
+      "1008": 89.0,
+      "1079": 2.6,
+      "1087": 5.0,
+      "1089": 0.26,
+      "1090": 27.0,
+      "1092": 358.0,
+      "1093": 1.0,
+      "1114": 0.0,
+      "1162": 8.7,
+      "1178": 0.0,
+      "1235": null,
+      "1258": 0.112,
+      "2000": 12.23
+    },
+    "portions": [
+      {
+        "grams": 225.0,
+        "id": "usda-portion:93511",
+        "label": "1 cup, mashed",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 150.0,
+        "id": "usda-portion:93512",
+        "label": "1 cup, sliced",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 81.0,
+        "id": "usda-portion:93513",
+        "label": "1 extra small (less than 6\" long)",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 101.0,
+        "id": "usda-portion:93514",
+        "label": "1 small (6\" to 6-7/8\" long)",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 118.0,
+        "id": "usda-portion:93515",
+        "label": "1 medium (7\" to 7-7/8\" long)",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 136.0,
+        "id": "usda-portion:93516",
+        "label": "1 large (8\" to 8-7/8\" long)",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 152.0,
+        "id": "usda-portion:93517",
+        "label": "1 extra large (9\" or longer)",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 126.0,
+        "id": "usda-portion:93518",
+        "label": "1 NLEA serving",
+        "source": "USDA food_portion.csv"
+      }
+    ],
+    "preparation": ["raw"],
+    "provenance": {
+      "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "notes": ["Energy uses USDA 1008; namespace fdc-id."],
+      "publicationDate": "2019-04-01",
+      "publisher": "USDA Agricultural Research Service",
+      "retrievedAt": "2026-12-17T06:25:21.186696+00:00",
+      "sourceNutrientIds": {
+        "1003": "1003",
+        "1004": "1004",
+        "1005": "1005",
+        "1008": "1008",
+        "1079": "1079",
+        "1087": "1087",
+        "1089": "1089",
+        "1090": "1090",
+        "1092": "1092",
+        "1093": "1093",
+        "1114": "1114",
+        "1162": "1162",
+        "1178": "1178",
+        "1258": "1258",
+        "2000": "2000"
+      },
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+    },
+    "provider": "usda",
+    "release": "2018-04",
+    "sourceId": "173944"
+  },
+  {
+    "aliases": [
+      "chana (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    ],
+    "basis": "per100g",
+    "brand": null,
+    "category": "Legumes and Legume Products",
+    "dataset": "sr-legacy",
+    "evidence": {
+      "allergens": "unknown",
+      "diet": "unknown"
+    },
+    "id": "usda:173757",
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "1003": 8.86,
+      "1004": 2.59,
+      "1005": 27.42,
+      "1008": 164.0,
+      "1079": 7.6,
+      "1087": 49.0,
+      "1089": 2.89,
+      "1090": 48.0,
+      "1092": 291.0,
+      "1093": 7.0,
+      "1114": 0.0,
+      "1162": 1.3,
+      "1178": 0.0,
+      "1235": null,
+      "1258": 0.269,
+      "2000": 4.8
+    },
+    "portions": [
+      {
+        "grams": 164.0,
+        "id": "usda-portion:93226",
+        "label": "1 cup",
+        "source": "USDA food_portion.csv"
+      }
+    ],
+    "preparation": ["cooked", "boiled"],
+    "provenance": {
+      "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "notes": ["Energy uses USDA 1008; namespace fdc-id."],
+      "publicationDate": "2019-04-01",
+      "publisher": "USDA Agricultural Research Service",
+      "retrievedAt": "2026-12-17T06:25:21.186696+00:00",
+      "sourceNutrientIds": {
+        "1003": "1003",
+        "1004": "1004",
+        "1005": "1005",
+        "1008": "1008",
+        "1079": "1079",
+        "1087": "1087",
+        "1089": "1089",
+        "1090": "1090",
+        "1092": "1092",
+        "1093": "1093",
+        "1114": "1114",
+        "1162": "1162",
+        "1178": "1178",
+        "1258": "1258",
+        "2000": "2000"
+      },
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+    },
+    "provider": "usda",
+    "release": "2018-04",
+    "sourceId": "173757"
+  },
+  {
+    "aliases": ["chana (garbanzo beans, bengal gram), mature seeds, raw"],
+    "basis": "per100g",
+    "brand": null,
+    "category": "Legumes and Legume Products",
+    "dataset": "sr-legacy",
+    "evidence": {
+      "allergens": "unknown",
+      "diet": "unknown"
+    },
+    "id": "usda:173756",
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "nutrients": {
+      "1003": 20.47,
+      "1004": 6.04,
+      "1005": 62.95,
+      "1008": 378.0,
+      "1079": 12.2,
+      "1087": 57.0,
+      "1089": 4.31,
+      "1090": 79.0,
+      "1092": 718.0,
+      "1093": 24.0,
+      "1114": 0.0,
+      "1162": 4.0,
+      "1178": 0.0,
+      "1235": null,
+      "1258": 0.603,
+      "2000": 10.7
+    },
+    "portions": [
+      {
+        "grams": 200.0,
+        "id": "usda-portion:93224",
+        "label": "1 cup",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 12.5,
+        "id": "usda-portion:93225",
+        "label": "1 tbsp",
+        "source": "USDA food_portion.csv"
+      }
+    ],
+    "preparation": ["raw"],
+    "provenance": {
+      "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "notes": ["Energy uses USDA 1008; namespace fdc-id."],
+      "publicationDate": "2019-04-01",
+      "publisher": "USDA Agricultural Research Service",
+      "retrievedAt": "2026-12-17T06:25:21.186696+00:00",
+      "sourceNutrientIds": {
+        "1003": "1003",
+        "1004": "1004",
+        "1005": "1005",
+        "1008": "1008",
+        "1079": "1079",
+        "1087": "1087",
+        "1089": "1089",
+        "1090": "1090",
+        "1092": "1092",
+        "1093": "1093",
+        "1114": "1114",
+        "1162": "1162",
+        "1178": "1178",
+        "1258": "1258",
+        "2000": "2000"
+      },
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+    },
+    "provider": "usda",
+    "release": "2018-04",
+    "sourceId": "173756"
+  },
+  {
+    "aliases": ["brinjal, raw"],
+    "basis": "per100g",
+    "brand": null,
+    "category": "Vegetables and Vegetable Products",
+    "dataset": "sr-legacy",
+    "evidence": {
+      "allergens": "unknown",
+      "diet": "unknown"
+    },
+    "id": "usda:169228",
+    "name": "Eggplant, raw",
+    "nutrients": {
+      "1003": 0.98,
+      "1004": 0.18,
+      "1005": 5.88,
+      "1008": 25.0,
+      "1079": 3.0,
+      "1087": 9.0,
+      "1089": 0.23,
+      "1090": 14.0,
+      "1092": 229.0,
+      "1093": 2.0,
+      "1114": 0.0,
+      "1162": 2.2,
+      "1178": 0.0,
+      "1235": null,
+      "1258": 0.034,
+      "2000": 3.53
+    },
+    "portions": [
+      {
+        "grams": 82.0,
+        "id": "usda-portion:84474",
+        "label": "1 cup, cubes",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 458.0,
+        "id": "usda-portion:84475",
+        "label": "1 eggplant, peeled (yield from 1-1/4 lb)",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 548.0,
+        "id": "usda-portion:84476",
+        "label": "1 eggplant, unpeeled (approx 1-1/4 lb)",
+        "source": "USDA food_portion.csv"
+      }
+    ],
+    "preparation": ["raw"],
+    "provenance": {
+      "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "notes": ["Energy uses USDA 1008; namespace fdc-id."],
+      "publicationDate": "2019-04-01",
+      "publisher": "USDA Agricultural Research Service",
+      "retrievedAt": "2026-12-17T06:25:21.186696+00:00",
+      "sourceNutrientIds": {
+        "1003": "1003",
+        "1004": "1004",
+        "1005": "1005",
+        "1008": "1008",
+        "1079": "1079",
+        "1087": "1087",
+        "1089": "1089",
+        "1090": "1090",
+        "1092": "1092",
+        "1093": "1093",
+        "1114": "1114",
+        "1162": "1162",
+        "1178": "1178",
+        "1258": "1258",
+        "2000": "2000"
+      },
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+    },
+    "provider": "usda",
+    "release": "2018-04",
+    "sourceId": "169228"
+  },
+  {
+    "aliases": [],
+    "basis": "per100g",
+    "brand": null,
+    "category": "Spices and Herbs",
+    "dataset": "sr-legacy",
+    "evidence": {
+      "allergens": "unknown",
+      "diet": "unknown"
+    },
+    "id": "usda:173468",
+    "name": "Salt, table",
+    "nutrients": {
+      "1003": 0.0,
+      "1004": 0.0,
+      "1005": 0.0,
+      "1008": 0.0,
+      "1079": 0.0,
+      "1087": 24.0,
+      "1089": 0.33,
+      "1090": 1.0,
+      "1092": 8.0,
+      "1093": 38758.0,
+      "1114": 0.0,
+      "1162": 0.0,
+      "1178": 0.0,
+      "1235": null,
+      "1258": 0.0,
+      "2000": 0.0
+    },
+    "portions": [
+      {
+        "grams": 6.0,
+        "id": "usda-portion:92594",
+        "label": "1 tsp",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 18.0,
+        "id": "usda-portion:92595",
+        "label": "1 tbsp",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 292.0,
+        "id": "usda-portion:92596",
+        "label": "1 cup",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 0.4,
+        "id": "usda-portion:92597",
+        "label": "1 dash",
+        "source": "USDA food_portion.csv"
+      }
+    ],
+    "preparation": [],
+    "provenance": {
+      "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "notes": ["Energy uses USDA 1008; namespace fdc-id."],
+      "publicationDate": "2019-04-01",
+      "publisher": "USDA Agricultural Research Service",
+      "retrievedAt": "2026-12-17T06:25:21.186696+00:00",
+      "sourceNutrientIds": {
+        "1003": "1003",
+        "1004": "1004",
+        "1005": "1005",
+        "1008": "1008",
+        "1079": "1079",
+        "1087": "1087",
+        "1089": "1089",
+        "1090": "1090",
+        "1092": "1092",
+        "1093": "1093",
+        "1114": "1114",
+        "1162": "1162",
+        "1178": "1178",
+        "1258": "1258",
+        "2000": "2000"
+      },
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+    },
+    "provider": "usda",
+    "release": "2018-04",
+    "sourceId": "173468"
+  },
+  {
+    "aliases": [],
+    "basis": "per100g",
+    "brand": null,
+    "category": "Milk, reduced fat",
+    "dataset": "fndds",
+    "evidence": {
+      "allergens": "unknown",
+      "diet": "unknown"
+    },
+    "id": "usda:2705384",
+    "name": "Milk, NFS",
+    "nutrients": {
+      "1003": 3.33,
+      "1004": 2.14,
+      "1005": 4.83,
+      "1008": 52.0,
+      "1079": 0.0,
+      "1087": 125.0,
+      "1089": 0.0,
+      "1090": 12.0,
+      "1092": 156.0,
+      "1093": 39.0,
+      "1114": 1.1,
+      "1162": 0.1,
+      "1178": 0.56,
+      "1235": null,
+      "1258": 1.249,
+      "2000": 4.88
+    },
+    "portions": [
+      {
+        "grams": 244.0,
+        "id": "usda-portion:290509",
+        "label": "1 cup",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 30.5,
+        "id": "usda-portion:290510",
+        "label": "1 fl oz",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 244.0,
+        "id": "usda-portion:290511",
+        "label": "1 individual school container",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 2.5,
+        "id": "usda-portion:290512",
+        "label": "Guideline amount per fl oz of beverage",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 61.0,
+        "id": "usda-portion:290513",
+        "label": "Guideline amount per cup of hot cereal",
+        "source": "USDA food_portion.csv"
+      },
+      {
+        "grams": 244.0,
+        "id": "usda-portion:290514",
+        "label": "Quantity not specified",
+        "source": "USDA food_portion.csv"
+      }
+    ],
+    "preparation": [],
+    "provenance": {
+      "archiveSha256": "5ccc25ec2777a8982fbb61378a42f415316173eb11e48c9a8ba4cb19f5a4f29c",
+      "notes": ["Energy uses USDA 1008; namespace nutrient-number."],
+      "publicationDate": "2022-10-28",
+      "publisher": "USDA Agricultural Research Service",
+      "retrievedAt": "2026-12-17T06:25:22.043780+00:00",
+      "sourceNutrientIds": {
+        "1003": "203",
+        "1004": "204",
+        "1005": "205",
+        "1008": "208",
+        "1079": "291",
+        "1087": "301",
+        "1089": "303",
+        "1090": "304",
+        "1092": "306",
+        "1093": "307",
+        "1114": "328",
+        "1162": "401",
+        "1178": "418",
+        "1258": "606",
+        "2000": "269"
+      },
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_csv_2024-10-31.zip"
+    },
+    "provider": "usda",
+    "release": "2021-2023",
+    "sourceId": "2705384"
+  }
+]

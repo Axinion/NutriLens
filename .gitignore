@@ -7,5 +7,6 @@ playwright-report/
 .DS_Store
 .env*
 data/raw/
+__pycache__/
+*.pyc
 *.zip
-*.csv

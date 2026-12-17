@@ -1,0 +1,130 @@
+{
+  "1008": {
+    "key": "energy",
+    "label": "Energy",
+    "unit": "kcal",
+    "max": 1000,
+    "usdaNumber": "208",
+    "usdaName": "Energy"
+  },
+  "1003": {
+    "key": "protein",
+    "label": "Protein",
+    "unit": "g",
+    "max": 100,
+    "usdaNumber": "203",
+    "usdaName": "Protein"
+  },
+  "1004": {
+    "key": "fat",
+    "label": "Total fat",
+    "unit": "g",
+    "max": 100,
+    "usdaNumber": "204",
+    "usdaName": "Total lipid (fat)"
+  },
+  "1005": {
+    "key": "carbs",
+    "label": "Carbohydrate",
+    "unit": "g",
+    "max": 100,
+    "usdaNumber": "205",
+    "usdaName": "Carbohydrate, by difference"
+  },
+  "1079": {
+    "key": "fiber",
+    "label": "Fiber",
+    "unit": "g",
+    "max": 100,
+    "usdaNumber": "291",
+    "usdaName": "Fiber, total dietary"
+  },
+  "2000": {
+    "key": "sugars",
+    "label": "Total sugars",
+    "unit": "g",
+    "max": 100,
+    "usdaNumber": "269",
+    "usdaName": "Sugars, Total"
+  },
+  "1235": {
+    "key": "addedSugars",
+    "label": "Added sugars",
+    "unit": "g",
+    "max": 100,
+    "usdaNumber": "539",
+    "usdaName": "Sugars, added"
+  },
+  "1258": {
+    "key": "saturatedFat",
+    "label": "Saturated fat",
+    "unit": "g",
+    "max": 100,
+    "usdaNumber": "606",
+    "usdaName": "Fatty acids, total saturated"
+  },
+  "1093": {
+    "key": "sodium",
+    "label": "Sodium",
+    "unit": "mg",
+    "max": 100000,
+    "usdaNumber": "307",
+    "usdaName": "Sodium, Na"
+  },
+  "1087": {
+    "key": "calcium",
+    "label": "Calcium",
+    "unit": "mg",
+    "max": 100000,
+    "usdaNumber": "301",
+    "usdaName": "Calcium, Ca"
+  },
+  "1089": {
+    "key": "iron",
+    "label": "Iron",
+    "unit": "mg",
+    "max": 100000,
+    "usdaNumber": "303",
+    "usdaName": "Iron, Fe"
+  },
+  "1092": {
+    "key": "potassium",
+    "label": "Potassium",
+    "unit": "mg",
+    "max": 100000,
+    "usdaNumber": "306",
+    "usdaName": "Potassium, K"
+  },
+  "1090": {
+    "key": "magnesium",
+    "label": "Magnesium",
+    "unit": "mg",
+    "max": 100000,
+    "usdaNumber": "304",
+    "usdaName": "Magnesium, Mg"
+  },
+  "1162": {
+    "key": "vitaminC",
+    "label": "Vitamin C",
+    "unit": "mg",
+    "max": 100000,
+    "usdaNumber": "401",
+    "usdaName": "Vitamin C, total ascorbic acid"
+  },
+  "1114": {
+    "key": "vitaminD",
+    "label": "Vitamin D",
+    "unit": "mcg",
+    "max": 100000000,
+    "usdaNumber": "328",
+    "usdaName": "Vitamin D (D2 + D3)"
+  },
+  "1178": {
+    "key": "vitaminB12",
+    "label": "Vitamin B12",
+    "unit": "mcg",
+    "max": 100000000,
+    "usdaNumber": "418",
+    "usdaName": "Vitamin B-12"
+  }
+}

@@ -1,0 +1,542 @@
+[
+  {
+    "archive": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "food": {
+      "fdc_id": "173944",
+      "data_type": "sr_legacy_food",
+      "description": "Bananas, raw",
+      "food_category_id": "9",
+      "publication_date": "2019-04-01"
+    },
+    "rawNutrients": [
+      {
+        "id": "1817899",
+        "fdc_id": "173944",
+        "nutrient_id": "1005",
+        "amount": "22.84",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1817900",
+        "fdc_id": "173944",
+        "nutrient_id": "1008",
+        "amount": "89",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1817936",
+        "fdc_id": "173944",
+        "nutrient_id": "1079",
+        "amount": "2.6",
+        "data_points": "13",
+        "derivation_id": "1",
+        "min": "1.7",
+        "max": "3.7",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1817940",
+        "fdc_id": "173944",
+        "nutrient_id": "1093",
+        "amount": "1",
+        "data_points": "45",
+        "derivation_id": "1",
+        "min": "0",
+        "max": "5",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1817943",
+        "fdc_id": "173944",
+        "nutrient_id": "1003",
+        "amount": "1.09",
+        "data_points": "12",
+        "derivation_id": "1",
+        "min": "0.75",
+        "max": "1.31",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1817956",
+        "fdc_id": "173944",
+        "nutrient_id": "1004",
+        "amount": "0.33",
+        "data_points": "19",
+        "derivation_id": "1",
+        "min": "0.07",
+        "max": "0.7",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      }
+    ]
+  },
+  {
+    "archive": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "food": {
+      "fdc_id": "173757",
+      "data_type": "sr_legacy_food",
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "food_category_id": "16",
+      "publication_date": "2019-04-01"
+    },
+    "rawNutrients": [
+      {
+        "id": "1804118",
+        "fdc_id": "173757",
+        "nutrient_id": "1079",
+        "amount": "7.6",
+        "data_points": "0",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804149",
+        "fdc_id": "173757",
+        "nutrient_id": "1005",
+        "amount": "27.42",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804150",
+        "fdc_id": "173757",
+        "nutrient_id": "1008",
+        "amount": "164",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804172",
+        "fdc_id": "173757",
+        "nutrient_id": "1004",
+        "amount": "2.59",
+        "data_points": "24",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804183",
+        "fdc_id": "173757",
+        "nutrient_id": "1093",
+        "amount": "7",
+        "data_points": "17",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804186",
+        "fdc_id": "173757",
+        "nutrient_id": "1003",
+        "amount": "8.86",
+        "data_points": "23",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      }
+    ]
+  },
+  {
+    "archive": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "food": {
+      "fdc_id": "173756",
+      "data_type": "sr_legacy_food",
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+      "food_category_id": "16",
+      "publication_date": "2019-04-01"
+    },
+    "rawNutrients": [
+      {
+        "id": "1804071",
+        "fdc_id": "173756",
+        "nutrient_id": "1005",
+        "amount": "62.95",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804072",
+        "fdc_id": "173756",
+        "nutrient_id": "1008",
+        "amount": "378",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804082",
+        "fdc_id": "173756",
+        "nutrient_id": "1079",
+        "amount": "12.2",
+        "data_points": "0",
+        "derivation_id": "67",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804087",
+        "fdc_id": "173756",
+        "nutrient_id": "1003",
+        "amount": "20.47",
+        "data_points": "54",
+        "derivation_id": "1",
+        "min": "2.45",
+        "max": "25.83",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804106",
+        "fdc_id": "173756",
+        "nutrient_id": "1093",
+        "amount": "24",
+        "data_points": "35",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1804113",
+        "fdc_id": "173756",
+        "nutrient_id": "1004",
+        "amount": "6.04",
+        "data_points": "60",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      }
+    ]
+  },
+  {
+    "archive": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "food": {
+      "fdc_id": "169228",
+      "data_type": "sr_legacy_food",
+      "description": "Eggplant, raw",
+      "food_category_id": "11",
+      "publication_date": "2019-04-01"
+    },
+    "rawNutrients": [
+      {
+        "id": "1425485",
+        "fdc_id": "169228",
+        "nutrient_id": "1004",
+        "amount": "0.18",
+        "data_points": "6",
+        "derivation_id": "42",
+        "min": "0.1",
+        "max": "0.3",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1425486",
+        "fdc_id": "169228",
+        "nutrient_id": "1005",
+        "amount": "5.88",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1425487",
+        "fdc_id": "169228",
+        "nutrient_id": "1008",
+        "amount": "25",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1425494",
+        "fdc_id": "169228",
+        "nutrient_id": "1079",
+        "amount": "3",
+        "data_points": "6",
+        "derivation_id": "42",
+        "min": "2.2",
+        "max": "3.8",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1425498",
+        "fdc_id": "169228",
+        "nutrient_id": "1093",
+        "amount": "2",
+        "data_points": "7",
+        "derivation_id": "42",
+        "min": "1",
+        "max": "3",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1425504",
+        "fdc_id": "169228",
+        "nutrient_id": "1003",
+        "amount": "0.98",
+        "data_points": "7",
+        "derivation_id": "43",
+        "min": "0.82",
+        "max": "1.1",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      }
+    ]
+  },
+  {
+    "archive": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "food": {
+      "fdc_id": "173468",
+      "data_type": "sr_legacy_food",
+      "description": "Salt, table",
+      "food_category_id": "2",
+      "publication_date": "2019-04-01"
+    },
+    "rawNutrients": [
+      {
+        "id": "1781379",
+        "fdc_id": "173468",
+        "nutrient_id": "1079",
+        "amount": "0",
+        "data_points": "0",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1781383",
+        "fdc_id": "173468",
+        "nutrient_id": "1093",
+        "amount": "38758",
+        "data_points": "1",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1781407",
+        "fdc_id": "173468",
+        "nutrient_id": "1003",
+        "amount": "0",
+        "data_points": "1",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1781410",
+        "fdc_id": "173468",
+        "nutrient_id": "1004",
+        "amount": "0",
+        "data_points": "1",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1781411",
+        "fdc_id": "173468",
+        "nutrient_id": "1005",
+        "amount": "0",
+        "data_points": "0",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "1781412",
+        "fdc_id": "173468",
+        "nutrient_id": "1008",
+        "amount": "0",
+        "data_points": "0",
+        "derivation_id": "49",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      }
+    ]
+  },
+  {
+    "archive": "FoodData_Central_survey_food_csv_2024-10-31.zip",
+    "food": {
+      "fdc_id": "2705384",
+      "data_type": "survey_fndds_food",
+      "description": "Milk, NFS",
+      "food_category_id": "1004",
+      "publication_date": "2022-10-28"
+    },
+    "rawNutrients": [
+      {
+        "id": "34136160",
+        "fdc_id": "2705384",
+        "nutrient_id": "204",
+        "amount": "2.14",
+        "data_points": "",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "34136162",
+        "fdc_id": "2705384",
+        "nutrient_id": "208",
+        "amount": "52",
+        "data_points": "",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "34136161",
+        "fdc_id": "2705384",
+        "nutrient_id": "205",
+        "amount": "4.83",
+        "data_points": "",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "34136159",
+        "fdc_id": "2705384",
+        "nutrient_id": "203",
+        "amount": "3.33",
+        "data_points": "",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "34136168",
+        "fdc_id": "2705384",
+        "nutrient_id": "291",
+        "amount": "0",
+        "data_points": "",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      },
+      {
+        "id": "34136174",
+        "fdc_id": "2705384",
+        "nutrient_id": "307",
+        "amount": "39",
+        "data_points": "",
+        "derivation_id": "",
+        "min": "",
+        "max": "",
+        "median": "",
+        "footnote": "",
+        "min_year_acquired": ""
+      }
+    ]
+  }
+]

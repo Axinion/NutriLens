@@ -14,9 +14,9 @@ Serve only at `http://localhost:5173`; both Vite dev and preview bind `localhost
 
 Phase 0 establishes a tested bootstrap. Phase 1 delivers real shell interactions, navigation, preference storage and honest empty states. Feature availability pages communicate prerequisites; they do not expose pretend searches, recipe editors, charts, or logging buttons. User-entered targets are optional settings, never prescribed or compared with imaginary intake.
 
-Dexie, MiniSearch, USDA ETL, catalog import, and custom foods begin in Phase 2 only. Chart and nutrition engine dependencies arrive when used. The deterministic engine precedes optional local AI. Stop after the authorized Phase 1 gate.
+Dexie, MiniSearch, USDA ETL, catalog import, and custom foods begin in Phase 2 only. Chart and nutrition engine dependencies arrive when used. The deterministic engine precedes optional local AI. Phase 2 is now authorized and implemented; stop before Phase 3.
 
-## ADR 004: Preference adapter before database
+## ADR 004: Phase 1 preference adapter (superseded by ADR 007)
 
 Store only a bounded, validated, versioned preferences document in localStorage: theme, units, optional dietary notes/exclusions, optional manually selected targets, calorie visibility, and onboarding state. Catch read/write failures, preserve corrupt or unsupported data until the user explicitly resets these preferences, and show a session-only warning when saving fails. No diary persistence exists in this release.
 
@@ -29,3 +29,23 @@ Use explicit validated `YYYY-MM-DD` dates, format locally, and advance by calend
 ## ADR 006: Accessible interactions
 
 Semantic links and landmarks, current-route indication, skip link, route focus management, Radix modal focus containment/restoration, visible focus, native fields, non-color state labels, reduced motion, 44px controls, chart alternatives when charts arrive. Verify responsive layouts at 360/768/1440px and automated accessibility plus keyboard flows. These checks do not establish universal browser or screen-reader conformance.
+
+## ADR 007: Phase 2 local database and migration
+
+Use Dexie 4.4.7 and dexie-react-hooks 4.4.0 under Apache-2.0, with no Dexie Cloud dependency. Database `nutrilens-local` starts with a testable version 1 preferences table and version 2 adds foods, installed catalogs, food usage and the future entry-snapshot storage contract. Index provider/source IDs uniquely and source-pack/category/brand fields; never index every nutrient. User custom IDs are UUIDs. Catalog transactions touch only source foods and catalog metadata; stored snapshots and custom foods are preserved.
+
+Preferences migrate from the supported Phase 1 localStorage key only after schema validation, transactional write and read-back. The legacy key is removed after commit; unreadable/future data is preserved. Explicit writes use IndexedDB; failures keep session state and show a retry notice. Reactive preference reads synchronize tabs. Reset affects only preferences, with confirmation; it cannot clear food records. The preexisting localStorage helpers now serve migration and its tests, not ongoing preference persistence.
+
+## ADR 008: Trusted packs and bounded import
+
+Two local CC0 USDA packs are pinned by a compiled index of manifest hashes. Their schemas, units, counts, provenance and chunk hashes are checked before atomic installation. No untrusted custom provider integration is added. CSV acquisition and ETL are explicit standard-library Python commands, never install/build hooks. A complete older Foundation release is used transparently because the current archive is incomplete; analytical zero-moisture records are excluded. See `data-sources.md` and `usda-source-audit.json`.
+
+Imports parse chunks of at most 500 source records, with bounded streams and native gzip decoding. HTTP content encoding is handled explicitly because Fetch may already have decompressed the bytes. Imports validate first, then commit one database transaction. Catalog removal never rewrites snapshots. Full recovery/backup remains a later phase; original custom-food labels should be retained because browser storage can be cleared.
+
+## ADR 009: Local search worker and separate food exploration
+
+Use MIT MiniSearch 7.2.0 in a bundled same-origin module worker for indexing and ranking. CSP permits only same-origin workers; no service worker or external script is introduced. The search hook has an in-process fallback where Worker is unavailable. Debounce input 180ms, paginate results and ignore stale responses. Exact/prefix search is attempted first; bounded fuzzy matching is used only when no literal matches exist. Name/alias/preparation matches precede bounded favorite/recently-viewed bonuses, followed by stable name/ID ties. Recently viewed is not mislabeled as recently eaten. Source, category, brand and favorites filters use stored data. Allergy/diet evidence stays unknown; preference notes do not become safety filters by name inference.
+
+Food details calculate a preview from source values and selected gram-equivalent portions. This phase cannot create diary entries. Custom foods require the stated label basis and known mass; per-100mL labels require an explicit documented gram equivalent. Preserve the original label basis and values, canonical per-100g vector and manual provenance. Missing fields remain null. Edits keep UUID identity and create a new current food revision marker without touching historical nutrient snapshots.
+
+Vendor chunks separate database and validation packages from the shell, while search and food editing are lazy-loaded. Performance evidence is recorded from the actual browser and catalog in `catalog-performance.json`; measurements do not imply physical mobile or all-browser support.

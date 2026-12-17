@@ -11,3 +11,5 @@ docs/screenshots
 docs/dependency-licenses.md
 docs/dependency-licenses.json
 docs/dependency-audit.json
+
+public/catalog

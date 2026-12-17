@@ -18,7 +18,7 @@ export function PreferencesForm({
   const [error, setError] = useState('');
   const id = useId();
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const targets = { ...draft.targets };
@@ -37,7 +37,7 @@ export function PreferencesForm({
       setMessage('');
       return;
     }
-    const saved = update(result.data);
+    const saved = await update(result.data);
     setDraft(result.data);
     setError('');
     setMessage(
