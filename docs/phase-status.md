@@ -1,6 +1,6 @@
 # Phase status
 
-Authorization: implement Phase 4 recipes/meal templates, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 5.
+Authorization: implement Phase 5 nutrition insights, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 6.
 
 ## Phase 0 — Passed
 
@@ -169,15 +169,50 @@ Production assets: main JS **367.69 kB / 116.80 kB gzip**, CSS **48.46 / 10.32 k
 
 Final full-catalog production benchmark (`catalog-performance-phase4.json`): **13,658 foods**, p95 worker **9.1ms**, input-to-results **195.8ms** including the 180ms debounce, indexing **395.4ms**, starter import **2.22s**, FNDDS import **1.51s**. Twelve warm queries under concurrent local Chrome load meet the warm-search target on this Mac; no physical-device performance claim. Earlier phase measurements remain separate historical files.
 
-Publication target is the authorized GitHub `main`; the resulting commit is recorded by Git history. No hosted deployment. Phase 5 is not started.
+Publication target is the authorized GitHub `main`; the resulting commit is recorded by Git history. No hosted deployment. Phase 5 had not started at this historical boundary.
 
-## Phase 5 — Not authorized / not started
+## Phase 5 — Passed
 
-Daily/weekly/monthly insights and charts remain deferred. Recommendations, full backup/recovery and optional Grok also remain later phases.
+Deliverables: local reactive daily, 7-day, 30-day and bounded custom-range insights; configurable persisted week start; completion indicators; selected nutrient charts with accessible equivalent tables; completed-day averages, macro distribution and nutrient coverage; neutral per-day classifications using effective-dated goals. No extrapolation, recommendation engine or clinical claims.
+
+Planned files: pure `src/domain/insights.ts` and tests; readonly insights repository and integration tests; lazy insights route, chart and styles; preferences schema/form and compatibility tests; dashboard insights link; browser tests, screenshots and documentation. Keep IndexedDB schema 4 and immutable snapshots. Native SVG charts avoid a new dependency; the data table supplies exact values and arithmetic. No external runtime requests or new dependencies.
+
+Acceptance: 60/80/70 g across three completed days averages 70 g with denominator 3/7; absent and partial days excluded; missing nutrient values and measured zero distinguished; low coverage suppresses classifications; historical goal revisions and disabled/unset targets respected; bounds, DST and week start tested; charts/tables work with keyboard, reduced motion, light/dark and 360/768/1440 px layouts; offline reads and reactive diary changes verified. Run clean install, format, lint, typecheck, unit/integration, ETL, full development/production browser suites, build, catalog reproducibility, license and dependency audit gates. Stop before Phase 6.
+
+### Phase 5 actual validation (December 17, 2026)
+
+Release 0.5.0; macOS 27.2.1 arm64, Node 26.11.1, npm 11.20.0, Chrome 159.0.8154.59 / Playwright 1.66.0. Desktop 1440×1000, tablet 768×1024 and mobile 360×800 are emulated; no physical-device or Safari/Firefox claim. No new dependency, food pack or database version. Source packs and the original implementation specification remain unchanged.
+
+| Check                               | Result                                                                                                                                                                                               |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clean cached install                | `npm ci --offline --no-audit`: passed, 276 installed packages                                                                                                                                        |
+| `npm run check`                     | Formatting, zero-warning lint, strict TypeScript, 136 tests across 10 files and production build passed                                                                                              |
+| `npm run test:etl`                  | 14 passed                                                                                                                                                                                            |
+| `npm run catalog:rebuild:verify`    | All 32 generated files byte-identical to committed artifacts                                                                                                                                         |
+| Catalog verification                | 13,658 real USDA records; hashes, sizes, identity, units/basis and provenance passed                                                                                                                 |
+| License review                      | 318 lockfile records, zero undeclared/unreviewed licenses; runtime notices retained                                                                                                                  |
+| Dependency audit                    | `npm audit --json`: zero vulnerabilities; sandbox registry DNS was blocked, successful authorized network rerun retained in `dependency-audit.json`                                                  |
+| Full development browser suite      | 154 passed in 3.4 minutes; two intentional duplicate benchmark skips                                                                                                                                 |
+| Full production browser suite       | 154 passed in 2.9 minutes on the final rerun; two intentional duplicate benchmark skips                                                                                                              |
+| Accessibility / rendered inspection | New insights axe checks pass in light/dark at all three widths; desktop, tablet and mobile rendered screenshots inspected; readable chart/table regions scroll with keyboard focus                   |
+| Offline / integrity / live updates  | External requests blocked; readonly snapshots, unknown/zero and recipe coverage, corrupt-record retry/preservation, historical goal revisions, cross-tab diary edits and completion reopening passed |
+| Local binding                       | Production preview on `[::1]:5173` only; no LAN listener                                                                                                                                             |
+
+Implemented: pure insight ranges/classification/averages/macros, readonly validated transaction, lazy insights page/chart, persisted week-start compatibility, dashboard link, 28 domain and four repository cases, and seven browser scenarios at all three sizes. Native SVG supplies chart names/descriptions and equivalent tables without adding a chart dependency. Recipe/goal/diary storage schemas and published nutrient source values are unchanged.
+
+Verified arithmetic: three completed days at 60/80/70 g protein average 70 g, divisor 3 rather than seven calendar days. Absent/partial days never enter averages. An included day with no known nutrient value makes the average unavailable; partial known subtotals remain labelled and suppress aggregate comparison. Nutrient coverage is a mass heuristic, not clinical confidence. Each day uses its effective target revision; range means never hide individual comparisons. Optional macro distribution uses explicitly approximate 4/4/9 only with full macro data and visible calories; published energy is unchanged.
+
+Validation findings fixed: strict TypeScript caught a test fixture type and unused import; browser fixtures avoid importing bundled JSON modules into Node; checkbox selection uses its actual accessible name; mobile charts retain readable widths inside a labeled scroll region; percentages avoid rounding incomplete coverage to 100%. The initial production pass exposed an existing recipe-history test reading options before the live revision query finished; it now waits for revision 1 explicitly, without arbitrary sleeps or retries. Screenshots are captured before keyboard scroll exercises so tables start at their first column.
+
+Production assets: main JS **354.83 kB / 112.77 kB gzip**, CSS **54.59 / 11.46 kB**, lazy insights **22.06 / 7.42 kB**, recipes **24.77 / 7.28 kB**, shared models **40.48 / 13.43 kB**, database **106.52 / 34.08 kB**, validation **90.08 / 25.20 kB**, local worker **19.83 kB**. Catalog installation remains explicit. Final full-catalog production benchmark: p95 worker **8.0ms**, input-to-results **206.6ms** including 180ms debounce, indexing **484.6ms**, starter import **2.23s**, FNDDS import **1.66s**. Twelve warm queries over 13,658 foods under concurrent local Chrome load meet the target on this Mac; not a physical-device or universal performance claim. Measurements are retained in `catalog-performance-phase5.json`; earlier phase files remain historical.
+
+View filters reset on route reload; week start is saved. Ranges are limited to 366 days, dates to 1900–2100. Comparisons are general-wellness summaries, not deficiency diagnoses or specialized pregnancy/minor/clinical advice. Browser clearing can erase underlying records; full backup/recovery remains Phase 7. Source releases are reviewed, not universal worldwide coverage. Chrome/emulated layouts only; full screen-reader audit remains unverified. No inference endpoint, API key, automatic recommendation or Phase 6 code was introduced.
+
+Publication target is the explicitly authorized GitHub `main`; the resulting commit is recorded in Git history. No known failing Phase 5 gates. Phase 6 is not started.
 
 ## Decisions and known limitations
 
-- Project-scoped Git repository on `codex/phase-4`; sibling projects and parent Git preserved. Publish the tested Phase 4 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
+- Project-scoped Git repository on `codex/phase-5`; sibling projects and parent Git preserved. Publish the tested Phase 5 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
 - Six reference trackers were reviewed before bootstrap at pinned commits/licenses. Clean implementation; no tracker source, assets or compiled catalog copied. See `repository-review.md`.
 - Browser IndexedDB is canonical; valid legacy preferences migrate only after transactional read-back. Unsupported/corrupt records are preserved until explicit reset. An open form retains its draft across external preference changes.
 - System fonts, local SVG artwork, local same-origin worker. Internet-disconnected tests block external HTTP while keeping localhost running; server-independent offline launch is not implemented.
@@ -186,10 +221,10 @@ Daily/weekly/monthly insights and charts remain deferred. Recommendations, full 
 - Search covers these reviewed USDA releases, not a comprehensive worldwide/branded catalog. No automatic allergy/diet evidence is inferred. Optional pack updates currently require explicit removal/reinstallation of the bundled release.
 - Chrome tested; Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
 - Grocery list deferred per Revision 2. No PWA, service worker, camera, barcode or optional AI dependencies introduced.
-- Phases 0–4 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
+- Phases 0–5 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
 
 ## Next actions
 
 1. Review at `http://localhost:5173` with production preview running; install catalog packs from Food Search/Settings.
-2. Review Recipes and Meal templates using your actual ingredient weights and measured yield. Existing history is preserved; retain original labels because full recovery is still Phase 7.
-3. Stop before Phase 5 and wait for the user's next instruction.
+2. Review Insights with your own completed diary days, historical targets and actual coverage. Existing history is preserved; retain original labels because full recovery is still Phase 7.
+3. Stop before Phase 6 and wait for the user's next instruction.

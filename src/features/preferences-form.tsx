@@ -91,6 +91,21 @@ export function PreferencesForm({
               <option value="imperial">Imperial (oz, lb)</option>
             </select>
           </label>
+          <label className="field">
+            <span>Week starts on</span>
+            <select
+              value={draft.weekStart}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  weekStart: e.target.value as Preferences['weekStart'],
+                })
+              }
+            >
+              <option value="monday">Monday</option>
+              <option value="sunday">Sunday</option>
+            </select>
+          </label>
         </div>
         <label className="check-row">
           <input

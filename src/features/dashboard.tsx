@@ -967,11 +967,11 @@ function DayContent({
                   And that’s okay.
                 </h2>
                 <p>
-                  Your insights will grow from completed diary days, with clear
-                  context and no guesswork.
+                  Your insights use completed diary days, with clear context and
+                  no guesswork.
                 </p>
                 <Link className="text-link" to="/insights">
-                  How insights will work{' '}
+                  Explore nutrition insights{' '}
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </section>

@@ -243,6 +243,12 @@ test('recipe edits create versions; duplication and deletion cannot rewrite logg
   ).toHaveLength(2);
   await card.getByRole('button', { name: 'View recipe', exact: true }).click();
   dialog = page.getByRole('dialog');
+  await expect(
+    dialog
+      .getByLabel('Recipe version', { exact: true })
+      .locator('option')
+      .filter({ hasText: 'Revision 1' }),
+  ).toHaveCount(1);
   const options = await dialog
     .getByLabel('Recipe version', { exact: true })
     .locator('option')

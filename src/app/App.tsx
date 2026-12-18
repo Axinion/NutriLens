@@ -8,6 +8,11 @@ import { PreferencesProvider, usePreferences } from './preferences-context';
 import { ErrorBoundary } from './error-boundary';
 import { Shell } from './shell';
 
+const InsightsPage = lazy(() =>
+  import('@/features/insights').then((module) => ({
+    default: module.InsightsPage,
+  })),
+);
 const RecipesPage = lazy(() =>
   import('@/features/recipes').then((module) => ({
     default: module.RecipesPage,
@@ -81,7 +86,17 @@ function AppRoutes() {
         />
         <Route
           path="insights"
-          element={<AvailabilityPage feature="insights" />}
+          element={
+            <Suspense
+              fallback={
+                <div className="route-loading" role="status">
+                  Reading your local diary…
+                </div>
+              }
+            >
+              <InsightsPage />
+            </Suspense>
+          }
         />
         <Route path="coach" element={<AvailabilityPage feature="coach" />} />
         <Route

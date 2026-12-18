@@ -1,3 +1,13 @@
+# 0.5.0 — Phase 5 nutrition insights
+
+- Local daily, rolling 7-day, rolling 30-day and custom-range nutrition insights, with explicit dates, period navigation and a selected diary-week shortcut. Monday/Sunday week start is saved in Settings; older settings safely default to Monday.
+- Averages use logged days marked complete, never missing calendar days or partial days. The denominator, sum/divisor, known-subtotal status, nutrient coverage and full-data sample counts remain visible. Unknown-nutrient days are never silently removed from the denominator.
+- Neutral daily comparisons use the target revision effective on that date. Minimum, upper and range bounds are distinct; insufficient coverage, missing goals, incomplete days and disabled comparisons suppress classifications. Historical target averages and differences accompany individual day results.
+- Accessible SVG charts with matching daily/coverage tables, keyboard-scrollable chart/table regions, explicit partial/known-subtotal marks and light/dark layouts. Partial-day visibility never changes the average.
+- Approximate macro-derived energy shares use 4/4/9 only with complete macro coverage and enabled calorie visibility; source energy is unchanged. All reads use a consistent readonly transaction, including recipe snapshots, and react to diary edits in another tab.
+
+No new dependency or database version, remote request, clinical diagnosis or food recommendation engine. No fabricated production food values; retained screenshots use verified USDA foods. Phase 6 is not started. Full backup/recovery remains Phase 7; optional Grok remains Phase 8. See `phase-status.md` for actual check results and storage/browser limitations.
+
 # 0.4.0 — Phase 4 recipes and meal templates
 
 - Local recipe library with actual ingredient search, measured weights/cooked yield, optional servings, notes and transparent whole/per100g/per-serving nutrition. Explicit unmatched ingredients remain unknown; known subtotals and coverage retain measured zero.
