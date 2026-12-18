@@ -13,3 +13,6 @@ docs/dependency-licenses.json
 docs/dependency-audit.json
 
 public/catalog
+
+.env*
+.local

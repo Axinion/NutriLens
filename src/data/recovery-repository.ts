@@ -71,7 +71,7 @@ export async function exportBackup(database: NutriLensDB = db) {
     format: 'nutrilens-backup',
     formatVersion: 1,
     dataSchemaVersion: 6,
-    appVersion: '0.7.0',
+    appVersion: '0.8.0',
     exportedAt: new Date().toISOString(),
     catalogReferences: raw.catalogReferences,
     records: validateRecords(raw.records),

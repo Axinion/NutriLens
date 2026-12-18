@@ -3973,3 +3973,81 @@ p {
     padding: 0.35rem;
   }
 }
+
+.grok-panel {
+  display: grid;
+  gap: 0.9rem;
+  margin-block: 1.25rem;
+  border-color: var(--border);
+  padding: 24px;
+}
+.grok-panel > .button {
+  justify-self: start;
+}
+.grok-dialog {
+  width: min(760px, calc(100vw - 2rem));
+  max-width: 760px;
+}
+.grok-options {
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.grok-options legend {
+  font-weight: 650;
+  margin-bottom: 0.7rem;
+}
+.grok-budget,
+.grok-preview,
+.grok-result {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  margin-block: 1rem;
+}
+.grok-preview h4,
+.grok-result h4 {
+  margin-block: 1rem 0.5rem;
+}
+.grok-preview ul,
+.grok-result ul {
+  padding-left: 1.2rem;
+}
+.grok-preview li,
+.grok-result li {
+  margin-block: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.grok-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.8rem;
+}
+.grok-preview summary,
+.grok-setup summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 0.75rem;
+}
+.grok-dialog .check-field {
+  display: flex;
+  min-height: 44px;
+  padding-block: 8px;
+  align-items: flex-start;
+  gap: 0.65rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.grok-dialog input[type='checkbox'] {
+  flex: 0 0 auto;
+  margin-top: 0.25rem;
+}
+.grok-dialog .dialog-actions {
+  flex-wrap: wrap;
+}

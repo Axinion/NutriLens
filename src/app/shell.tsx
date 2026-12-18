@@ -58,8 +58,10 @@ function PrivacyDialog() {
         <DialogTitle>Your space stays yours.</DialogTitle>
         <DialogDescription>
           No accounts, tracking, or cloud sync. Your optional preferences are
-          saved in this browser, on this computer. No information is sent to an
-          external service.
+          saved in this browser, on this computer. Core features send no data to
+          external services. Optional Grok explanations send only the context
+          you select, preview and explicitly approve; API charges may apply.
+          Keys stay in a private server file.
         </DialogDescription>
         <p className="field-hint">
           Keep the localhost server running when internet is disconnected.

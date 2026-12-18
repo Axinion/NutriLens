@@ -1,0 +1,74 @@
+{
+  "browserVersion": "159.0.8154.59",
+  "catalogCount": 13658,
+  "starterImportAndNavigationMs": 3171.1710420000018,
+  "starterDatabaseImportMs": 1258.199999988079,
+  "fnddsDatabaseImportMs": 938.1999999880791,
+  "samples": [
+    {
+      "query": "banana",
+      "workerMs": 2.600000023841858,
+      "interactionMs": 187.30000001192093
+    },
+    {
+      "query": "chickpeas",
+      "workerMs": 0.30000001192092896,
+      "interactionMs": 185.30000001192093
+    },
+    {
+      "query": "rice cooked",
+      "workerMs": 3.699999988079071,
+      "interactionMs": 188.10000002384186
+    },
+    {
+      "query": "eggplant",
+      "workerMs": 0.2999999523162842,
+      "interactionMs": 185.0999999642372
+    },
+    {
+      "query": "milk whole",
+      "workerMs": 4.5,
+      "interactionMs": 188.9000000357628
+    },
+    {
+      "query": "lentils",
+      "workerMs": 0.30000001192092896,
+      "interactionMs": 184.0999999642372
+    },
+    {
+      "query": "oats",
+      "workerMs": 0.5,
+      "interactionMs": 185.19999998807907
+    },
+    {
+      "query": "tomatoes",
+      "workerMs": 2.799999952316284,
+      "interactionMs": 188.5
+    },
+    {
+      "query": "olive oil",
+      "workerMs": 0.5,
+      "interactionMs": 185.10000002384186
+    },
+    {
+      "query": "yogurt",
+      "workerMs": 4.399999976158142,
+      "interactionMs": 190
+    },
+    {
+      "query": "tofu",
+      "workerMs": 1.100000023841858,
+      "interactionMs": 186.10000002384186
+    },
+    {
+      "query": "salmon",
+      "workerMs": 2,
+      "interactionMs": 186.5999999642372
+    }
+  ],
+  "p95WorkerMs": 4.5,
+  "p95InteractionMs": 190,
+  "indexMs": 248.69999998807907,
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+  "hardwareConcurrency": 8
+}

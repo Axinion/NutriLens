@@ -43,6 +43,7 @@ import { CoachFilters } from './coach-filters';
 import { DiaryFoodPicker } from './diary-food-picker';
 import { FoodReviewEditor } from './food-review';
 import { RecommendationCard, RecommendationFacts } from './recommendation-card';
+import { GrokExplanation } from './grok-explanation';
 
 type Modal =
   | {
@@ -483,6 +484,16 @@ export function CoachPage() {
               </div>
             </section>
           )}
+          <GrokExplanation
+            key={JSON.stringify({
+              date,
+              selection,
+              items: ranking.items,
+              goal: context.goal,
+            })}
+            items={ranking.items}
+            goal={context.goal}
+          />
           <div
             className="recommendation-list"
             role="region"
@@ -591,7 +602,8 @@ export function CoachPage() {
               General adult wellness comparisons only. USDA nutrition is
               distinct from your evidence notes. Unknown diet/allergen records
               are excluded whenever your restrictions require evidence.
-              Independently check labels and cross-contact. No remote model,
+              Independently check labels and cross-contact. Ranking stays local;
+              optional Grok requires a separately approved preview. No
               price/availability inference or automatic diary edit.
             </p>
           </footer>

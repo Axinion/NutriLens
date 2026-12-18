@@ -560,7 +560,7 @@ test('measures warm search and import latency on the real full catalog', async (
   });
   const { writeFile } = await import('node:fs/promises');
   await writeFile(
-    'docs/catalog-performance-phase7.json',
+    'docs/catalog-performance-phase8.json',
     JSON.stringify(evidence, null, 2) + '\n',
   );
   expect(metrics.p95WorkerMs).toBeLessThan(300);

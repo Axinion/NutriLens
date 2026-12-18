@@ -1,3 +1,11 @@
+# Release notes
+
+## 0.8.0 — Optional Grok fact explanations
+
+Deterministic coaching remains default. Coach now lets you select verified USDA comparisons, preview the exact outgoing request and explicitly opt in to Grok fact highlights. The model selects existing local fact IDs; no generated nutrition values, new foods, ranking changes or diary writes. Optional target summary is off by default; no raw history, notes, profile or custom labels are uploaded.
+
+The optional server-only adapter uses the existing loopback origin with exact Host/Origin checks, private configuration, strict bounds/timeouts, no retries and durable conservative usage reservations. It is disabled without private setup; no API key or internet is needed for core use. Reviewed model/terms/pricing/data handling, setup, cost estimates, failure fallback and known limits are documented in `grok.md`. No dependency, local model weights or database migration. JSON backups now identify 0.8.0 and still accept supported 0.7.0 files. No live billable provider test; no Phase 9 work.
+
 # 0.7.0 — Phase 7 local backup and recovery
 
 Added complete versioned personal JSON backups, ranged diary CSV, bounded validated import previews, conservative duplicate/conflict-aware merge, exact replacement, and explicit erase-all confirmation. Backups preserve immutable source snapshots, recipe revisions, goal history, custom labels, templates and coach data. USDA packs remain locally reinstallable derived cache.

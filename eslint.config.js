@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      '.local/**',
       '.npm-cache/**',
       'node_modules/**',
       'playwright-report/**',

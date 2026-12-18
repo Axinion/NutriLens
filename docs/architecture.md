@@ -14,7 +14,7 @@ Serve only at `http://localhost:5173`; both Vite dev and preview bind `localhost
 
 Phase 0 establishes a tested bootstrap. Phase 1 delivers real shell interactions, navigation, preference storage and honest empty states. Feature availability pages communicate prerequisites; they do not expose pretend searches, recipe editors, charts, or logging buttons. User-entered targets are optional settings, never prescribed or compared with imaginary intake.
 
-Dexie, MiniSearch, USDA ETL, catalog import, and custom foods were introduced in Phase 2. Chart and recommendation dependencies arrive when used. The deterministic recommendation engine precedes optional Grok explanations. Phases 0–4 are implemented; stop before Phase 5. The earlier ADRs retain the decisions at their original phase boundaries.
+Dexie, MiniSearch, USDA ETL, catalog import, and custom foods were introduced in Phase 2. Chart and recommendation dependencies arrive when used. The deterministic recommendation engine precedes optional Grok explanations. Phases 0–8 are implemented; stop before Phase 9. The earlier ADRs retain the decisions at their original phase boundaries.
 
 ## ADR 004: Phase 1 preference adapter (superseded by ADR 007)
 
@@ -50,7 +50,7 @@ Food details calculate a preview from source values and selected gram-equivalent
 
 Vendor chunks separate database and validation packages from the shell, while search and food editing are lazy-loaded. Performance evidence is recorded from the actual browser and catalog in `catalog-performance.json`; measurements do not imply physical mobile or all-browser support.
 
-## ADR 010: User-amended Phase 8 Grok integration (planned only)
+## ADR 010: User-amended Phase 8 Grok proposal (implemented by ADR 021)
 
 On December 17, 2026 the user replaced Ollama with an optional Grok API because the current PC cannot support local inference. This is an explicit exception to the original ban on external/paid inference. The core remains local, offline-capable and independent of credentials or service fees; the default coach uses deterministic templates. No local model dependency or inference hardware requirement will be introduced.
 
@@ -127,3 +127,15 @@ Use existing Zod/Dexie/WebCrypto and browser files; no new library or recovery s
 ## ADR 020 — Atomic maintenance and stale-session isolation
 
 A preserving v5→v6 migration adds a technical maintenance generation. Every ordinary repository write includes it and rejects a changed generation or pending cleanup. Recovery clear/insert/delete plus generation update is one transaction; quota/constraint failure rolls back all stores. Preview also guards local legacy-settings changes. Checksums and file reads stay outside IndexedDB transactions. After commit a durable marker coordinates local/session preference cleanup; failure blocks migration/writes and is explicitly reported as committed/pending, retried before app initialization. Cross-tab live queries unmount old drafts/Undo and require reload. No hidden personal recovery snapshot survives erase-all. Dedicated Recovery route and error-boundary escape do not depend on valid goals or recipe readers. Successful recovery rolls back only through an explicitly selected earlier backup. No Phase 8 work is introduced.
+
+## ADR 021: Phase 8 optional same-origin Grok adapter
+
+The authorized Phase 8 implementation narrows ADR 010's proposal: Node middleware in `server/` mounts only on the existing Vite dev/preview loopback server. No extra listener, CORS permission, browser secret or CSP expansion. Core `dist` assets remain independent of this middleware. Only the serving hooks read the dedicated private `.env.grok.local`; builds never read that secret file. The provider endpoint/model are reviewed constants, redirects rejected. Exact Host/Origin, loopback peer, same-origin custom header, session capability, strict JSON/schema/byte bounds, concurrency, timeout and durable rate/cost reservations are independent checks. See [Grok setup and dated primary-source review](grok.md).
+
+The model returns fact references, never free-form claims. A pure local builder uses current ranked USDA candidates, their deterministic nutrient differences and optional selected target summary. The user selects candidates, previews the complete provider request and consents per attempt. Membership/order/uniqueness validation on server and browser prevents new facts or rank changes; original deterministic templates render selected IDs. All full-card tradeoffs and source limitations remain available. No model response writes IndexedDB. Optional natural-language parsing is deferred.
+
+Consent, preview, server capability and result stay in memory. Context changes remount the explanation panel, aborting/disposing pending results. Local errors, no key, missing middleware and offline use preserve the default coach. There is no provider SDK, automatic retry, account action or billable test request. Usage reservations persist in an owner-only atomic technical ledger outside browser backups so failed/unknown-charge requests and server restarts cannot reset guards. These are reviewed-price estimates, not provider invoice enforcement; provider-side spending limits remain necessary. No live account compatibility or immutable provider-weights guarantee is claimed.
+
+## ADR 022: Phase 8 backup compatibility
+
+No personal data/schema migration is needed: database v6 and JSON format v1 are unchanged. Release 0.8 exports appVersion 0.8.0 and accepts supported 0.7.0/0.8.0 backups. Unknown versions still fail validation. Keys, online consent, payloads, output and server technical cost ledger are never added to personal backup records. Browser recovery/deletion does not erase server files or reset cost reservations.

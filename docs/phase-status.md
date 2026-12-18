@@ -1,6 +1,6 @@
 # Phase status
 
-Authorization: implement Phase 7 local backup, export/import and recovery, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 8.
+Authorization: implement Phase 8 optional Grok coaching under the user amendment, run all applicable tests/build checks, commit/push to `Axinion/NutriLens`, stop before Phase 9.
 
 ## Phase 0 — Passed
 
@@ -279,9 +279,51 @@ Known limits: exports are unencrypted sensitive files, controlled by browser dow
 
 No known failing Phase 7 gates. Backup, CSV, preview/merge/replace, rollback, explicit deletion and restart/offline acceptance criteria are complete. Source publication targets the user-authorized GitHub `main` using a normal fast-forward push. Phase 8 has not started.
 
+## Phase 8 — Passed
+
+Deliverables: retain deterministic Coach; optional same-origin loopback server adapter with a server-only key, exact Origin/Host/remote-address checks, per-request preview and opt-in, bounded structured context/output, durable conservative cost reservations, request/rate/time limits, strict supported-fact output validation, and honest local fallback. No new dependency or dataset. No key collection or billable validation calls. Natural-language parsing is optional and deferred; no free-text chat, camera, automatic logging or new ranking model.
+
+Planned files: `server/` adapter/protocol and tests, pure explanation/context builder and tests, lazy optional Coach explanation UI/client, Vite middleware configuration for development/preview, environment example, documentation, browser workflows and screenshots. No database migration or stored online consent; preview/consent/output remain tab memory and never enter backups.
+
+Acceptance: no-key/disabled/offline default works; only selected verified candidates and optional selected summary fields leave after preview and explicit send; unsupported output/claims never rendered; stale context/closed UI discards results; exact local origin and loopback enforced; no key in browser/storage/Git/logs; mocked provider success, malformed/oversize, timeout, 401/403/429/402/5xx, redirect, limits and restart-persistent accounting tests. Clean install, format/lint/typecheck/unit/integration/ETL/browser/build/catalog/license/audit gates and rendered light/dark responsive inspection, then commit/push; stop before Phase 9.
+
+Research: official model, pricing, REST/structured-output, rate-limit, enterprise terms/FAQ and acceptable-use documents reviewed December 18, 2026 before implementation. See `grok.md` for the selected API/model, dated review, pricing/retention caveats and setup. Existing six pinned tracker/license reviews remain applicable; clean implementation without copied code.
+
+### Phase 8 actual validation — December 18, 2026
+
+Release 0.8.0; macOS 27.2.1 arm64, Node 26.11.1/npm 11.20.0, installed Chrome 159.0.8154.59 / Playwright 1.66.0. Emulated 1440×1000, 768×1024 and 360×800; no physical-device claim. Existing pinned dependencies and USDA packs only; no tracker code copied. No API key supplied/collected, billing enabled, model weights, real provider request or inference charge.
+
+Confirmed gates so far: clean `npm ci --offline --no-audit` (276 packages; unchanged optional fsevents install-script notice), final `npm run check` with 263 tests / 15 files, zero lint warnings, strict TypeScript, production build, 318 locked licenses with zero undeclared/requiring review, 13,658 verified USDA foods. Python ETL: 14 passed; 32 catalog rebuild files byte-identical. Live `npm audit --json`: zero vulnerabilities. Client build inspection excludes server filesystem/budget implementation and the test-only credential marker. Full development browser regression: 223 passed, two intentional duplicate benchmark skips, 7.3 minutes, two workers and zero retries. Final unit/build checks passed again after preserving the rolling minute over UTC midnight and adding 44px checkbox label targets. Final production browser regression: 223 passed, two intentional duplicate benchmark skips, 6.9 minutes, two workers and zero retries. This final production run includes the midnight guard/touch-target updates; no core behavior changed after the full development run.
+
+Implementation review found that the provider's full Markdown Responses reference caps only visible output, excluding reasoning. Selected reviewed `grok-4.3` with reasoning `none`, tools/search off, 1,024 visible output tokens and rejection of reported nonzero reasoning usage; no silent model fallback. Reviewed-price estimate reserves $0.018 per attempt, up to five/day and $0.10 daily, with persistent rate/cost guards. Published price/account policy changes still require provider-side spending controls; local estimates cannot guarantee the invoice.
+
+Initial test corrections: the pure fixture's unacknowledged exclusion note correctly suppressed ranking; fixed the isolated fixture rather than weakening filters. Browser test imports now use standalone USDA JSON to avoid Node's import-attribute requirement in production-domain imports. Success has a named `status` role, not `region`; assertions now match the accessible semantics. Vite may reject a hostile Host before middleware; the HTTP check verifies both protective layers. The first full run after clean install was stopped because an already-running dev server retained stale optimized dependencies; restarting resolved the blank pages. A subsequent run was stopped to apply the provider-token review before any billable request. No assertion/time limit was relaxed and no automatic test/provider retry added.
+
+| Final gate                               | Result                                                                                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clean cached install                     | Passed: 276 packages, no new dependency                                                                                                                       |
+| Format/lint/typecheck                    | Passed; zero lint warnings                                                                                                                                    |
+| Unit/component/integration               | 263 passed across 15 files                                                                                                                                    |
+| Python ETL                               | 14 passed                                                                                                                                                     |
+| Production build                         | Passed; main JS 317.10 kB / 99.45 kB gzip; lazy Coach about 58 kB / 18.64 kB gzip                                                                             |
+| Catalog and reproducibility              | 13,658 verified USDA foods; 32 generated files byte-identical                                                                                                 |
+| Licenses / live audit                    | 318 locked packages, zero undeclared/requiring review; zero vulnerabilities                                                                                   |
+| Full development browser regression      | 223 passed + two intentional skips, 7.3 minutes                                                                                                               |
+| Full final production browser regression | 223 passed + two intentional skips, 6.9 minutes                                                                                                               |
+| Production browser/server restart        | Passed: exact backup records and USDA totals retained after actual preview/browser closure and restart, external requests blocked; disposable profile removed |
+| Rendered UI / accessibility              | Light/dark preview/results inspected across emulated desktop/tablet/mobile; axe, focus restoration, no viewport overflow, no unexpected runtime errors        |
+
+Final performance reports: `catalog-performance-phase8.json` records full-catalog search p95 worker **4.5ms**, input-to-results **190ms** including 180ms debounce, indexing **248.7ms**. `recommendation-performance-phase8.json` records full 13,658-food navigation/database validation/ranking/render **2041.56ms**. These are local concurrent-load Chrome measurements, not isolated ranker, physical-device or universal latency claims. The existing CSP remains unchanged; `lsof` confirmed only `[::1]:5173`.
+
+Implemented files: shared strict fact-context/result contract and pure deterministic explanation builder; server-only configuration/middleware and durable owner-only usage ledger; browser client, consent/preview/results and private setup links; same-origin development/preview hooks and private-file denial; backward-compatible 0.7/0.8 backups without a database migration; 50 initial new tests plus the UTC-midnight regression, seven browser scenarios at all three widths, twelve Grok screenshots; model/terms/pricing/privacy, architecture ADRs 021–022, data dictionary, testing/status/execution/README/release documentation. Existing data/source packs and ranker are preserved.
+
+Known limits: no live API key or paid request was used; account entitlement and live provider compatibility remain unverified by design. Grok is disabled until the user privately configures it. A named model is pinned, not immutable provider weights. Provider price/terms changes, retention exceptions and other key-using apps are outside local cost enforcement; review current policies and set a provider spending cap. Cancellation cannot retract context or guarantee no charge. Private-file permissions were validated on this Mac, not Windows. Optional natural-language parsing and grocery lists remain deferred. Browser clearing/eviction, unencrypted backups, server-required offline launch, physical-device/Safari/Firefox/full screen-reader limitations remain as documented. No automatic logging, cloud sync, new service/dependency, model download, credentials, billing activation or deployment.
+
+No known failing Phase 8 gates. `restart-validation-phase8.json` records the successful real preview/browser restart at the same origin, with external HTTP blocked and exact source snapshots, goal history and templates preserved. The disposable profile/server were cleaned up and the production preview restored for review. Source publication targets the user-authorized GitHub `main` using a normal fast-forward push. Stop before Phase 9.
+
 ## Decisions and known limitations
 
-- Project-scoped Git repository on `codex/phase-7`; sibling projects and parent Git preserved. Publish the tested Phase 7 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
+- Project-scoped Git repository on `codex/phase-8`; sibling projects and parent Git preserved. Publish the tested Phase 8 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
 - Six reference trackers were reviewed before bootstrap at pinned commits/licenses. Clean implementation; no tracker source, assets or compiled catalog copied. See `repository-review.md`.
 - Browser IndexedDB is canonical; valid legacy preferences migrate only after transactional read-back. Unsupported/corrupt records are preserved until explicit reset. An open form retains its draft across external preference changes.
 - System fonts, local SVG artwork, local same-origin worker. Internet-disconnected tests block external HTTP while keeping localhost running; server-independent offline launch is not implemented.
@@ -290,10 +332,11 @@ No known failing Phase 7 gates. Backup, CSV, preview/merge/replace, rollback, ex
 - Search covers these reviewed USDA releases, not a comprehensive worldwide/branded catalog. No automatic allergy/diet evidence is inferred. Optional pack updates currently require explicit removal/reinstallation of the bundled release.
 - Chrome tested; Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
 - Grocery list deferred per Revision 2. No PWA, service worker, camera, barcode or optional AI dependencies introduced.
-- Phases 0–7 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
+- Phases 0–8 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
 
 ## Next actions
 
 1. Review at `http://localhost:5173` with production preview running; install catalog packs from Food Search/Settings.
 2. Review Coach with your own completed diary days, selected targets, actual label evidence and documented portions. Existing history is preserved. Use Settings → Backup & recovery to save a private JSON copy before merging, replacing or deleting local records.
-3. Stop before Phase 8 and wait for the user's next instruction. No Grok key collection or API adapter is authorized yet.
+3. Optional: review `grok.md`, configure your own private server-only key outside chat/browser/Git, restart, and approve a selected preview only if you want a potentially billable request. This is not needed for core use.
+4. Stop before Phase 9 and wait for the user's next instruction. No later-phase feature or deployment is authorized.

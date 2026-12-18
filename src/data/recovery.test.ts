@@ -99,6 +99,22 @@ async function reloadSession() {
   await prepareSession(database);
 }
 describe('versioned local backup and recovery', () => {
+  it('exports release 0.8 and still restores supported Phase 7 files without schema changes', async () => {
+    await seed();
+    const current = await parseBackup(await exportBackup(database));
+    expect(current.appVersion).toBe('0.8.0');
+    const previous = { ...current, appVersion: '0.7.0' as const };
+    const preview = await previewImport(
+      await rehash(previous),
+      'replace',
+      database,
+    );
+    await applyRecovery(preview, 'REPLACE MY DATA', database);
+    await reloadSession();
+    expect((await parseBackup(await exportBackup(database))).records).toEqual(
+      current.records,
+    );
+  });
   it('roundtrips every personal store, immutable recipe revisions and totals exactly', async () => {
     const { food, entry } = await seed();
     const recipe = await saveRecipe(

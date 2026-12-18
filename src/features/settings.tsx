@@ -26,7 +26,7 @@ export function SettingsPage() {
         <div>
           <span className="eyebrow">YOUR SPACE, YOUR CHOICES</span>
           <h1>Settings</h1>
-          <p>A little personalization. Everything stays here.</p>
+          <p>A little personalization. Your settings stay here.</p>
         </div>
       </div>
       <div className="settings-layout">
@@ -62,6 +62,17 @@ export function SettingsPage() {
             </Button>
           </section>
           <CatalogManager />
+          <section className="card info-card">
+            <h2>Optional Grok explanations</h2>
+            <p>
+              Local deterministic coaching is the default. You can review a
+              limited, optional internet request from Coach. Grok may incur API
+              charges; your key stays in a private server file.
+            </p>
+            <Button asChild variant="outline">
+              <Link to="/coach">Review coach options</Link>
+            </Button>
+          </section>
           <section className="card info-card">
             <h2>Preference storage</h2>
             <p>

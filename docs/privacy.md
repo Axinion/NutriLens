@@ -1,6 +1,6 @@
 # Privacy and local storage
 
-NutriLens runs on this computer at `http://localhost:5173`. The current Phase 7 application has no accounts, telemetry, cloud sync, paid API, external fonts, remote images or AI calls. Preferences and custom/source foods now persist in IndexedDB; the old localStorage format is retained only for migration. Diary entries, recipes, templates, day status and target revisions persist locally. Dietary notes and exclusions are optional and may be sensitive. They are not allergy checks or medical advice.
+NutriLens runs on this computer at `http://localhost:5173`. Core NutriLens has no accounts, telemetry, cloud sync, required paid API, external fonts or remote images. Phase 8 adds only explicitly approved optional Grok requests; no background AI calls. Preferences and custom/source foods now persist in IndexedDB; the old localStorage format is retained only for migration. Diary entries, recipes, templates, day status and target revisions persist locally. Dietary notes and exclusions are optional and may be sensitive. They are not allergy checks or medical advice.
 
 Use the same origin and browser profile. Browser clearing, storage eviction, private browsing, or a different profile can erase or separate saved settings. A storage error is shown visibly; the current tab can continue with session-only settings. Changing theme or saving preferences does not send data anywhere.
 
@@ -16,9 +16,13 @@ Search runs in a same-origin local web worker. The content policy permits that w
 
 Browser clearing, eviction and private mode can erase custom foods and preferences. Keep original labels. Phase 7 adds JSON backup/restore and diary CSV; keep a downloaded copy because no browser storage guarantee prevents explicit clearing. There is no cloud copy, account, remote lookup or auto-upload. Food quantity previews do not create diary entries; Phase 3 adds separate explicit confirmation controls. Removing a source pack preserves custom foods and historical snapshots.
 
-## Planned Phase 8 Grok exception (not implemented)
+## Optional Phase 8 Grok exception
 
-The user has chosen optional Grok API explanations instead of a local Ollama model. At that phase, an explicit opt-in request will send only selected, previewed structured context to xAI; the integration may incur API charges. Review the provider's then-current data policies and show the disclosure before enabling it. No automatic diary/profile upload, cloud sync or background inference is planned. API credentials will stay in a server-side local secret, outside browser storage, Git, logs and backups. The default deterministic coach and core remain usable offline without a key. No request, key collection or remote integration is introduced by this plan update.
+Deterministic coaching stays local. Coach's optional dialog checks only the local adapter, then requires explicit USDA comparison selection, an outgoing preview and per-request consent before sending to xAI / SpaceXSI. Selected candidate facts include source identity, grams and recorded-day nutrient comparisons; selected targets are added only when the optional summary is checked. Dates, raw entries, profile/history, allergy reviews, notes and custom labels are excluded. Context can still be sensitive and charges can apply. Nothing is uploaded on page load or in the background; no provider fallback or automatic retry.
+
+A private `.env.grok.local` file is read only by the localhost server, outside browser storage, Git, bundles, logs and backups. Default configuration is disabled; the key is never entered in the app. Same-origin middleware preserves the existing CSP and rejects non-loopback connections and incorrect Host/Origin. Consent/results/capability are tab memory only. Optional usage accounting on disk holds only UTC request timestamps, counts and reserved USD; recovery/deletion of browser data does not clear this technical cost guard or the private key file. Users manage those private files separately.
+
+Grok can select existing fact IDs only; original local templates render the result. Unsupported responses are discarded without raw provider text. Closing/navigating or changed context cancels/discards the request; this cannot retract data already transmitted or charges already incurred. Provider conversation storage is explicitly disabled, but published retention has legal/safety exceptions and is not zero retention. Review current account terms/data controls. See [provider review, exact payload, setup and limits](grok.md). No live provider request or credential is used in automated validation.
 
 ## Phase 3 diary and target history
 
@@ -36,13 +40,13 @@ Deleting a recipe or template removes that library item after confirmation. Diar
 
 ## Nutrition insights
 
-Insights are calculated locally from saved diary snapshots, day-completion marks and target history in a readonly transaction. No diary, target, chart or summary is transmitted to a remote service. There is no telemetry or background model request. Week-start preference is saved in the existing browser database; date range, nutrient and partial-day controls are temporary view state. Browser clearing/eviction can erase the underlying data. Snapshot/source deletion semantics remain unchanged; Phase 7 backups include these underlying records.
+Insights are calculated locally from saved diary snapshots, day-completion marks and target history in a readonly transaction. Insights itself makes no remote request. Only a separately selected and previewed Coach summary can be sent through optional Grok. There is no telemetry or background model request. Week-start preference is saved in the existing browser database; date range, nutrient and partial-day controls are temporary view state. Browser clearing/eviction can erase the underlying data. Snapshot/source deletion semantics remain unchanged; Phase 7 backups include these underlying records.
 
 ## Deterministic Coach
 
 Coach reads local diary snapshots, targets, favorites/recent records and explicit food reviews. Rankings, weekly patterns and explanations stay on this device. Helpful/dismissed feedback is saved locally and is not model training or telemetry. No automatic impression/history upload, model request or provider fallback occurs. Food-evidence notes may contain sensitive dietary/allergen information; source URLs/notes are treated as text, never fetched automatically. Reviews preserve the source snapshot and may remain inactive after a source is removed. Removing a review does not alter historical diary nutrition.
 
-Previews do not write intake. A confirmed addition/swap is revalidated inside an atomic local transaction and reopens day completion; last-change Undo remains tab-memory only. Existing browser clearing/private-mode/eviction risks apply to filters, reviews and feedback too. Full backup/recovery is available in Settings and includes these coach records. Optional user-authorized Grok remains Phase 8; Coach requires no API key or remote endpoint.
+Previews do not write intake. A confirmed addition/swap is revalidated inside an atomic local transaction and reopens day completion; last-change Undo remains tab-memory only. Existing browser clearing/private-mode/eviction risks apply to filters, reviews and feedback too. Full backup/recovery is available in Settings and includes these coach records. Optional user-authorized Grok is available through the Phase 8 preview flow; default Coach requires no key or remote endpoint.
 
 ## Phase 7 exports, restore and deletion
 

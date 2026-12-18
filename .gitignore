@@ -6,6 +6,8 @@ test-results/
 playwright-report/
 .DS_Store
 .env*
+!.env.grok.example
+.local/
 data/raw/
 __pycache__/
 *.pyc
