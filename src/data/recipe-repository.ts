@@ -13,8 +13,7 @@ export async function saveRecipe(
   database: NutriLensDB = db,
 ) {
   const valid = recipeInputSchema.parse(input);
-  return database.transaction(
-    'rw',
+  return database.write(
     database.recipes,
     database.recipeRevisions,
     async () => {
@@ -76,21 +75,16 @@ export async function deleteRecipe(
   expected: RecipeHeader,
   database: NutriLensDB = db,
 ) {
-  await database.transaction(
-    'rw',
-    database.recipes,
-    database.recipeRevisions,
-    async () => {
-      const current = await database.recipes.get(expected.id);
-      if (!current || current.revision !== expected.revision)
-        throw new Error('This recipe changed. Reopen it before deleting.');
-      await database.recipeRevisions
-        .where('recipeId')
-        .equals(expected.id)
-        .delete();
-      await database.recipes.delete(expected.id);
-    },
-  );
+  await database.write(database.recipes, database.recipeRevisions, async () => {
+    const current = await database.recipes.get(expected.id);
+    if (!current || current.revision !== expected.revision)
+      throw new Error('This recipe changed. Reopen it before deleting.');
+    await database.recipeRevisions
+      .where('recipeId')
+      .equals(expected.id)
+      .delete();
+    await database.recipes.delete(expected.id);
+  });
 }
 export async function recipeLibrary(database: NutriLensDB = db) {
   return database.transaction(

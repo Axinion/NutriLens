@@ -1,6 +1,6 @@
 # Phase status
 
-Authorization: implement Phase 6 deterministic food recommendations, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 7.
+Authorization: implement Phase 7 local backup, export/import and recovery, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 8.
 
 ## Phase 0 — Passed
 
@@ -245,21 +245,55 @@ Known limits: USDA suitability metadata is unknown; restrictive modes need your 
 
 No known failing Phase 6 gates. The tested work is published to the user-authorized GitHub `main`; Git history records the resulting commit. Phase 7 has not started.
 
+## Phase 7 — Passed
+
+Planned files: strict versioned backup schemas, CSV serializer, local recovery repository, preserving database v6 migration and write-generation guard, accessible recovery page and settings link, unit/integration/browser and restart tests, recovery/data/privacy/architecture/testing documentation and release 0.7.0. No added dependency, dataset, service or API.
+
+Deliverables: complete user-data JSON export including immutable snapshots, custom foods, recipe revisions and historical goals; formula-mitigated diary CSV; bounded validated import preview; explicit transactional merge/replace and rollback; explicit personal-data deletion; unvalidated emergency recovery copy; cross-tab stale-write protection. Acceptance: exact backup roundtrip, duplicate/conflict handling, malformed/oversized input rejection, quota rollback, confirmation/cancellation, browser/server restart at fixed localhost origin, disconnected internet, responsive/accessibility inspection. Run clean install, formatting, lint, typecheck, unit/integration, ETL, all development/production browser checks, build, catalog reproducibility, licenses and dependency audit. Stop before Phase 8.
+
+### Phase 7 actual validation — December 17–18, 2026
+
+Release 0.7.0; macOS 27.2.1 arm64, Node 26.11.1/npm 11.20.0, installed Chrome 159.0.8154.59 via Playwright 1.66.0. Viewports are emulated 1440×1000, 768×1024 and 360×800. Existing free pinned dependencies only; no new source pack, cloud service, model, credentials or endpoint. Existing pinned repository/license reviews remain applicable; no tracker/recovery code copied. Reviewed official Dexie transaction and OWASP CSV guidance for this implementation.
+
+| Check                               | Actual result                                                                                                                                                                                                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clean install                       | `npm ci --offline --no-audit`: 276 packages installed; cached lockfile. Optional fsevents install script remains unapproved, unchanged from prior phases.                                                                 |
+| Formatting, lint, TypeScript        | Passed in `npm run check`; zero lint warnings.                                                                                                                                                                            |
+| Unit/component/integration          | 212 passed / 13 files, including 28 recovery/CSV cases.                                                                                                                                                                   |
+| Python ETL                          | 14 passed.                                                                                                                                                                                                                |
+| Production build                    | Passed; lazy recovery chunk about 21.18 kB / 7.69 kB gzip.                                                                                                                                                                |
+| Licenses                            | 318 locked packages, zero undeclared or requiring review.                                                                                                                                                                 |
+| Source catalog verification         | 13,658 real USDA foods; all hashes/basis/provenance verified.                                                                                                                                                             |
+| Catalog reproducibility             | 32 generated files byte-identical to committed artifacts.                                                                                                                                                                 |
+| Live dependency audit               | Zero vulnerabilities.                                                                                                                                                                                                     |
+| Full development browser regression | 199 passed, two intentional duplicate benchmark skips, 6.4 minutes, two workers / no retries.                                                                                                                             |
+| Final development recovery checks   | 21 passed, 48.5 seconds, including cleanup failure across reload/retry. Final cleanup/emergency-copy review fixes are covered here and in the final production suite.                                                     |
+| Full production browser regression  | 202 passed, two intentional duplicate benchmark skips, 5.3 minutes; two workers / no retries.                                                                                                                             |
+| Production browser/server restart   | Passed: actual production preview process and persistent Chrome context closed/restarted at the same origin with external requests blocked; exact records and USDA totals retained. See `restart-validation-phase7.json`. |
+
+Final production recovery rerun: **21 passed in 37.4 seconds** after explicit import/deletion dialog focus restoration and complete day-status duplicate/conflict counting. The final `npm run check` passed again with 212 tests; no broader repeat was needed for those targeted changes. Light/dark recovery and preview screenshots were inspected; source snapshots use actual USDA foods.
+
+The first focused browser run revealed fixture insertion-order comparisons against IndexedDB key order. Corrected comparisons preserve full record equality. Final code review corrected a committed-cleanup retry loading state and removed contradictory failure wording; a dedicated browser case verifies blocked cleanup across reload, failed retry and successful reload. Malformed custom-provider fields remain in emergency archives; non-JSON objects fail visibly. Failed-route recovery tests intentionally produce error-boundary diagnostics. No arbitrary sleeps, retries or longer per-test timeouts added to conceal failures.
+
+Known limits: exports are unencrypted sensitive files, controlled by browser downloads. No automatic/cloud copy or hidden personal checkpoint; browser eviction/clearing remains irreversible without a saved file. Import/export limits are 25 MiB, 50,000 top-level personal records, depth 40 and 500,000 JSON nodes. Emergency copies are raw/manual-repair archives, not directly importable. Successful restore/deletion requires reload and closes old drafts/Undo. Local conflict/goal history wins on merge; distinct diary IDs remain distinct entries. USDA catalogs are references only and must be explicitly reinstalled if absent; snapshots survive. Checksum is integrity, not authenticity or independent nutrition certification. CSV escaping can be altered by spreadsheet re-saving. Browser storage denial can block reading/cleanup; allow storage and retry. Physical devices, Safari/Firefox and full screen-reader/manual spreadsheet audits remain unverified. Server-independent offline launch is not implemented. See `recovery.md` for concrete recovery steps and complete format/merge rules.
+
+No known failing Phase 7 gates. Backup, CSV, preview/merge/replace, rollback, explicit deletion and restart/offline acceptance criteria are complete. Source publication targets the user-authorized GitHub `main` using a normal fast-forward push. Phase 8 has not started.
+
 ## Decisions and known limitations
 
-- Project-scoped Git repository on `codex/phase-6`; sibling projects and parent Git preserved. Publish the tested Phase 6 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
+- Project-scoped Git repository on `codex/phase-7`; sibling projects and parent Git preserved. Publish the tested Phase 7 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
 - Six reference trackers were reviewed before bootstrap at pinned commits/licenses. Clean implementation; no tracker source, assets or compiled catalog copied. See `repository-review.md`.
 - Browser IndexedDB is canonical; valid legacy preferences migrate only after transactional read-back. Unsupported/corrupt records are preserved until explicit reset. An open form retains its draft across external preference changes.
 - System fonts, local SVG artwork, local same-origin worker. Internet-disconnected tests block external HTTP while keeping localhost running; server-independent offline launch is not implemented.
-- Browser clearing, private mode or eviction can erase preferences/custom foods, recipes/templates and diary records. Persistent-storage permission cannot prevent explicit clearing. Full backup/recovery is Phase 7; retain original labels. Undo is only the latest diary change in the current tab, lost on reload, and is not a backup.
+- Browser clearing, private mode or eviction can erase preferences/custom foods, recipes/templates and diary records. Persistent-storage permission cannot prevent explicit clearing. Phase 7 adds explicit private file backups; retain original labels and downloaded JSON copies. Undo is only the latest diary change in the current tab, lost on reload, and is not a backup.
 - Recipe values depend on measured ingredients/yield; actual cooking retention is approximate and not estimated. Coverage projects known input-mass fractions onto logged cooked recipe mass; it is a data heuristic. Deleting library items preserves embedded diary/template history, not an erase-all action.
 - Search covers these reviewed USDA releases, not a comprehensive worldwide/branded catalog. No automatic allergy/diet evidence is inferred. Optional pack updates currently require explicit removal/reinstallation of the bundled release.
 - Chrome tested; Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
 - Grocery list deferred per Revision 2. No PWA, service worker, camera, barcode or optional AI dependencies introduced.
-- Phases 0–6 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
+- Phases 0–7 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
 
 ## Next actions
 
 1. Review at `http://localhost:5173` with production preview running; install catalog packs from Food Search/Settings.
-2. Review Coach with your own completed diary days, selected targets, actual label evidence and documented portions. Existing history is preserved; retain original labels because full recovery is still Phase 7.
-3. Stop before Phase 7 and wait for the user's next instruction.
+2. Review Coach with your own completed diary days, selected targets, actual label evidence and documented portions. Existing history is preserved. Use Settings → Backup & recovery to save a private JSON copy before merging, replacing or deleting local records.
+3. Stop before Phase 8 and wait for the user's next instruction. No Grok key collection or API adapter is authorized yet.

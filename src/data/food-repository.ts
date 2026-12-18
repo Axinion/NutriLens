@@ -18,24 +18,19 @@ export const foodsRepository = {
     return database.foods.toArray();
   },
   async removeCustom(id: string, database: NutriLensDB = db) {
-    await database.transaction(
-      'rw',
-      database.foods,
-      database.foodUsage,
-      async () => {
-        const food = await database.foods.get(id);
-        if (!food || food.provider !== 'custom')
-          throw new Error('Only your custom foods can be deleted.');
-        await database.foods.delete(id);
-        await database.foodUsage.delete(id);
-      },
-    );
+    await database.write(database.foods, database.foodUsage, async () => {
+      const food = await database.foods.get(id);
+      if (!food || food.provider !== 'custom')
+        throw new Error('Only your custom foods can be deleted.');
+      await database.foods.delete(id);
+      await database.foodUsage.delete(id);
+    });
   },
   async saveCustom(food: Food, database: NutriLensDB = db) {
     const valid = foodSchema.parse(food);
     if (valid.provider !== 'custom')
       throw new Error('USDA foods cannot be edited.');
-    await database.transaction('rw', database.foods, async () => {
+    await database.write(database.foods, async () => {
       const previous = await database.foods.get(valid.id);
       if (previous && previous.provider !== 'custom')
         throw new Error('Cannot overwrite source foods.');
@@ -46,7 +41,7 @@ export const foodsRepository = {
 };
 
 export async function recordView(foodId: string, database: NutriLensDB = db) {
-  await database.transaction('rw', database.foodUsage, async () => {
+  await database.write(database.foodUsage, async () => {
     const existing = await database.foodUsage.get(foodId);
     await database.foodUsage.put({
       foodId,
@@ -62,7 +57,7 @@ export async function toggleFavorite(
   foodId: string,
   database: NutriLensDB = db,
 ) {
-  await database.transaction('rw', database.foodUsage, async () => {
+  await database.write(database.foodUsage, async () => {
     const existing = await database.foodUsage.get(foodId);
     await database.foodUsage.put({
       foodId,

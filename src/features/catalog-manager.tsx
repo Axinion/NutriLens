@@ -213,8 +213,8 @@ export function CatalogManager({ compact = false }: { compact?: boolean }) {
             <h3>Keep your local data in mind</h3>
             <p>
               Browser clearing, private mode, and eviction can remove saved
-              foods and preferences. Keep original labels; full backup and
-              recovery arrive in a later phase.
+              foods and preferences. Keep original labels; save a JSON backup in
+              Settings → Backup & recovery.
             </p>
             {typeof navigator.storage?.persist === 'function' && (
               <Button

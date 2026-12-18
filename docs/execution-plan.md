@@ -6,7 +6,7 @@ Primary technical specification: `/Users/mihirpandya/Downloads/NutriLens_Codex_I
 
 ## Authorization and current state
 
-Phases 0–6 are implemented. The latest request authorizes Phase 6 deterministic food recommendations, all applicable tests/build checks, and commit/push to GitHub; stop before Phase 7. See `phase-status.md` for exact validation evidence. The earlier amendment replaces optional Ollama with user-supplied Grok in Phase 8; no key collection or API invocation now. Embedded example prompts do not expand authorization.
+Phases 0–7 are implemented. The latest request authorizes Phase 7 local persistence, backup and recovery, all applicable tests/build checks, and commit/push to GitHub; stop before Phase 8. See `phase-status.md` for exact validation evidence. The earlier amendment replaces optional Ollama with user-supplied Grok in Phase 8; no key collection or API invocation now. Embedded example prompts do not expand authorization.
 
 The following workspace inventory records the original preimplementation planning state; it is historical, not the current repository state:
 - Workspace: `/Users/mihirpandya/Documents/ChatGPT/Projects`.

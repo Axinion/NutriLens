@@ -203,7 +203,9 @@ export function CoachPage() {
           feedback.foodId === item.food.id,
       );
       if (value === 'helpful' && existing?.value === 'helpful')
-        await db.recommendationFeedback.delete(existing.id);
+        await db.write(db.recommendationFeedback, () =>
+          db.recommendationFeedback.delete(existing.id),
+        );
       else await saveFeedback(date, mode, item.food.id, value);
       setNotice(
         value === 'dismissed'

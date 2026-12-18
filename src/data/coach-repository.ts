@@ -140,7 +140,7 @@ export async function saveCoachSettings(
   database: NutriLensDB = db,
 ) {
   const valid = coachSettingsSchema.parse(input);
-  return database.transaction('rw', database.coachSettings, async () => {
+  return database.write(database.coachSettings, async () => {
     const current = await database.coachSettings.get('user');
     if ((current?.revision ?? null) !== valid.revision)
       throw new Error(
@@ -157,36 +157,31 @@ export async function saveFoodReview(
   database: NutriLensDB = db,
 ) {
   const valid = foodReviewSchema.parse(input);
-  return database.transaction(
-    'rw',
-    database.foods,
-    database.foodReviews,
-    async () => {
-      const current = await database.foodReviews.get(valid.foodId),
-        food = await database.foods.get(valid.foodId);
-      if (!food || !sameFood(stripStorage(food), valid.foodSnapshot))
-        throw new Error(
-          'The food source changed. Reopen the food and review its current evidence.',
-        );
-      if ((current?.revision ?? null) !== expected)
-        throw new Error(
-          'This review changed in another tab. Reopen it before saving.',
-        );
-      const saved = {
-        ...valid,
-        revision: crypto.randomUUID(),
-        updatedAt: new Date().toISOString(),
-      };
-      await database.foodReviews.put(saved);
-      return saved;
-    },
-  );
+  return database.write(database.foods, database.foodReviews, async () => {
+    const current = await database.foodReviews.get(valid.foodId),
+      food = await database.foods.get(valid.foodId);
+    if (!food || !sameFood(stripStorage(food), valid.foodSnapshot))
+      throw new Error(
+        'The food source changed. Reopen the food and review its current evidence.',
+      );
+    if ((current?.revision ?? null) !== expected)
+      throw new Error(
+        'This review changed in another tab. Reopen it before saving.',
+      );
+    const saved = {
+      ...valid,
+      revision: crypto.randomUUID(),
+      updatedAt: new Date().toISOString(),
+    };
+    await database.foodReviews.put(saved);
+    return saved;
+  });
 }
 export async function removeFoodReview(
   review: FoodReview,
   database: NutriLensDB = db,
 ) {
-  return database.transaction('rw', database.foodReviews, async () => {
+  return database.write(database.foodReviews, async () => {
     if (
       (await database.foodReviews.get(review.foodId))?.revision !==
       review.revision
@@ -210,7 +205,9 @@ export async function saveFeedback(
     value,
     updatedAt: new Date().toISOString(),
   });
-  await database.recommendationFeedback.put(valid);
+  await database.write(database.recommendationFeedback, () =>
+    database.recommendationFeedback.put(valid),
+  );
 }
 export async function restoreDismissed(
   date: string,
@@ -218,21 +215,15 @@ export async function restoreDismissed(
   database: NutriLensDB = db,
 ) {
   dateSchema.parse(date);
-  return database.transaction(
-    'rw',
-    database.recommendationFeedback,
-    async () => {
-      const items = await database.recommendationFeedback
-        .where('[localDate+mode]')
-        .equals([date, mode])
-        .toArray();
-      await database.recommendationFeedback.bulkDelete(
-        items
-          .filter((item) => item.value === 'dismissed')
-          .map((item) => item.id),
-      );
-    },
-  );
+  return database.write(database.recommendationFeedback, async () => {
+    const items = await database.recommendationFeedback
+      .where('[localDate+mode]')
+      .equals([date, mode])
+      .toArray();
+    await database.recommendationFeedback.bulkDelete(
+      items.filter((item) => item.value === 'dismissed').map((item) => item.id),
+    );
+  });
 }
 export function recommendationStamp(state: CoachState, item: Recommendation) {
   const c = state.context,
@@ -263,7 +254,7 @@ export async function applyRecommendation(
       'Food-detail comparisons are previews only. Choose an actual diary entry to swap.',
     );
   mealSchema.parse(meal);
-  return database.transaction('rw', tables(database), async () => {
+  return database.write(tables(database), async () => {
     const state = await readCoachState(
       item.entry?.localDate ?? JSON.parse(expectedStamp).date,
       database,

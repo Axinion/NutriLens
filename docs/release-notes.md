@@ -1,3 +1,11 @@
+# 0.7.0 — Phase 7 local backup and recovery
+
+Added complete versioned personal JSON backups, ranged diary CSV, bounded validated import previews, conservative duplicate/conflict-aware merge, exact replacement, and explicit erase-all confirmation. Backups preserve immutable source snapshots, recipe revisions, goal history, custom labels, templates and coach data. USDA packs remain locally reinstallable derived cache.
+
+One IndexedDB transaction rolls back failed recovery. A preserving schema v6 migration and generation guard prevent older open forms and Undo from restoring stale records. Durable cleanup handles legacy preference-storage failure after commit. Emergency copies preserve unvalidated rows for manual repair. Exports contain sensitive unencrypted data; nothing is uploaded. See [recovery instructions](recovery.md) and actual checks in `phase-status.md`.
+
+No new dependency, dataset, remote service, credentials or Phase 8 implementation. Optional Grok remains deferred pending authorization.
+
 # 0.6.0 — Phase 6 deterministic food recommendations
 
 - Offline Coach with separate additions, actual diary swaps and hypothetical food-detail alternatives. Versioned pure TypeScript scoring compares the same known nutrient fields, caps credit, checks selected upper bounds, and explains full-precision arithmetic, portions and tradeoffs. No calorie minimization or remote AI.

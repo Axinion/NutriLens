@@ -1,6 +1,6 @@
 {
   "name": "nutrilens",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -21,6 +21,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:restart": "node scripts/test-local-restart.mjs",
     "test:e2e:report": "playwright show-report",
     "licenses": "node scripts/licenses.mjs",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",

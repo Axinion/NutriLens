@@ -1,6 +1,6 @@
 # NutriLens
 
-A personal, noncommercial, localhost-only nutrition website. **Phase 6 adds a deterministic food recommendation engine and Coach.** Compare documented food portions against your selected effective-dated targets, see nutrient arithmetic and tradeoffs, review dietary/allergen evidence, and confirm additions or swaps explicitly. The diary, recipes, meal templates, nutrition insights and verified USDA catalog remain offline-capable while the local server runs. Unknown values stay unknown; historical snapshots stay intact. No required paid API, cloud account, analytics, camera, service worker or remote model.
+A personal, noncommercial, localhost-only nutrition website. **Phase 7 adds private JSON backups, diary CSV, validated import previews and local recovery.** Use Settings → Backup & recovery to save a copy, merge or replace records, or explicitly delete personal data. The deterministic Coach remains available. Compare documented food portions against your selected effective-dated targets, see nutrient arithmetic and tradeoffs, review dietary/allergen evidence, and confirm additions or swaps explicitly. The diary, recipes, meal templates, nutrition insights and verified USDA catalog remain offline-capable while the local server runs. Unknown values stay unknown; historical snapshots stay intact. No required paid API, cloud account, analytics, camera, service worker or remote model.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ Open **http://localhost:5173**. Dev and production preview bind only localhost, 
 
 Packs and runtime assets are already committed locally; installation in the app reads localhost files, not USDA's website. Food favorites and recently viewed records are local. Dietary notes do not establish allergy safety; diet/allergy filters arrive with later evidence-based recommendations. Only confirmed diary actions save food; portion previews are independent. Entries keep their saved source nutrition through catalog/custom-food changes or removal.
 
-Browser clearing/private mode/eviction can remove saved data. Request persistent storage in Settings where supported, retain original labels, and use the same origin/profile. Full backup/restore is a later phase; there is no cloud recovery copy.
+Browser clearing/private mode/eviction can remove saved data. Request persistent storage in Settings where supported, retain original labels, and use the same origin/profile. Use Settings → Backup & recovery to download JSON backups or diary CSV and preview a merge/replace restore. Files contain sensitive, unencrypted data; keep them private. There is no cloud recovery copy. See [recovery instructions](docs/recovery.md).
 
 ## Checks and production preview
 
@@ -73,7 +73,7 @@ For browser setup, `npx playwright install chromium` downloads the free browser 
 
 Screenshots: [food coach](docs/screenshots/coach-light-desktop.png), [mobile coach](docs/screenshots/coach-dark-mobile.png), [nutrition insights](docs/screenshots/insights-light-desktop.png), [dark mobile insights](docs/screenshots/insights-dark-mobile.png), [recipe library](docs/screenshots/recipes-desktop.png), [recipe editor](docs/screenshots/recipe-editor-desktop.png), [mobile recipes](docs/screenshots/recipes-mobile.png), [logged diary](docs/screenshots/diary-desktop.png), [logged dark dashboard](docs/screenshots/dashboard-logged-dark-desktop.png), [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png).
 
-Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Stop before Phase 7; backup/recovery requires a new instruction.
+Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Phases 0–7 are implemented. Stop before Phase 8; optional Grok requires a new instruction.
 
 ## Future coach decision
 

@@ -3789,3 +3789,187 @@ p {
     width: 100%;
   }
 }
+
+/* Phase 7: recovery remains usable on narrow screens and long histories. */
+.recovery-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 1.25rem;
+}
+.recovery-notice > svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.recovery-notice h2 {
+  margin-top: 0;
+}
+.recovery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.recovery-grid .stack {
+  padding: 1.5rem;
+  gap: 1rem;
+  justify-content: flex-start;
+}
+.recovery-grid h2 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.recovery-grid h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.recovery-grid p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.recovery-grid .feature-icon {
+  align-self: flex-start;
+  margin: 0;
+}
+.recovery-grid .inline-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.recovery-grid hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+.recovery-grid input:not([type='checkbox']),
+.recovery-grid select,
+.recovery-dialog input:not([type='checkbox']) {
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.7rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.9rem;
+}
+.recovery-grid .field-hint {
+  font-size: 0.78rem;
+}
+.recovery-grid .button {
+  margin-top: auto;
+}
+.recovery-grid label,
+.recovery-dialog label {
+  font-size: 0.85rem;
+}
+.recovery-grid input[type='file']::file-selector-button {
+  border: 0;
+  padding: 0.4rem;
+  margin-right: 0.4rem;
+  border-radius: 0.4rem;
+  background: var(--surface-soft);
+  color: var(--foreground);
+}
+.recovery-notice h2 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+}
+.recovery-notice p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.recovery-notice .field-hint {
+  font-size: 0.78rem;
+  margin-top: 0.5rem;
+}
+.recovery-dialog .table-scroll {
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.recovery-grid h2,
+.recovery-grid h3,
+.recovery-grid p {
+  margin: 0;
+}
+.recovery-grid label,
+.recovery-dialog label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.recovery-grid input,
+.recovery-grid select,
+.recovery-dialog input:not([type='checkbox']) {
+  min-width: 0;
+  width: 100%;
+}
+.recovery-grid input[type='file'] {
+  font-size: 0.85rem;
+  padding: 0.7rem;
+}
+.recovery-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.recovery-grid .checkbox-label,
+.recovery-dialog .checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-weight: 400;
+}
+.recovery-grid input[type='checkbox'],
+.recovery-dialog input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+.recovery-dialog {
+  max-width: 48rem;
+}
+.recovery-dialog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.recovery-dialog th,
+.recovery-dialog td {
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.recovery-dialog caption {
+  text-align: left;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.recovery-feedback {
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .recovery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .recovery-notice {
+    padding: 1rem;
+  }
+  .recovery-grid .stack {
+    padding: 1.1rem;
+  }
+  .recovery-dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recovery-dialog th,
+  .recovery-dialog td {
+    padding: 0.35rem;
+  }
+}

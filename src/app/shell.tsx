@@ -64,8 +64,8 @@ function PrivacyDialog() {
         <p className="field-hint">
           Keep the localhost server running when internet is disconnected.
           Browser clearing, private mode, and storage eviction can erase your
-          diary and custom foods. Keep original labels; full backup and recovery
-          arrive in a later phase.
+          diary and custom foods. Keep original labels and save a JSON backup
+          from Settings → Backup & recovery.
         </p>
         <DialogClose asChild>
           <Button>Got it</Button>
@@ -112,7 +112,11 @@ export function Shell() {
   const [online, setOnline] = useState(() => navigator.onLine);
   const current =
     navigation.find((item) => item.path === location.pathname)?.label ??
-    (location.pathname === '/welcome' ? 'Welcome' : 'Page not found');
+    (location.pathname === '/welcome'
+      ? 'Welcome'
+      : location.pathname === '/recovery'
+        ? 'Backup & recovery'
+        : 'Page not found');
   useEffect(() => {
     document.title = `${current} · NutriLens`;
     if (previousPath.current === location.pathname) return;

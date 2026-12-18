@@ -5,8 +5,14 @@ import { DiaryProvider, useDiary } from './diary-context';
 import { DiaryPage, TodayPage } from '@/features/dashboard';
 import { PreferencesProvider, usePreferences } from './preferences-context';
 import { ErrorBoundary } from './error-boundary';
+import { RecoveryBarrier } from './recovery-barrier';
 import { Shell } from './shell';
 
+const RecoveryPage = lazy(() =>
+  import('@/features/recovery').then((module) => ({
+    default: module.RecoveryPage,
+  })),
+);
 const CoachPage = lazy(() =>
   import('@/features/coach').then((module) => ({ default: module.CoachPage })),
 );
@@ -129,6 +135,14 @@ function AppRoutes() {
           }
         />
         <Route
+          path="recovery"
+          element={
+            <Suspense fallback={<div role="status">Opening recovery…</div>}>
+              <RecoveryPage />
+            </Suspense>
+          }
+        />
+        <Route
           path="settings"
           element={
             <Suspense
@@ -163,13 +177,15 @@ function AppRoutes() {
 export function App() {
   return (
     <ErrorBoundary>
-      <PreferencesProvider>
-        <BrowserRouter>
-          <DiaryProvider>
-            <AppRoutes />
-          </DiaryProvider>
-        </BrowserRouter>
-      </PreferencesProvider>
+      <RecoveryBarrier>
+        <PreferencesProvider>
+          <BrowserRouter>
+            <DiaryProvider>
+              <AppRoutes />
+            </DiaryProvider>
+          </BrowserRouter>
+        </PreferencesProvider>
+      </RecoveryBarrier>
     </ErrorBoundary>
   );
 }

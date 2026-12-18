@@ -11,7 +11,7 @@ export async function saveMealTemplate(
   database: NutriLensDB = db,
 ) {
   const valid = mealTemplateInputSchema.parse(input);
-  return database.transaction('rw', database.mealTemplates, async () => {
+  return database.write(database.mealTemplates, async () => {
     const current = expected
       ? await database.mealTemplates.get(expected.id)
       : null;
@@ -35,7 +35,7 @@ export async function deleteMealTemplate(
   expected: MealTemplate,
   database: NutriLensDB = db,
 ) {
-  return database.transaction('rw', database.mealTemplates, async () => {
+  return database.write(database.mealTemplates, async () => {
     const current = await database.mealTemplates.get(expected.id);
     if (!current || current.revision !== expected.revision)
       throw new Error('This template changed. Reopen it before deleting.');

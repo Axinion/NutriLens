@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { RotateCcw, ShieldCheck } from 'lucide-react';
 import { usePreferences } from '@/app/preferences-context';
 import { Button } from '@/components/ui/button';
@@ -49,6 +50,16 @@ export function SettingsPage() {
               Browser clearing, eviction, or private mode can erase settings.
               Keep the same browser profile and localhost origin.
             </p>
+          </section>
+          <section className="card info-card">
+            <h2>Backup & recovery</h2>
+            <p>
+              Export a private copy, preview a restore, or recover local
+              records.
+            </p>
+            <Button asChild variant="outline">
+              <Link to="/recovery">Open backup & recovery</Link>
+            </Button>
           </section>
           <CatalogManager />
           <section className="card info-card">

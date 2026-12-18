@@ -22,6 +22,10 @@ export class ErrorBoundary extends Component<
           <Button onClick={() => window.location.reload()}>
             Reload NutriLens
           </Button>
+          <p>
+            <a href="/recovery">Open backup & recovery</a> to save an emergency
+            copy or restore a validated backup.
+          </p>
         </main>
       );
     return this.props.children;

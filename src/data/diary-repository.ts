@@ -117,8 +117,7 @@ async function mutate(
     new Set(after.map((e) => e.id)).size !== after.length
   )
     throw new Error('Duplicate diary entry IDs.');
-  await database.transaction(
-    'rw',
+  await database.write(
     database.diaryEntries,
     database.dayStatuses,
     database.foodUsage,
@@ -275,8 +274,7 @@ export const diaryRepository = {
   },
   async complete(date: string, complete: boolean, database: NutriLensDB = db) {
     dateSchema.parse(date);
-    await database.transaction(
-      'rw',
+    await database.write(
       database.diaryEntries,
       database.dayStatuses,
       async () => {

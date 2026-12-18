@@ -21,7 +21,40 @@ export type PreferenceRecord = {
   value: Preferences;
   updatedAt: string;
 };
+export type MaintenanceState = {
+  id: 'state';
+  generation: string;
+  pendingLegacyCleanup: boolean;
+  operation: 'merge' | 'replace' | 'delete';
+};
 export class NutriLensDB extends Dexie {
+  maintenance!: Table<MaintenanceState, string>;
+  sessionGeneration: string | undefined;
+
+  // Every ordinary write checks the generation in the SAME transaction.
+  // An older tab (including its Undo and open forms) cannot resurrect data.
+  write<T>(
+    ...args: [...tables: (Table | Table[])[], scope: () => T | PromiseLike<T>]
+  ): Promise<T> {
+    const scope = args.pop() as () => T | PromiseLike<T>;
+    return this.transaction(
+      'rw',
+      [...(args as (Table | Table[])[]).flat(), this.maintenance],
+      async () => {
+        const state = await this.maintenance.get('state');
+        const generation = state?.generation ?? 'initial';
+        this.sessionGeneration ??= generation;
+        if (
+          generation !== this.sessionGeneration ||
+          state?.pendingLegacyCleanup
+        )
+          throw new Error(
+            'Local data changed during recovery. Reload NutriLens before saving.',
+          );
+        return scope();
+      },
+    );
+  }
   preferences!: Table<PreferenceRecord, string>;
   foods!: Table<StoredFood, string>;
   catalogs!: Table<InstalledCatalog, string>;
@@ -65,6 +98,7 @@ export class NutriLensDB extends Dexie {
       foodReviews: 'foodId',
       recommendationFeedback: 'id, localDate, foodId, [localDate+mode]',
     });
+    this.version(6).stores({ maintenance: 'id' });
     this.on('versionchange', () => this.close());
   }
 }

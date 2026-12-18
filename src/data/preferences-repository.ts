@@ -35,7 +35,7 @@ export async function initializePreferences(
       return legacy;
     }
     if (raw !== null) {
-      await database.transaction('rw', database.preferences, async () => {
+      await database.write(database.preferences, async () => {
         if (!(await database.preferences.get('user')))
           await database.preferences.add({
             id: 'user',
@@ -75,8 +75,7 @@ export async function writePreferences(
   syncTargets = true,
 ) {
   const valid = preferencesSchema.parse(value);
-  await database.transaction(
-    'rw',
+  await database.write(
     database.preferences,
     database.goalProfiles,
     async () => {
@@ -93,6 +92,8 @@ export async function writePreferences(
 }
 
 export async function resetPreferences(database: NutriLensDB = db) {
+  // Reject stale sessions before touching the nontransactional legacy copy.
+  await database.write(database.preferences, () => undefined);
   let original: string | null;
   try {
     original = localStorage.getItem(PREFERENCES_KEY);
@@ -109,7 +110,16 @@ export async function resetPreferences(database: NutriLensDB = db) {
       false,
     );
   } catch (error) {
-    if (original !== null) {
+    const maintenance = await database.maintenance
+      .get('state')
+      .catch(() => undefined);
+    const sameGeneration =
+      (maintenance?.generation ?? 'initial') === database.sessionGeneration;
+    if (
+      original !== null &&
+      sameGeneration &&
+      !maintenance?.pendingLegacyCleanup
+    ) {
       try {
         localStorage.setItem(PREFERENCES_KEY, original);
       } catch {

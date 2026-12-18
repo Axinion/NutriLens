@@ -950,7 +950,7 @@ function DayContent({
                 <p>
                   Food data, entries and targets stay in this browser. Browser
                   clearing or eviction can remove them. Keep original labels;
-                  full backup and recovery are a later phase.
+                  save a JSON backup in Settings → Backup & recovery.
                 </p>
                 <Link className="text-link" to="/search">
                   Explore local foods{' '}

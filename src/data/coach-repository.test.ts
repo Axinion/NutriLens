@@ -305,7 +305,7 @@ describe('transactional coach application and persistent evidence', () => {
     const current = new NutriLensDB(oldName);
     try {
       await current.open();
-      expect(current.verno).toBe(5);
+      expect(current.verno).toBe(6);
       expect(await current.diaryEntries.get(entry.id)).toEqual(entry);
       expect(await current.coachSettings.count()).toBe(0);
       expect(await current.foodReviews.count()).toBe(0);

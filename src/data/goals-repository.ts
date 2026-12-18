@@ -17,7 +17,7 @@ export async function appendGoalProfile(
   input: Pick<GoalProfile, 'goals' | 'effectiveFrom' | 'referenceContext'>,
   database: NutriLensDB = db,
 ) {
-  return database.transaction('rw', database.goalProfiles, async () => {
+  return database.write(database.goalProfiles, async () => {
     const last = await database.goalProfiles.orderBy('sequence').last();
     const profile = goalProfileSchema.parse({
       ...input,
@@ -82,7 +82,7 @@ export async function initializeGoalHistory(
   preferences: Preferences,
   database: NutriLensDB,
 ) {
-  return database.transaction('rw', database.goalProfiles, () =>
+  return database.write(database.goalProfiles, () =>
     syncPreferenceGoals(preferences, undefined, database),
   );
 }

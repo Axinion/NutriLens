@@ -200,29 +200,24 @@ export async function installValidated(
     )
   )
     throw new Error('Catalog contains invalid source provenance.');
-  await database.transaction(
-    'rw',
-    database.foods,
-    database.catalogs,
-    async () => {
-      for (const food of validated) {
-        const previous = await database.foods.get(food.id);
-        if (previous && previous.packId !== valid.id)
-          throw new Error('Catalog conflicts with an existing food.');
-      }
-      await database.foods.where('packId').equals(valid.id).delete();
-      await database.foods.bulkPut(
-        validated.map((food) => ({ ...food, packId: valid.id })),
-      );
-      await database.catalogs.put({
-        id: valid.id,
-        version: valid.version,
-        count: validated.length,
-        installedAt: new Date().toISOString(),
-        manifest: valid,
-      });
-    },
-  );
+  await database.write(database.foods, database.catalogs, async () => {
+    for (const food of validated) {
+      const previous = await database.foods.get(food.id);
+      if (previous && previous.packId !== valid.id)
+        throw new Error('Catalog conflicts with an existing food.');
+    }
+    await database.foods.where('packId').equals(valid.id).delete();
+    await database.foods.bulkPut(
+      validated.map((food) => ({ ...food, packId: valid.id })),
+    );
+    await database.catalogs.put({
+      id: valid.id,
+      version: valid.version,
+      count: validated.length,
+      installedAt: new Date().toISOString(),
+      manifest: valid,
+    });
+  });
 }
 
 export async function installPack(
@@ -252,13 +247,8 @@ export async function installPack(
 }
 
 export async function removePack(id: string, database: NutriLensDB = db) {
-  await database.transaction(
-    'rw',
-    database.foods,
-    database.catalogs,
-    async () => {
-      await database.foods.where('packId').equals(id).delete();
-      await database.catalogs.delete(id);
-    },
-  );
+  await database.write(database.foods, database.catalogs, async () => {
+    await database.foods.where('packId').equals(id).delete();
+    await database.catalogs.delete(id);
+  });
 }
