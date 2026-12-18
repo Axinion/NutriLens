@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Pencil, Star, Trash2 } from 'lucide-react';
 import { db } from '@/data/database';
@@ -105,6 +106,22 @@ export function FoodDetail({
               Delete custom food
             </Button>
           </>
+        )}
+      </div>
+      <div className="coach-detail-links">
+        <Button variant="outline" asChild>
+          <Link to={`/coach?review=${encodeURIComponent(food.id)}`}>
+            Review diet & allergen evidence
+          </Link>
+        </Button>
+        {preview && (
+          <Button variant="outline" asChild>
+            <Link
+              to={`/coach?compare=${encodeURIComponent(food.id)}&grams=${grams}&anchor=${encodeURIComponent(mode === 'grams' ? '' : mode)}`}
+            >
+              Compare food alternatives
+            </Link>
+          </Button>
         )}
       </div>
       <div className="portion-selector">
@@ -221,7 +238,8 @@ export function FoodDetail({
           </p>
         ))}
         <p className="field-hint">
-          Dietary and allergen evidence: unknown. A food name does not verify
+          Catalog dietary and allergen evidence: unknown. Coach keeps any
+          source-backed local review separately. A food name does not verify
           suitability or cross-contact safety.
         </p>
       </details>

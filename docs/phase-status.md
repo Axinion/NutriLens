@@ -1,6 +1,6 @@
 # Phase status
 
-Authorization: implement Phase 5 nutrition insights, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 6.
+Authorization: implement Phase 6 deterministic food recommendations, run all applicable checks, commit/push to `Axinion/NutriLens`, stop before Phase 7.
 
 ## Phase 0 — Passed
 
@@ -208,11 +208,46 @@ Production assets: main JS **354.83 kB / 112.77 kB gzip**, CSS **54.59 / 11.46 k
 
 View filters reset on route reload; week start is saved. Ranges are limited to 366 days, dates to 1900–2100. Comparisons are general-wellness summaries, not deficiency diagnoses or specialized pregnancy/minor/clinical advice. Browser clearing can erase underlying records; full backup/recovery remains Phase 7. Source releases are reviewed, not universal worldwide coverage. Chrome/emulated layouts only; full screen-reader audit remains unverified. No inference endpoint, API key, automatic recommendation or Phase 6 code was introduced.
 
-Publication target is the explicitly authorized GitHub `main`; the resulting commit is recorded in Git history. No known failing Phase 5 gates. Phase 6 is not started.
+Publication target is the explicitly authorized GitHub `main`; the resulting commit is recorded in Git history. No known failing Phase 5 gates. Phase 6 had not started at this historical boundary.
+
+## Phase 6 — Passed
+
+Deliverables: pure, versioned/configurable TypeScript addition/swap ranker; shared-known-field arithmetic, capped goal credit, upper-bound tradeoffs, meaningful improvement gate, stable order, practical documented/usual/measured portions, same-category/preparation and comparable-measure swaps; strict diet/allergen/ingredient evidence filters; local food-evidence review without altering catalog nutrients; familiar/preferred foods, diversity, dismiss/helpful feedback and restoration; completed-day weekly patterns with historical goals; coach and food-detail comparison links; explicit transactional diary confirmation/Undo and stale-context rejection.
+
+Planned files: recommendation domain/tests, local coach settings/reviews/feedback schemas and repositories, preserving database v4→v5 migration, lazy coach/settings/review/confirmation UI, food detail link and atomic diary swap, responsive styles, browser/integration tests, screenshots, architecture/data/privacy/testing/release documentation. Existing free dependencies only; no AI, external runtime request, new dataset or service. Grocery-list generation remains deferred by the execution plan's explicit scope interpretation; backup/recovery remains Phase 7.
+
+Acceptance: seeded protein/fiber/sodium and upper-limit tradeoff cases; candidate missing active/guard nutrient never benefits; unknown baseline, no goals, incomplete/unlogged day suppress ranking; known zero preserved; unknown allergy evidence excluded in sensitive mode; diet and ingredient restrictions honored without name inference; source-changed reviews invalidated; practical comparable portions only; repeated/dismissed/favorite and diversity behavior deterministic; weekly counts use only comparable completed days and effective goals; confirmations show actual arithmetic and cannot apply stale source/diary/goal/filter state; atomic quota/undo/migration tests; offline browser flows, light/dark accessibility and 360/768/1440 px inspection. Run clean install, format/lint/typecheck, all unit/integration/ETL/browser/build/catalog/license/audit gates, then commit/push to authorized GitHub main and stop before Phase 7.
+
+### Phase 6 actual validation — December 17, 2026
+
+Release 0.6.0; macOS 27.2.1 arm64, Node 26.11.1, npm 11.20.0, Chrome 159.0.8154.59 / Playwright 1.66.0. Viewports 1440×1000, 768×1024 and 360×800 are emulated. No new dependency or food pack. Six pinned reference/license reviews remain the clean-implementation basis; no tracker code copied.
+
+| Check                            | Actual result                                                                                                                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Clean cached install             | `npm ci --offline --no-audit`: passed, 276 installed packages                                                                                                                                                                        |
+| Format/lint/typecheck/unit/build | `npm run check`: passed after the empty-state accessibility fix; zero lint warnings, strict TypeScript, 184 tests across 12 files, production build                                                                                  |
+| ETL                              | 14 tests passed                                                                                                                                                                                                                      |
+| Catalog reproducibility          | 32 generated files byte-identical; trusted index, hashes, bytes, basis, provenance and 13,658 USDA foods verified                                                                                                                    |
+| License inventory                | 318 locked package records; zero undeclared/unreviewed; runtime notices bundled                                                                                                                                                      |
+| Security audit                   | `npm audit --json`: zero vulnerabilities; refreshed report in `dependency-audit.json`                                                                                                                                                |
+| New browser workflows            | 27 passed in the targeted run; all three sizes, real USDA offline add, measured swaps, evidence filters, feedback, hypothetical detail alternatives, historical weekly counts, stale/quota protection, axe/focus and catalog ranking |
+| Full development browser suite   | 181 passed in 5.9 minutes with two workers; two intentional duplicate benchmark skips, unchanged timeouts and zero retries                                                                                                           |
+| Full production browser suite    | 181 passed in 4.3 minutes on the final two-worker run; two intentional duplicate benchmark skips and zero retries                                                                                                                    |
+| Visual inspection                | Desktop Coach and evidence editor, mobile confirmation and responsive light/dark screenshots inspected; all-route and populated/modal/evidence-form axe checks passed                                                                |
+
+Implemented files: pure `recommendations` domain and 31 tests; coach schemas, repository and 17 transaction/preservation tests; preserving schema v5 stores; atomic diary swap; lazy Coach, filters, evidence review, comparison facts and confirmation UI; real food-detail/deep-link integration; 27 browser scenarios across three sizes; 15 new Coach/filter/confirmation/review screenshots plus refreshed existing screens; architecture, dictionary, privacy, testing, README, release, status and execution documents. Version 1.0.0 scoring uses the same known fields, capped normalized credit, explicit upper-bound allowance penalties, stable ties, actual measured/documented/usual portions, strict evidence and neutral no-data fallbacks. No calorie minimization or remote inference.
+
+Validation findings fixed: source-based review state is separate from nutrient completeness (a portion-only review cannot imply known diet/allergens); upper-target positive credit is bounded; actual baseline coverage is returned; recipe/custom label or unknown-preparation swaps do not fabricate meal equivalence. The first targeted browser run exposed a stale comparison URL reopening the wrong mode after reload; switching away now removes comparison parameters. The first full development run found a missing semantic role on an empty labeled recommendation container; it is now a named region. An existing diary scenario also reached its unchanged 30-second deadline during a reload under four-worker load. That run was stopped; final full runs use two workers without loosening checks or enabling retries. A production filter test initially confused modal-hidden background roles with an applied filter and reloaded before the write completed; it now waits for commit-driven dialog closure before verifying exclusion/reload. The older offline settings smoke test had the same unawaited-save/reload pattern and now waits for the committed preference-save message. Unit assertions correctly account for Undo's fresh revision/updatedAt and validate corrupt feedback within the queried date range.
+
+Production assets after final source fix: main JS **352.11 kB / 111.52 kB gzip**, CSS **60.18 / 12.37 kB**, lazy Coach **43.28 / 13.66 kB**, shared models **40.66 / 13.49 kB**, database **106.52 / 34.08 kB**, validation **90.08 / 25.20 kB**, local worker **19.83 kB**. Exact source pack bytes and the primary specification remain unchanged. `recommendation-performance.json` measures navigation through local database validation/ranking/render over the full installed 13,658-food catalog; `catalog-performance-phase6.json` separately records search/import performance. Final production measurement: navigation-to-recommendations **1.92s** over **13,658** foods, including local read, schema validation, ranking and render. Full-catalog search p95 worker **4.0ms**, input-to-results **190.8ms** including 180ms debounce, index **269.7ms**. These are stated local concurrent-load measurements, not isolated ranker microbenchmarks, physical-device or universal latency claims.
+
+Known limits: USDA suitability metadata is unknown; restrictive modes need your current source-backed reviews and may return no results. Ingredient/allergen matching is conservative text matching, not an ontology or allergy-safety guarantee. Generic servings, unknown preparation/category and recipe replacements are not ranked as swaps. Candidate grams and source-unit counts have explicit algorithm bounds, not intake prescriptions. Recommendations and view filters are temporary; settings, evidence and feedback persist locally. Browser clearing/private mode/eviction can erase them; Undo is tab-memory only. Full backup/recovery remains Phase 7. Grocery lists remain deferred under the execution plan; Grok remains Phase 8. No Phase 7 work, account, cloud sync, key, inference endpoint or deployment.
+
+No known failing Phase 6 gates. The tested work is published to the user-authorized GitHub `main`; Git history records the resulting commit. Phase 7 has not started.
 
 ## Decisions and known limitations
 
-- Project-scoped Git repository on `codex/phase-5`; sibling projects and parent Git preserved. Publish the tested Phase 5 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
+- Project-scoped Git repository on `codex/phase-6`; sibling projects and parent Git preserved. Publish the tested Phase 6 boundary to the authorized `Axinion/NutriLens` repository on `main`. No hosted deployment.
 - Six reference trackers were reviewed before bootstrap at pinned commits/licenses. Clean implementation; no tracker source, assets or compiled catalog copied. See `repository-review.md`.
 - Browser IndexedDB is canonical; valid legacy preferences migrate only after transactional read-back. Unsupported/corrupt records are preserved until explicit reset. An open form retains its draft across external preference changes.
 - System fonts, local SVG artwork, local same-origin worker. Internet-disconnected tests block external HTTP while keeping localhost running; server-independent offline launch is not implemented.
@@ -221,10 +256,10 @@ Publication target is the explicitly authorized GitHub `main`; the resulting com
 - Search covers these reviewed USDA releases, not a comprehensive worldwide/branded catalog. No automatic allergy/diet evidence is inferred. Optional pack updates currently require explicit removal/reinstallation of the bundled release.
 - Chrome tested; Safari, Firefox, physical mobile devices and a full screen-reader audit remain unverified.
 - Grocery list deferred per Revision 2. No PWA, service worker, camera, barcode or optional AI dependencies introduced.
-- Phases 0–5 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
+- Phases 0–6 have passed their gates. Raw archives, browser user records and credentials are excluded from Git. No hosted deployment or remote inference is enabled.
 
 ## Next actions
 
 1. Review at `http://localhost:5173` with production preview running; install catalog packs from Food Search/Settings.
-2. Review Insights with your own completed diary days, historical targets and actual coverage. Existing history is preserved; retain original labels because full recovery is still Phase 7.
-3. Stop before Phase 6 and wait for the user's next instruction.
+2. Review Coach with your own completed diary days, selected targets, actual label evidence and documented portions. Existing history is preserved; retain original labels because full recovery is still Phase 7.
+3. Stop before Phase 7 and wait for the user's next instruction.

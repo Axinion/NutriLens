@@ -122,7 +122,8 @@ export function PreferencesForm({
         </label>
         <p className="field-hint">
           Appearance changes when you save. Nutrient quantities use source
-          units; portion unit preferences will apply when logging is available.
+          units; recorded portions always preserve their documented gram
+          equivalence.
         </p>
       </section>
       <section className="settings-section">
@@ -158,9 +159,10 @@ export function PreferencesForm({
           />
         </label>
         <p className="field-hint" id={`${id}-exclusions`}>
-          Saved locally for future filters. Food filtering is not available yet.
-          These notes do not verify allergy safety or cross-contact; always
-          check food labels independently.
+          Applied in Coach through evidence-based filters. Review these notes as
+          explicit exclusion terms in Coach before ranking. These notes do not
+          verify allergy safety or cross-contact; always check food labels
+          independently.
         </p>
       </section>
       <section className="settings-section">

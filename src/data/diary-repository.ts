@@ -159,6 +159,33 @@ async function mutate(
   return { ...change, before, after };
 }
 export const diaryRepository = {
+  async swap(
+    entry: DiaryEntry,
+    food: Food,
+    destination: Pick<EntryDestination, 'grams' | 'portionSnapshot'>,
+    database: NutriLensDB = db,
+  ) {
+    const replacement = createEntry(food, {
+      localDate: entry.localDate,
+      meal: entry.meal,
+      ...destination,
+    });
+    return mutate(
+      {
+        before: [entry],
+        after: [
+          {
+            ...replacement,
+            id: entry.id,
+            createdAt: entry.createdAt,
+            originalTimezone: entry.originalTimezone,
+          },
+        ],
+        label: 'Food swapped',
+      },
+      database,
+    );
+  },
   async addRecipe(
     recipe: RecipeRevision,
     destination: EntryDestination,

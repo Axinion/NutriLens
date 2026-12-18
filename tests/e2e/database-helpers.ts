@@ -49,6 +49,9 @@ export async function databaseCounts(
             'recipes',
             'recipeRevisions',
             'mealTemplates',
+            'coachSettings',
+            'foodReviews',
+            'recommendationFeedback',
           ];
           const transaction = database.transaction(names);
           for (const name of names) {

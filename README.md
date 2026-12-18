@@ -1,6 +1,6 @@
 # NutriLens
 
-A personal, noncommercial, localhost-only nutrition website. **Phase 5 adds nutrition insights** to recipes, meal templates, the diary and the verified USDA catalog. Explore daily, 7-day, 30-day or custom ranges with recorded nutrient charts, completed-day averages, effective-dated target comparisons, macro distribution and transparent coverage tables. Missing days are excluded; unknown nutrients never become zero. Recipes use actual measured ingredients and cooked yield; immutable diary snapshots preserve history. No fabricated production nutrition, required paid API, account, cloud sync, analytics, camera or service worker.
+A personal, noncommercial, localhost-only nutrition website. **Phase 6 adds a deterministic food recommendation engine and Coach.** Compare documented food portions against your selected effective-dated targets, see nutrient arithmetic and tradeoffs, review dietary/allergen evidence, and confirm additions or swaps explicitly. The diary, recipes, meal templates, nutrition insights and verified USDA catalog remain offline-capable while the local server runs. Unknown values stay unknown; historical snapshots stay intact. No required paid API, cloud account, analytics, camera, service worker or remote model.
 
 ## Run locally
 
@@ -27,6 +27,10 @@ Open **http://localhost:5173**. Dev and production preview bind only localhost, 
 11. Log a recipe by grams or a defined serving. Create meal templates from foods and recipes, or save a recorded meal/day as a template from Diary. Preview a multiplier, date and meal before confirming a template or recent meal log. Saving a recipe/template alone never logs intake. Deleting a library item preserves existing diary and template snapshots.
 
 12. Open Insights. Choose a nutrient and daily/7-day/30-day/custom dates (up to 366 days), or the selected diary week. Set Monday/Sunday week start in Settings. Completed days with entries enter averages; partial days can be shown separately. Review exact daily values, historical targets and coverage in the tables. Macro energy shares appear only when calories are enabled and all three macros have complete data.
+
+13. Open Coach for a logged day you marked complete, with target comparisons enabled. Choose non-energy nutrient goals, additions or an actual diary food to swap. Practical portions use USDA gram equivalents, your measured review, or your last logged amount; swaps require matching category, preparation and documented measure. Review before/after values, check the meal purpose and labels, then explicitly confirm. Logging reopens the day; Undo restores the prior food snapshot.
+14. Coach filters can require vegetarian/vegan evidence, reviewed allergen information, ingredient exclusions and favorite foods. USDA catalog diet/allergen fields remain unknown. Use “Review food evidence” or the food-detail link to enter source-backed notes; do not guess from a name. Saved free-text exclusions must be reviewed as explicit terms before ranking. Unknown evidence is excluded when restrictions require it; this cannot establish allergy safety or cross-contact protection.
+15. Mark suggestions helpful, dismiss them for a selected day/type, or restore dismissals. “Compare food alternatives” in food details opens a hypothetical same-measure comparison without logging either food. The weekly panel counts only completed, known-data days against their historical targets. No calorie minimization, deficiency diagnosis or compensatory prompt.
 
 Packs and runtime assets are already committed locally; installation in the app reads localhost files, not USDA's website. Food favorites and recently viewed records are local. Dietary notes do not establish allergy safety; diet/allergy filters arrive with later evidence-based recommendations. Only confirmed diary actions save food; portion previews are independent. Entries keep their saved source nutrition through catalog/custom-food changes or removal.
 
@@ -59,7 +63,7 @@ For browser setup, `npx playwright install chromium` downloads the free browser 
 - [Current data dictionary](docs/data-dictionary.md)
 - [Design system](docs/design-system.md)
 - [Browser and test instructions](docs/testing.md)
-- [Latest measured local search/import performance](docs/catalog-performance-phase5.json)
+- [Latest measured local search/import performance](docs/catalog-performance-phase6.json)
 - [Privacy and browser storage](docs/privacy.md)
 - [Reviewed optional adult reference targets](docs/reference-targets.md)
 - [Pinned reference repository research](docs/repository-review.md)
@@ -67,9 +71,9 @@ For browser setup, `npx playwright install chromium` downloads the free browser 
 - [Release notes](docs/release-notes.md)
 - [Primary specification](IMPLEMENTATION_PLAN.md)
 
-Screenshots: [nutrition insights](docs/screenshots/insights-light-desktop.png), [dark mobile insights](docs/screenshots/insights-dark-mobile.png), [recipe library](docs/screenshots/recipes-desktop.png), [recipe editor](docs/screenshots/recipe-editor-desktop.png), [mobile recipes](docs/screenshots/recipes-mobile.png), [logged diary](docs/screenshots/diary-desktop.png), [logged dark dashboard](docs/screenshots/dashboard-logged-dark-desktop.png), [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png).
+Screenshots: [food coach](docs/screenshots/coach-light-desktop.png), [mobile coach](docs/screenshots/coach-dark-mobile.png), [nutrition insights](docs/screenshots/insights-light-desktop.png), [dark mobile insights](docs/screenshots/insights-dark-mobile.png), [recipe library](docs/screenshots/recipes-desktop.png), [recipe editor](docs/screenshots/recipe-editor-desktop.png), [mobile recipes](docs/screenshots/recipes-mobile.png), [logged diary](docs/screenshots/diary-desktop.png), [logged dark dashboard](docs/screenshots/dashboard-logged-dark-desktop.png), [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png).
 
-Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Stop before Phase 6; the recommendation engine requires a new instruction.
+Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Stop before Phase 7; backup/recovery requires a new instruction.
 
 ## Future coach decision
 

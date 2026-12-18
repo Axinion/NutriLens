@@ -1,3 +1,14 @@
+# 0.6.0 — Phase 6 deterministic food recommendations
+
+- Offline Coach with separate additions, actual diary swaps and hypothetical food-detail alternatives. Versioned pure TypeScript scoring compares the same known nutrient fields, caps credit, checks selected upper bounds, and explains full-precision arithmetic, portions and tradeoffs. No calorie minimization or remote AI.
+- Practical USDA/measured/usual portions and conservative same-category/preparation/documented-measure swaps. Unknown baseline/candidate fields, incomplete days and unset/disabled targets suppress rankings. No arbitrary 100g meal equivalence or invented cooking conversion.
+- Local source-backed dietary/allergen/ingredient reviews, strict evidence filters, saved exclusion-note review, favorite-only choices, bounded familiarity/variety, helpful feedback and day/type-specific dismissal/restoration. Source changes invalidate reviews. Unknown is never a safety claim.
+- Explicit before/after confirmation, fresh-context checks, atomic addition/swap, completion reopening and Undo. Source/diary/goal/filter changes or quota failure cannot leave a partial mutation.
+- Completed-day weekly recurring comparisons with historical goals and visible denominators; no deficiency inference or compensatory prompts. Responsive light/dark Coach, filter and confirmation dialogs, keyboard and automated accessibility coverage.
+- Database version 5 adds review/filter/feedback stores while preserving prior data. No new dependency, paid service, external runtime asset, API key or fabricated production food.
+
+Phase 7 has not started. Backup/recovery, grocery lists and optional Grok remain deferred under the execution plan. Native source portions are not medical serving prescriptions; independently verify actual preparation, suitability, labels and cross-contact. See `phase-status.md` for actual checks, performance measurements and browser/storage limitations.
+
 # 0.5.0 — Phase 5 nutrition insights
 
 - Local daily, rolling 7-day, rolling 30-day and custom-range nutrition insights, with explicit dates, period navigation and a selected diary-week shortcut. Monday/Sunday week start is saved in Settings; older settings safely default to Monday.

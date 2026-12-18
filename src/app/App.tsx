@@ -2,12 +2,14 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { DiaryProvider, useDiary } from './diary-context';
-import { AvailabilityPage } from '@/features/availability';
 import { DiaryPage, TodayPage } from '@/features/dashboard';
 import { PreferencesProvider, usePreferences } from './preferences-context';
 import { ErrorBoundary } from './error-boundary';
 import { Shell } from './shell';
 
+const CoachPage = lazy(() =>
+  import('@/features/coach').then((module) => ({ default: module.CoachPage })),
+);
 const InsightsPage = lazy(() =>
   import('@/features/insights').then((module) => ({
     default: module.InsightsPage,
@@ -98,7 +100,20 @@ function AppRoutes() {
             </Suspense>
           }
         />
-        <Route path="coach" element={<AvailabilityPage feature="coach" />} />
+        <Route
+          path="coach"
+          element={
+            <Suspense
+              fallback={
+                <div className="route-loading" role="status">
+                  Opening local coach…
+                </div>
+              }
+            >
+              <CoachPage />
+            </Suspense>
+          }
+        />
         <Route
           path="recipes"
           element={

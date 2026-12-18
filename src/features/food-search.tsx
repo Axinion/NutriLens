@@ -42,7 +42,9 @@ export function FoodSearchPage() {
   const foods = records ?? EMPTY_FOODS;
   const usage = useMemo(() => usageMap(useRecords ?? []), [useRecords]);
   const [params, setParams] = useState<SearchParams>({ ...defaultSearch });
-  const [selected, setSelected] = useState<string | null>(null),
+  const [selected, setSelected] = useState<string | null>(() =>
+      new URLSearchParams(window.location.search).get('food'),
+    ),
     [editor, setEditor] = useState<Food | 'new' | null>(null);
   const [notice, setNotice] = useState('');
   const { preferences } = usePreferences();

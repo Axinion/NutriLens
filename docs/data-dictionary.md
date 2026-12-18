@@ -61,7 +61,7 @@ Selected display day is shared in React context and remembered in sessionStorage
 
 A known subtotal is the sum of recorded known contributions; coverage is logged mass with a known value divided by all logged mass. No entries means null/unknown, never inferred zero intake. Goal comparisons require known nutrient coverage and reflect partial versus completed day state; they are not clinical assessments. Targets are not prescribed. Preference targets are a convenient current-day input, while `goalProfiles` is canonical for historical comparisons.
 
-## Phase 4 current schema (version 4)
+## Phase 4 schema (version 4, retained)
 
 All prior records/tables are preserved. Dexie version 4 corresponds to native IndexedDB version 40; the migration changes indexes/tables without rewriting existing food diary entries.
 
@@ -81,7 +81,7 @@ Bounds: 1–100 ingredients, individual/input mass and final yield up to 100,000
 
 Copying or logging templates appends new diary IDs, revisions, timestamps and current timezone after explicit confirmation. Existing source and recipe snapshots remain unchanged. Library deletion cannot erase template or diary copies. Template edits change future template logs only. Saving a recipe/template never changes day status, food usage or diary records; confirming intake does so through the existing transactional repository and session Undo.
 
-## Phase 5 derived insights (database remains version 4)
+## Phase 5 derived insights (introduced at database version 4)
 
 - `Preferences.weekStart`: `monday` or `sunday`, default Monday for pre-Phase-5 objects. Schema version 1 is backward-compatible; saving preferences persists the field. No goal revision is created for a week-start-only change.
 - `InsightRange`: inclusive `start`/`end` local YYYY-MM-DD, valid 1900–2100, at most 366 calendar days. Daily/7/30-day presets and week navigation use calendar arithmetic across DST.
@@ -92,3 +92,20 @@ Copying or logging templates appends new diary IDs, revisions, timestamps and cu
 - Macro shares = summed completed-day grams × factors 4/4/9 ÷ combined weighted sum. Available only with full coverage of all macros on every included day and positive weighted sum, and visible only with calorie display enabled. These estimates do not alter published energy.
 
 All data is derived readonly from immutable logged food/recipe snapshots. Missing sources, later library edits or catalog removal cannot change saved amounts. Range/nutrient/partial controls are temporary view state; week start is persisted locally. The chart/table surface never writes day status or targets.
+
+## Phase 6 current schema (version 5)
+
+All prior tables/indexes/records are preserved. Native IndexedDB version is 50. Canonical Food evidence fields still contain `unknown`; reviews never rewrite USDA or manually entered nutrient values.
+
+| Entity                   | Fields / behavior                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| coachSettings            | `id: user`, optimistic nullable initial/UUID saved revision, additional diet restriction, allergySensitive, excludedTerms, exact acknowledged saved notes, preferredOnly, familiar, sparse per-nutrient weights, tradeoffPenalty, diversityPenalty                                                                                                                                     |
+| foodReviews              | primary foodId, UUID revision, complete source Food snapshot, reviewed diet (unknown/vegan/vegetarian/nonvegetarian), allergensKnown/allergens, ingredientsKnown/ingredients, optional measured portion label/grams, reviewed source notes and UTC updatedAt                                                                                                                           |
+| recommendationFeedback   | id `DATE:MODE:FOOD_ID`, localDate, addition/swap/compare mode, foodId, helpful/dismissed, UTC updatedAt; indexes localDate, foodId and compound localDate+mode                                                                                                                                                                                                                         |
+| Recommendation (derived) | stable mode/food/portion ID, canonical Food, practical portion ID/label/grams/source/quantity/sourceGrams, optional source comparison and actual diary entry, same-field nutrient differences/distance/weight/upper allowance changes, objective IDs, gain/score terms, source and separate evidence state, actual required-field baseline coverage/candidate coverage, ranker version |
+
+Review terms: at most 100 items, each 1–100 characters. Source notes up to 1,000 characters; known evidence or a measured portion requires source notes. Unknown evidence cannot have a hidden known list. Empty reviewed allergen declarations do not establish safety. Reviews match the entire current canonical Food snapshot and become inactive after any source edit/removal. Source removal may leave an inactive local review containing its historical label; review deletion and future recovery/erase-all remain separate actions. No automatic diet/allergen inference, cross-source averaging or nutrition fill-in.
+
+Weights: 0.25–4; tradeoff multiplier 1–5; variety penalty 0–0.1; non-energy nutrient objectives only. Source and usual/measured additions are 0.1–500g; swaps require categorized known preparation and matching documented physical measure, at most four source units. These validation/ranking limits are not portion prescriptions. Full-precision math precedes display rounding. No-goal, disabled, incomplete/unlogged or insufficient-data contexts return neutral guidance and no ranked items.
+
+Context stamps are transient and are not backups or persisted recommendation history. Confirmed swaps retain original entry ID/createdAt/timezone/day/meal, get fresh revision/updatedAt and source snapshots, and are reversible through the existing session Undo. Weekly recurring comparisons use dated goal history and comparable completed-day denominators. Phase 7 backups must include the new review/filter/feedback entities as well as all prior records; export/import has not been implemented here.

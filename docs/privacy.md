@@ -37,3 +37,9 @@ Deleting a recipe or template removes that library item after confirmation. Diar
 ## Nutrition insights
 
 Insights are calculated locally from saved diary snapshots, day-completion marks and target history in a readonly transaction. No diary, target, chart or summary is transmitted to a remote service. There is no telemetry or background model request. Week-start preference is saved in the existing browser database; date range, nutrient and partial-day controls are temporary view state. Browser clearing/eviction can erase the underlying data. Snapshot/source deletion semantics and future Phase 7 backup limitations remain unchanged.
+
+## Deterministic Coach
+
+Coach reads local diary snapshots, targets, favorites/recent records and explicit food reviews. Rankings, weekly patterns and explanations stay on this device. Helpful/dismissed feedback is saved locally and is not model training or telemetry. No automatic impression/history upload, model request or provider fallback occurs. Food-evidence notes may contain sensitive dietary/allergen information; source URLs/notes are treated as text, never fetched automatically. Reviews preserve the source snapshot and may remain inactive after a source is removed. Removing a review does not alter historical diary nutrition.
+
+Previews do not write intake. A confirmed addition/swap is revalidated inside an atomic local transaction and reopens day completion; last-change Undo remains tab-memory only. Existing browser clearing/private-mode/eviction risks apply to filters, reviews and feedback too. Full backup/recovery is Phase 7 and is not available yet. Optional user-authorized Grok remains Phase 8; Coach requires no API key or remote endpoint.

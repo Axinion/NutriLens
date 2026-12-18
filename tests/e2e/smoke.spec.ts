@@ -336,6 +336,9 @@ test('external internet can be blocked while local navigation and settings work'
   await page
     .getByRole('button', { name: 'Save preferences', exact: true })
     .click();
+  await expect(
+    page.getByText('Your preferences are saved on this device.'),
+  ).toBeVisible();
   await page.reload();
   await expect(page.getByLabel('Preferred units')).toHaveValue('imperial');
   expect(external).toEqual([]);

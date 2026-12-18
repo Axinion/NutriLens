@@ -16,7 +16,7 @@ export function DiaryFoodPicker({
 }: {
   onPick: (food: Food, grams: number) => void;
   onLeave: () => void;
-  purpose?: 'diary' | 'ingredient';
+  purpose?: 'diary' | 'ingredient' | 'coach';
   catalogLink?: boolean;
 }) {
   const records = useLiveQuery(() => db.foods.toArray(), []),
@@ -60,9 +60,11 @@ export function DiaryFoodPicker({
     <div className="diary-food-picker">
       <label className="field">
         <span>
-          {purpose === 'ingredient'
-            ? 'Find recipe ingredient'
-            : 'Find food to log'}
+          {purpose === 'coach'
+            ? 'Find food for review or comparison'
+            : purpose === 'ingredient'
+              ? 'Find recipe ingredient'
+              : 'Find food to log'}
         </span>
         <input
           type="search"
@@ -70,9 +72,11 @@ export function DiaryFoodPicker({
             if (event.key === 'Enter') event.preventDefault();
           }}
           aria-label={
-            purpose === 'ingredient'
-              ? 'Find recipe ingredient'
-              : 'Find food to log'
+            purpose === 'coach'
+              ? 'Find food for review or comparison'
+              : purpose === 'ingredient'
+                ? 'Find recipe ingredient'
+                : 'Find food to log'
           }
           value={query}
           maxLength={200}
