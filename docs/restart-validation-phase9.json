@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-18T07:52:10.618Z",
+  "origin": "http://localhost:5173",
+  "browser": "159.0.8154.59",
+  "profile": "disposable persistent Chrome profile; removed after test",
+  "serverRestarts": 1,
+  "browserRestarts": 1,
+  "externalNetwork": "blocked both sessions; navigator offline",
+  "recordsPreserved": true,
+  "diaryEntries": 1,
+  "dayStatuses": 1,
+  "goalProfiles": 1,
+  "mealTemplates": 1,
+  "sourceFood": "usda:173944",
+  "sourceRelease": "2018-04",
+  "notes": "Actual preview process and persistent browser context closed and restarted at the identical origin. Real USDA source snapshots and full goal/template history compared exactly. Not the user profile."
+}

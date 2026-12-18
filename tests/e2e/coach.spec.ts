@@ -533,7 +533,7 @@ test('full installed USDA catalog ranks locally with recorded browser timing', a
   if (testInfo.project.name === 'desktop') {
     const { writeFile } = await import('node:fs/promises');
     await writeFile(
-      'docs/recommendation-performance-phase8.json',
+      'docs/recommendation-performance-phase9.json',
       JSON.stringify(
         {
           catalogCount: 13658,

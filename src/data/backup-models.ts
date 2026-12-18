@@ -113,7 +113,7 @@ export const payloadSchema = z
     format: z.literal('nutrilens-backup'),
     formatVersion: z.literal(1),
     dataSchemaVersion: z.literal(6),
-    appVersion: z.enum(['0.7.0', '0.8.0']),
+    appVersion: z.enum(['0.7.0', '0.8.0', '0.9.0']),
     exportedAt: z.iso.datetime(),
     catalogReferences: z.array(catalogSchema).max(10),
     records: recordsSchema,

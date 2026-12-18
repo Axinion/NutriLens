@@ -1,0 +1,61 @@
+{
+  "measuredAt": "2026-12-18T07:46:44.420Z",
+  "browserVersion": "159.0.8154.59",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "catalogCount": 13658,
+  "storage": {
+    "empty": {
+      "quota": 10737491968,
+      "usage": 73728,
+      "usageDetails": {
+        "indexedDB": 73728
+      }
+    },
+    "fullCatalog": {
+      "quota": 10763550720,
+      "usage": 26132480,
+      "usageDetails": {
+        "indexedDB": 26132480
+      }
+    },
+    "afterDiaryAndRecovery": {
+      "quota": 10763554816,
+      "usage": 26136576,
+      "usageDetails": {
+        "indexedDB": 26136576
+      }
+    },
+    "note": "Browser origin estimates, not exact physical file sizes; quota varies by context/machine. Separate disposable profile at each viewport."
+  },
+  "addClickToNutrientDomMs": 28,
+  "updates": [
+    {
+      "grams": 125,
+      "clickToNutrientDomMs": 25.100000023841858
+    },
+    {
+      "grams": 150,
+      "clickToNutrientDomMs": 23
+    },
+    {
+      "grams": 175,
+      "clickToNutrientDomMs": 23
+    },
+    {
+      "grams": 200,
+      "clickToNutrientDomMs": 24
+    },
+    {
+      "grams": 100,
+      "clickToNutrientDomMs": 23.599999964237213
+    }
+  ],
+  "maxUpdateMs": 25.100000023841858,
+  "note": "Actual UI click to updated nutrient DOM, including repository transaction and live-query render. Five warm edits, not a p95 claim; concurrent browser load. No production instrumentation or personal records.",
+  "externalRequests": 0,
+  "adapterRequests": 0,
+  "backupRoundtrip": true
+}

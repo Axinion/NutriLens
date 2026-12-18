@@ -1,0 +1,151 @@
+{
+  "appVersion": "0.9.0",
+  "checkedAt": "2026-12-18T07:31:43.477Z",
+  "sourceFiles": 308,
+  "node": "v26.11.1",
+  "npm": "11.20.0",
+  "host": {
+    "platform": "darwin",
+    "release": "27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M3",
+    "logicalCpus": 8,
+    "memoryBytes": 8589934592
+  },
+  "dependencyInstall": "Lockfile install from existing local npm cache, with --offline; not a fresh OS/network-download test.",
+  "noPrivateConfigOrRawArchives": true,
+  "checks": [
+    "npm ci --no-audit",
+    "npm run check",
+    "static dist HTML/assets/catalog and license notices present",
+    "server-only marker exclusion"
+  ],
+  "elapsedMs": 18279.785458000002,
+  "bundles": [
+    {
+      "file": "catalog-manager-Bf1y62c4.js",
+      "bytes": 10572,
+      "gzipBytes": 4198
+    },
+    {
+      "file": "coach-CCR1P1Nf.js",
+      "bytes": 58001,
+      "gzipBytes": 18587
+    },
+    {
+      "file": "coach-models-CNVLyCxb.js",
+      "bytes": 1946,
+      "gzipBytes": 879
+    },
+    {
+      "file": "createLucideIcon-Bmod03dR.js",
+      "bytes": 11755,
+      "gzipBytes": 4218
+    },
+    {
+      "file": "database-CqL6pWTW.js",
+      "bytes": 106524,
+      "gzipBytes": 33822
+    },
+    {
+      "file": "diary-food-picker-DpYMJxnG.js",
+      "bytes": 2812,
+      "gzipBytes": 1295
+    },
+    {
+      "file": "food-search-DqYMZ3bs.js",
+      "bytes": 17960,
+      "gzipBytes": 6079
+    },
+    {
+      "file": "index-BTtVpYQn.css",
+      "bytes": 64194,
+      "gzipBytes": 13049
+    },
+    {
+      "file": "index-Buk4z45r.js",
+      "bytes": 317102,
+      "gzipBytes": 98387
+    },
+    {
+      "file": "insights-9qvvzqVR.js",
+      "bytes": 19071,
+      "gzipBytes": 6422
+    },
+    {
+      "file": "insights-f60mfRkO.js",
+      "bytes": 3289,
+      "gzipBytes": 1449
+    },
+    {
+      "file": "models-BS0mpgzQ.js",
+      "bytes": 80488,
+      "gzipBytes": 27079
+    },
+    {
+      "file": "nutrients-xsc9D797.js",
+      "bytes": 684,
+      "gzipBytes": 445
+    },
+    {
+      "file": "onboarding-DFcaEPUI.js",
+      "bytes": 1864,
+      "gzipBytes": 887
+    },
+    {
+      "file": "preferences-form-0K9Nt0-l.js",
+      "bytes": 5376,
+      "gzipBytes": 2007
+    },
+    {
+      "file": "recipes-DY1iX6bb.js",
+      "bytes": 25081,
+      "gzipBytes": 7468
+    },
+    {
+      "file": "recovery-o07TnN04.js",
+      "bytes": 21205,
+      "gzipBytes": 7693
+    },
+    {
+      "file": "rolldown-runtime-BLXQ4ufn.js",
+      "bytes": 779,
+      "gzipBytes": 450
+    },
+    {
+      "file": "search.worker-CUqiMBcl.js",
+      "bytes": 19837,
+      "gzipBytes": 6495
+    },
+    {
+      "file": "settings-DeZ1-fbb.js",
+      "bytes": 12874,
+      "gzipBytes": 4554
+    },
+    {
+      "file": "template-editor-Cj8TOC7g.js",
+      "bytes": 8607,
+      "gzipBytes": 3135
+    },
+    {
+      "file": "template-models-CDJ0kicE.js",
+      "bytes": 434,
+      "gzipBytes": 310
+    },
+    {
+      "file": "trash-Gif5obI6.js",
+      "bytes": 925,
+      "gzipBytes": 447
+    },
+    {
+      "file": "use-food-search-Diq3_JrD.js",
+      "bytes": 20524,
+      "gzipBytes": 6901
+    },
+    {
+      "file": "validation-J8aWJ23s.js",
+      "bytes": 90084,
+      "gzipBytes": 24980
+    }
+  ]
+}

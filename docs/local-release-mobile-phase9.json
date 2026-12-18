@@ -1,0 +1,61 @@
+{
+  "measuredAt": "2026-12-18T07:50:54.746Z",
+  "browserVersion": "159.0.8154.59",
+  "viewport": {
+    "width": 360,
+    "height": 800
+  },
+  "catalogCount": 13658,
+  "storage": {
+    "empty": {
+      "quota": 10737491968,
+      "usage": 73728,
+      "usageDetails": {
+        "indexedDB": 73728
+      }
+    },
+    "fullCatalog": {
+      "quota": 10763550720,
+      "usage": 26132480,
+      "usageDetails": {
+        "indexedDB": 26132480
+      }
+    },
+    "afterDiaryAndRecovery": {
+      "quota": 10763554816,
+      "usage": 26136576,
+      "usageDetails": {
+        "indexedDB": 26136576
+      }
+    },
+    "note": "Browser origin estimates, not exact physical file sizes; quota varies by context/machine. Separate disposable profile at each viewport."
+  },
+  "addClickToNutrientDomMs": 28.799999952316284,
+  "updates": [
+    {
+      "grams": 125,
+      "clickToNutrientDomMs": 44.40000003576279
+    },
+    {
+      "grams": 150,
+      "clickToNutrientDomMs": 24.400000035762787
+    },
+    {
+      "grams": 175,
+      "clickToNutrientDomMs": 34.60000002384186
+    },
+    {
+      "grams": 200,
+      "clickToNutrientDomMs": 22.19999998807907
+    },
+    {
+      "grams": 100,
+      "clickToNutrientDomMs": 24.399999976158142
+    }
+  ],
+  "maxUpdateMs": 44.40000003576279,
+  "note": "Actual UI click to updated nutrient DOM, including repository transaction and live-query render. Five warm edits, not a p95 claim; concurrent browser load. No production instrumentation or personal records.",
+  "externalRequests": 0,
+  "adapterRequests": 0,
+  "backupRoundtrip": true
+}

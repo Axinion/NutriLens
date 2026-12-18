@@ -14,7 +14,7 @@ Serve only at `http://localhost:5173`; both Vite dev and preview bind `localhost
 
 Phase 0 establishes a tested bootstrap. Phase 1 delivers real shell interactions, navigation, preference storage and honest empty states. Feature availability pages communicate prerequisites; they do not expose pretend searches, recipe editors, charts, or logging buttons. User-entered targets are optional settings, never prescribed or compared with imaginary intake.
 
-Dexie, MiniSearch, USDA ETL, catalog import, and custom foods were introduced in Phase 2. Chart and recommendation dependencies arrive when used. The deterministic recommendation engine precedes optional Grok explanations. Phases 0–8 are implemented; stop before Phase 9. The earlier ADRs retain the decisions at their original phase boundaries.
+Dexie, MiniSearch, USDA ETL, catalog import, and custom foods were introduced in Phase 2. Chart and recommendation dependencies arrive when used. The deterministic recommendation engine precedes optional Grok explanations. Phases 0–9 are implemented and validated for local release; stop before Phase 10. The earlier ADRs retain the decisions at their original phase boundaries.
 
 ## ADR 004: Phase 1 preference adapter (superseded by ADR 007)
 
@@ -139,3 +139,7 @@ Consent, preview, server capability and result stay in memory. Context changes r
 ## ADR 022: Phase 8 backup compatibility
 
 No personal data/schema migration is needed: database v6 and JSON format v1 are unchanged. Release 0.8 exports appVersion 0.8.0 and accepts supported 0.7.0/0.8.0 backups. Unknown versions still fail validation. Keys, online consent, payloads, output and server technical cost ledger are never added to personal backup records. Browser recovery/deletion does not erase server files or reset cost reservations.
+
+### ADR 023 — Local release without a schema or dependency change
+
+Release 0.9 retains database v6, backup format v1 and all deterministic nutrition/ranking contracts. Backup files identify 0.9.0 and accept validated 0.7.0/0.8.0/0.9.0; unsupported future versions still fail closed. Release QA uses actual UI writes in disposable browser contexts, plus an isolated source-copy install/check without raw archives or private configuration. Measurements live in test reports; no production telemetry or diary timing state is added. Existing route/worker code splitting covers optional Coach, recipes, search and insights; native accessible SVG charts avoid a heavy chart dependency. No deployment or additional feature phase is implied by local release.

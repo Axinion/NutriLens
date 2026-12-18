@@ -1,0 +1,10 @@
+{
+  "catalogCount": 13658,
+  "navigationToRecommendationsMs": 2117.0994169999976,
+  "browserVersion": "159.0.8154.59",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "note": "Local Chrome, concurrent test load; includes navigation, database validation, ranking and rendering. No physical-device claim."
+}

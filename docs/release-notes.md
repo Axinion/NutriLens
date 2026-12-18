@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.9.0 — Phase 9 QA and local release
+
+Final local-release validation adds a clean-source setup command (`npm run test:setup`) and a real USDA UI journey from empty onboarding through catalog installation, diary updates, deterministic Coach and exact backup restoration with external internet blocked. Test-only reports measure bundles, catalog import/search/storage and click-to-render diary updates on stated hardware. Light/dark keyboard, labels, automated contrast and primary touch targets are checked at three emulated widths.
+
+No dependency, data-source or database migration. JSON backups now identify 0.9.0 while accepting validated 0.7.0 and 0.8.0 files. All core features work without credentials while the localhost server runs. Optional Grok remains explicitly opt-in, disabled without private setup, and tested with mocks without paid calls. See [actual release checks and limitations](local-release.md). Stop before Phase 10; no Phase 10 is defined in the supplied plan and no deployment is authorized.
+
 ## 0.8.0 — Optional Grok fact explanations
 
 Deterministic coaching remains default. Coach now lets you select verified USDA comparisons, preview the exact outgoing request and explicitly opt in to Grok fact highlights. The model selects existing local fact IDs; no generated nutrition values, new foods, ranking changes or diary writes. Optional target summary is off by default; no raw history, notes, profile or custom labels are uploaded.

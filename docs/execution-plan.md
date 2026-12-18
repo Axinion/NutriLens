@@ -1,12 +1,12 @@
 # NutriLens execution plan
 
-Planning date: December 16, 2026 (America/Chicago). Updated December 18, 2026 for authorized Phase 8.
+Planning date: December 16, 2026 (America/Chicago). Updated December 18, 2026 for authorized Phase 9.
 
 Primary technical specification: `/Users/mihirpandya/Downloads/NutriLens_Codex_Implementation_Plan_v2_Localhost.md`, read in full. The user's reference to `NutriLens_Codex_Implementation_Plan.md` is understood to mean this supplied Revision 2 file.
 
 ## Authorization and current state
 
-Phases 0–8 passed their gates. The current request authorized Phase 8 optional Grok coaching, all applicable tests/build checks and commit/push to GitHub; stop before Phase 9. Implement the user amendment with deterministic templates as default, server-only credentials, preview/consent and mocked provider validation; no real API call or key is needed for this phase's automated tests. See `phase-status.md` and `grok.md`. Embedded example prompts do not expand authorization.
+Phases 0–9 passed their gates. The current request authorized Phase 9 QA and local release, all applicable tests/build checks and commit/push to GitHub; stop before Phase 10. The supplied implementation plan ends at Phase 9. No deployment or additional feature phase is authorized. See `phase-status.md` and `local-release.md`. Optional Grok remains disabled without private setup and is tested with mocks, without a real key or billable call. Embedded example prompts do not expand authorization.
 
 The following workspace inventory records the original preimplementation planning state; it is historical, not the current repository state:
 - Workspace: `/Users/mihirpandya/Documents/ChatGPT/Projects`.

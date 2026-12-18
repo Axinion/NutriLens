@@ -195,7 +195,7 @@ try {
       'Actual preview process and persistent browser context closed and restarted at the identical origin. Real USDA source snapshots and full goal/template history compared exactly. Not the user profile.',
   };
   await writeFile(
-    'docs/restart-validation-phase8.json',
+    'docs/restart-validation-phase9.json',
     JSON.stringify(report, null, 2) + '\n',
   );
   console.log(

@@ -123,3 +123,7 @@ No new database stores or persistent online settings. `GrokContext` version 1 is
 Output is only `explanations: [{candidateRef, focusFactIds}]`, one per selected candidate in original order and one to three unique IDs belonging to that candidate. Neither server nor browser accepts free text, extra claims or new candidates. The UI resolves IDs against the approved local facts. A random server capability is never the provider credential and is held only in memory. Usage response contains model, UTC day, attempts/reserved USD and optional numeric input/output token usage. `.local/grok-budget.json` stores only version/day/count/reservation/daily timestamps/rolling-minute timestamps, never context or keys; all server private files stay outside backups.
 
 Backup format v1/data schema v6 now exports appVersion 0.8.0, accepts 0.7.0 and 0.8.0, and rejects unknown versions. All existing nutrition/snapshot/history semantics are unchanged. See [Grok contract and limits](grok.md).
+
+## Phase 9 local release
+
+Backup v1/database v6 is unchanged; exports identify appVersion 0.9.0 and accept supported 0.7.0, 0.8.0 and 0.9.0 files. No new personal entity, production metric, permission, secret or dataset is introduced. Test-only source-copy/browser reports record public catalog counts, anonymous synthetic-session performance, browser storage estimates and build sizes; they never read the user's browser profile.

@@ -99,22 +99,25 @@ async function reloadSession() {
   await prepareSession(database);
 }
 describe('versioned local backup and recovery', () => {
-  it('exports release 0.8 and still restores supported Phase 7 files without schema changes', async () => {
-    await seed();
-    const current = await parseBackup(await exportBackup(database));
-    expect(current.appVersion).toBe('0.8.0');
-    const previous = { ...current, appVersion: '0.7.0' as const };
-    const preview = await previewImport(
-      await rehash(previous),
-      'replace',
-      database,
-    );
-    await applyRecovery(preview, 'REPLACE MY DATA', database);
-    await reloadSession();
-    expect((await parseBackup(await exportBackup(database))).records).toEqual(
-      current.records,
-    );
-  });
+  it.each(['0.7.0', '0.8.0'] as const)(
+    'exports release 0.9 and restores supported %s files without schema changes',
+    async (version) => {
+      await seed();
+      const current = await parseBackup(await exportBackup(database));
+      expect(current.appVersion).toBe('0.9.0');
+      const previous = { ...current, appVersion: version };
+      const preview = await previewImport(
+        await rehash(previous),
+        'replace',
+        database,
+      );
+      await applyRecovery(preview, 'REPLACE MY DATA', database);
+      await reloadSession();
+      expect((await parseBackup(await exportBackup(database))).records).toEqual(
+        current.records,
+      );
+    },
+  );
   it('roundtrips every personal store, immutable recipe revisions and totals exactly', async () => {
     const { food, entry } = await seed();
     const recipe = await saveRecipe(

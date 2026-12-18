@@ -1,13 +1,14 @@
 # NutriLens
 
-A personal, noncommercial, localhost-only nutrition website. **Phase 8 adds optional Grok fact explanations with explicit preview/consent, server-only credentials and usage guards.** Deterministic Coach remains the default. The verified USDA catalog, diary, recipes, meal templates, nutrition insights, recommendations and JSON/CSV recovery work without internet while the localhost server runs. Unknown nutrition stays unknown; historical snapshots stay intact. No required paid API, account, telemetry, camera or service worker. Optional Grok requires internet and may incur charges; see [private setup and data handling](docs/grok.md).
+A personal, noncommercial, localhost-only nutrition website. **Local release 0.9.0 completes Phase 9 QA.** Optional Grok fact explanations require explicit preview/consent, server-only credentials and usage guards. Deterministic Coach remains the default. The verified USDA catalog, diary, recipes, meal templates, nutrition insights, recommendations and JSON/CSV recovery work without internet while the localhost server runs. Unknown nutrition stays unknown; historical snapshots stay intact. No required paid API, account, telemetry, camera or service worker. Optional Grok requires internet and may incur charges; see [private setup and data handling](docs/grok.md).
 
 ## Run locally
 
 Use Node 26 LTS and npm 11 (validated with Node 26.11.1 / npm 11.20.0). Exact free open-source dependencies are pinned in `package-lock.json`.
 
 ```sh
-cd /Users/mihirpandya/Documents/ChatGPT/Projects/NutriLens
+git clone https://github.com/Axinion/NutriLens.git
+cd NutriLens
 npm ci
 npm run dev
 ```
@@ -32,7 +33,7 @@ Open **http://localhost:5173**. Dev and production preview bind only localhost, 
 14. Coach filters can require vegetarian/vegan evidence, reviewed allergen information, ingredient exclusions and favorite foods. USDA catalog diet/allergen fields remain unknown. Use “Review food evidence” or the food-detail link to enter source-backed notes; do not guess from a name. Saved free-text exclusions must be reviewed as explicit terms before ranking. Unknown evidence is excluded when restrictions require it; this cannot establish allergy safety or cross-contact protection.
 15. Mark suggestions helpful, dismiss them for a selected day/type, or restore dismissals. “Compare food alternatives” in food details opens a hypothetical same-measure comparison without logging either food. The weekly panel counts only completed, known-data days against their historical targets. No calorie minimization, deficiency diagnosis or compensatory prompt.
 
-Packs and runtime assets are already committed locally; installation in the app reads localhost files, not USDA's website. Food favorites and recently viewed records are local. Dietary notes do not establish allergy safety; diet/allergy filters arrive with later evidence-based recommendations. Only confirmed diary actions save food; portion previews are independent. Entries keep their saved source nutrition through catalog/custom-food changes or removal.
+Packs and runtime assets are already committed locally; installation in the app reads localhost files, not USDA's website. Food favorites and recently viewed records are local. Dietary notes do not establish allergy safety; Coach applies diet/allergy filters only with explicit source-backed evidence. Only confirmed diary actions save food; portion previews are independent. Entries keep their saved source nutrition through catalog/custom-food changes or removal.
 
 Browser clearing/private mode/eviction can remove saved data. Request persistent storage in Settings where supported, retain original labels, and use the same origin/profile. Use Settings → Backup & recovery to download JSON backups or diary CSV and preview a merge/replace restore. Files contain sensitive, unencrypted data; keep them private. There is no cloud recovery copy. See [recovery instructions](docs/recovery.md).
 
@@ -42,6 +43,8 @@ Browser clearing/private mode/eviction can remove saved data. Request persistent
 npm run check
 npm run test:etl
 npm run test:e2e
+npm run test:setup
+npm audit
 npm run catalog:verify
 npm run catalog:rebuild:verify
 npm run licenses
@@ -51,6 +54,8 @@ npm run preview
 `npm run check` runs formatting, lint, strict typecheck, unit/component/integration tests and build. See the phase report for actual counts and results. Build also verifies every bundled catalog hash, byte count, nutrient basis and provenance, and retains dependency licenses. Python 3.11+ is needed only for ETL tests and raw-source rebuild checks; the normal app/build uses bundled packs without downloading data.
 
 For browser setup, `npx playwright install chromium` downloads the free browser once. On this Mac the installed Chrome was used with `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`. The runner starts a localhost dev server if needed and can also exercise an already running production preview. Stop the dev server before `npm run preview`; both use the same fixed origin. `dist` is static output and needs a local HTTP server, not `file://`.
+
+`npm run test:setup` validates a disposable copy of tracked and unignored source files: clean lockfile install, all `check` gates and static output, without private configuration, existing `node_modules`, raw archives or browser data. Use `npm run test:setup -- --offline` only when the dependency cache already exists; this is not a fresh operating-system test. Stop the local server before `PLAYWRIGHT_CHANNEL=chrome npm run test:restart`, which starts/stops its own preview and disposable browser profile. See [release verification](docs/local-release.md).
 
 `catalog:rebuild:verify` needs the acquired raw archives and their metadata sidecars in ignored `data/raw`. [Data documentation](docs/data-sources.md) gives explicit acquisition/rebuild commands, the reviewed source lock, schema caveats and deterministic verification. No npm install/build step downloads raw datasets.
 
@@ -63,7 +68,8 @@ For browser setup, `npx playwright install chromium` downloads the free browser 
 - [Current data dictionary](docs/data-dictionary.md)
 - [Design system](docs/design-system.md)
 - [Browser and test instructions](docs/testing.md)
-- [Latest measured local search/import performance](docs/catalog-performance-phase6.json)
+- [Local release checks, measurements and demo](docs/local-release.md)
+- [Latest measured local search/import performance](docs/catalog-performance-phase9.json)
 - [Privacy and browser storage](docs/privacy.md)
 - [Reviewed optional adult reference targets](docs/reference-targets.md)
 - [Pinned reference repository research](docs/repository-review.md)
@@ -71,9 +77,9 @@ For browser setup, `npx playwright install chromium` downloads the free browser 
 - [Release notes](docs/release-notes.md)
 - [Primary specification](IMPLEMENTATION_PLAN.md)
 
-Screenshots: [Grok request preview](docs/screenshots/grok-preview-light-desktop.png), [Grok fact highlights](docs/screenshots/grok-result-dark-mobile.png), [food coach](docs/screenshots/coach-light-desktop.png), [mobile coach](docs/screenshots/coach-dark-mobile.png), [nutrition insights](docs/screenshots/insights-light-desktop.png), [dark mobile insights](docs/screenshots/insights-dark-mobile.png), [recipe library](docs/screenshots/recipes-desktop.png), [recipe editor](docs/screenshots/recipe-editor-desktop.png), [mobile recipes](docs/screenshots/recipes-mobile.png), [logged diary](docs/screenshots/diary-desktop.png), [logged dark dashboard](docs/screenshots/dashboard-logged-dark-desktop.png), [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png).
+Screenshots: [release diary](docs/screenshots/release-light-desktop.png), [dark mobile release](docs/screenshots/release-dark-mobile.png), [Grok request preview](docs/screenshots/grok-preview-light-desktop.png), [Grok fact highlights](docs/screenshots/grok-result-dark-mobile.png), [food coach](docs/screenshots/coach-light-desktop.png), [mobile coach](docs/screenshots/coach-dark-mobile.png), [nutrition insights](docs/screenshots/insights-light-desktop.png), [dark mobile insights](docs/screenshots/insights-dark-mobile.png), [recipe library](docs/screenshots/recipes-desktop.png), [recipe editor](docs/screenshots/recipe-editor-desktop.png), [mobile recipes](docs/screenshots/recipes-mobile.png), [logged diary](docs/screenshots/diary-desktop.png), [logged dark dashboard](docs/screenshots/dashboard-logged-dark-desktop.png), [desktop search](docs/screenshots/search-desktop.png), [mobile search](docs/screenshots/search-mobile.png).
 
-Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Phases 0–8 are implemented. Stop before Phase 9; no deployment is authorized.
+Code repository: [Axinion/NutriLens](https://github.com/Axinion/NutriLens). Public source publishing does not deploy or expose the localhost application. Phases 0–9 are implemented. Stop before Phase 10; the supplied plan defines no Phase 10. No deployment is authorized.
 
 ## Optional Grok coach
 
